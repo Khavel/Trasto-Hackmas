@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103b3b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KrPXknSDURx7cPH0JnA3gXXRKuKzSCqbQzfchJuMk10='; style-src 'sha256-ZmIBAV6RpN4RWlYzxZQ3w3hYZiLUdwm8O5T2WKhlVAE='; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Trasto · La letra pequeña</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23c3392a'/%3E%3Cpath d='M32 13v38M15 22l34 20m0-20L15 42' stroke='%23fff8da' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>@font-face{font-family:Bricolage;src:url("fonts/bricolage-grotesque/latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Nunito;src:url("fonts/nunito-sans/latin.woff2") format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+ --pine:#11383a;--needle:#14534e;--cream:#fff8e7;--mint:#b6e0d1;--ruby:#ae3023;--red:#cf3f2a;--gold:#ffda8b;
+ --heading:Bricolage,"Trebuchet MS",system-ui,sans-serif;--body:Nunito,"Segoe UI",sans-serif;
+ color-scheme:light;font:550 100%/1.45 var(--body);background:#123d3b;color:var(--cream);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+body,h1,h2,h3,p{margin:0}
+body{min-width:17.5rem;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:hidden;
+ background:repeating-linear-gradient(45deg,#081a1909 0 1px,transparent 1px 3px),repeating-linear-gradient(-45deg,#fff1db05 0 1px,transparent 1px 3px),radial-gradient(ellipse at 68% 23%,#27615b 0,transparent 53%),linear-gradient(129deg,#154641 20%,#123b3b 71%,#0b292c)}
+button,textarea,input{font:inherit;color:inherit;line-height:1.3}
+button{border:none;background:none;cursor:pointer;font-weight:840;padding:0;touch-action:manipulation}
+button:active{translate:0 1px}
+button,input,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #1072a2}
+button.under{color:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#c3dfda9c;min-height:2.2rem}
+button.under:hover{color:var(--gold)}
+header,footer{width:min(100% - 8vw,95rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1.35rem}
+header{padding-top:clamp(1rem,3vh,2.1rem)}
+.brand,.rail,.rail button,.kicker,.inline,.row,.modes,.item,.segments{display:flex;align-items:center}
+.brand{font:800 2.25rem/1 var(--heading);letter-spacing:-.018em;gap:.45rem}
+a.brand{text-decoration:none;color:inherit;border-radius:.45rem}
+a.brand:hover{color:var(--gold)}
+a.brand:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.brand svg{height:1.13em;width:1.13em;border-radius:50%;background:var(--red);stroke:var(--cream);stroke-width:4.7;stroke-linecap:round;padding:.1em;rotate:-12deg}
+.rail{gap:1.3rem}
+.rail button{gap:.5rem;font-size:.95rem;min-height:2.6rem}
+.rail button:hover{color:var(--gold)}
+.rail svg{height:1.15rem;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+#switch{border:1px solid #c5dbd577;width:2.65rem;justify-content:center;border-radius:50%}
+main{width:min(68rem,90%);display:grid;grid-template-columns:1.13fr 1fr;gap:clamp(3.2rem,7vw,6.4rem);align-items:center;margin:auto;padding-block:1.4rem 1.7rem}
+.shop{position:relative;min-width:0}
+.kicker{gap:.65rem;color:var(--gold);font-size:.77rem;letter-spacing:.18em;text-transform:uppercase;font-weight:930}
+.kicker b{display:inline-block;width:2.4rem;height:.53rem;background:repeating-linear-gradient(113deg,var(--gold) 0 3px,transparent 3px 7px);border-radius:.15rem}
+h1{font:800 clamp(3.5rem,5.7vw,5.2rem)/.98 var(--heading);letter-spacing:-.036em;text-wrap:balance;margin:.72rem 0 1rem}
+:lang(en) h1{font-size:clamp(3rem,4.9vw,4.55rem)}
+.lead{max-width:28rem;font-size:1.1rem;font-weight:620;line-height:1.42;color:#d4ede1}
+.modes{margin:1.55rem 0 .85rem;padding:.27rem;border-radius:1rem;background:#061b1f73;box-shadow:0 1px 1px #91e2cc38,inset 0 2px 3px #0519193d}
+.modes button,.segments button{flex:1;padding:.72rem .5rem;border-radius:.77rem;transition:background .12s}
+.modes button[aria-pressed=true]{color:var(--pine);background:var(--cream);box-shadow:0 .2rem .15rem #01181738}
+.modes button[aria-pressed=false]:hover{background:#d2eddf15}
+.row{justify-content:space-between;gap:.5rem}
+.row label,#manual label,.inline{font-size:.97rem;font-weight:800}
+.row .under{font-size:.87rem;font-weight:750;color:#c9e2d9}
+textarea,input[type=text]{display:block;background-color:#f6f7ea;color:var(--pine);border:none;outline-offset:.25rem;box-shadow:inset 0 2px 3px #29544e36,0 1px 1px #ffffff57;width:100%;border-radius:.85rem;padding:.8rem 1rem;font-size:1.1rem;font-weight:760;line-height:1.44}
+textarea{resize:vertical;min-height:5.25rem;height:5.55rem;margin-top:.32rem;overflow-wrap:anywhere}
+textarea::placeholder,input::placeholder{font-weight:590;color:#506964;opacity:1}
+.comparison,.inline{margin-top:.7rem}
+.inline{display:inline-flex;gap:.6rem;min-height:2.2rem;cursor:pointer}
+.comparison .inline{margin-top:0}
+input[type=checkbox]{width:1.16rem;height:1.16rem;accent-color:var(--gold);cursor:pointer;flex:none;margin:0}
+#adbox{padding-top:.5rem}
+#ad{font-size:1rem}
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;padding:.35rem 0 1.3rem}
+.values label{min-width:0}
+.values input{margin-top:.5rem;font-variant-numeric:tabular-nums;font-size:1.36rem}
+input[aria-invalid=true]{box-shadow:inset 0 0 0 .2rem #e46952}
+output{color:var(--gold);font-weight:840}
+input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;margin:.35rem 0 0;height:1.6rem}
+#examples{display:flex;gap:.38rem;flex-wrap:wrap;align-items:center;margin-top:1.05rem;font-size:.83rem;color:#cde7dc}
+#examples span{margin-right:.2rem;font-weight:740}
+#examples button{padding:.49rem .64rem;border:1px solid #d5f7ea57;border-radius:3rem;color:#fff9eb}
+#examples button[aria-pressed=true],#examples button:hover{background:#fbd78916;border-color:var(--gold);color:var(--gold)}
+.machine{min-width:0;align-self:center;isolation:isolate;position:relative}
+.buddy{height:10.15rem;position:relative}
+.mascot{position:absolute;bottom:-4.7rem;left:4%;width:14.5rem;aspect-ratio:1;background:url("art/trasto-pocket.png") 100% 100%/200% 200% no-repeat;z-index:-1;filter:drop-shadow(.3rem .6rem .26rem #0917184a)}
+.mascot[data-pose=inspect]{background-position:0 100%}
+.mascot[data-pose=asleep]{background-position:0 0;width:12.9rem;bottom:-2.7rem}
+.balloon{position:absolute;right:3.3%;bottom:41%;max-width:45%;background:var(--gold);color:#542f16;border-radius:1.2rem;padding:.7rem .98rem;box-shadow:0 .16rem 0 #b9853f,0 .5rem 1.6rem #04151421;rotate:4deg;font:800 1.08rem/1.12 var(--heading);letter-spacing:-.012em;text-align:center;text-wrap:balance}
+.balloon::after{content:"";position:absolute;bottom:-.59rem;left:.94rem;width:1.4rem;height:.96rem;clip-path:polygon(0 100%,30% 0,100% 0);background:var(--gold)}
+.star{width:1.75rem;height:1.75rem;position:absolute;left:2%;top:25%;background:#ffe5a0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+article{position:relative;isolation:isolate}
+.slit{position:absolute;top:-.88rem;left:-.4rem;width:calc(100% + .8rem);height:2.45rem;border-radius:1.3rem;background:linear-gradient(#368077,#15574e 50%,#124740);box-shadow:inset 0 2px 2px #88c4b257,0 .4rem .8rem #031a1d54;z-index:-1}
+.slit::before{content:"";position:absolute;inset:.79rem .81rem;border-radius:.64rem;background:#08282a;box-shadow:inset 0 4px 3px #071819,0 1px 1px #89d3b954}
+.paper{position:relative;margin:0 .96rem;background:linear-gradient(#cfbd9d 0,#e6d9bf .38rem,#fff9e9 1.42rem,var(--cream) 45%,#fff5db);color:var(--pine);padding:2.35rem clamp(1.2rem,2.35vw,2.25rem) 1.32rem;text-align:center;filter:drop-shadow(.35rem .79rem 1.4rem #05191061)}
+.paper::after{content:"";position:absolute;inset:auto 0 -.5rem;height:.6rem;background:linear-gradient(135deg,#fff5db 50%,transparent 50%) 0 0/1rem .59rem repeat-x,linear-gradient(225deg,#fff5db 50%,transparent 50%) 0 0/1rem .59rem repeat-x}
+#receipt{font:800 1.47rem/1.1 var(--heading);letter-spacing:-.018em}
+.segments{justify-content:center;max-width:20.8rem;gap:.26rem;margin:.75rem auto 1.18rem;border:1px solid #1838362b;border-radius:.82rem;padding:.21rem}
+.segments button{padding:.5rem .3rem;border-radius:.61rem;font-size:.91rem}
+.segments button[aria-pressed=false]:hover{background:#14534e17}
+.segments button[aria-pressed=true]{color:var(--cream);background:var(--pine)}
+.total{font:800 clamp(3.6rem,6.4vw,5.8rem)/1 var(--heading);letter-spacing:0;color:var(--ruby);font-variant-numeric:tabular-nums;text-wrap:balance;overflow-wrap:anywhere}
+.total[data-length=long]{font-size:clamp(1.72rem,3.2vw,2.9rem);line-height:1.13;letter-spacing:-.012em}
+.total[data-length=wide]{font-size:clamp(1.65rem,2.45vw,2.5rem);line-height:1.18}
+[data-state=quiet] .total{color:var(--needle)}
+.explain{font-size:1.02rem;line-height:1.29;font-weight:830;letter-spacing:-.015em;margin:.48rem auto 1.05rem;max-width:23rem;text-wrap:pretty}
+#chart{display:block;width:100%;height:auto;margin:0 auto .8rem}
+.promo,.lines i{background:#228277;fill:#228277}
+.usual,.lines div+div i{background:#bf412d;fill:#bf412d}
+[data-state=quiet] .usual,[data-state=quiet] .lines div+div i{background:#28565a;fill:#28565a}
+.lines{display:grid;gap:.34rem;border-bottom:1px dashed #5e686866;padding-bottom:.9rem;font-variant-numeric:tabular-nums}
+.lines>div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;text-align:left}
+.lines i{display:inline-block;height:.67rem;width:.67rem;border-radius:2px;flex:none}
+.lines .item{gap:.5rem;font-weight:710}
+.lines b{font-weight:920;margin-left:auto}
+#after{font-weight:780;line-height:1.34;margin:.89rem 0 .34rem;text-wrap:balance}
+.fine{font-size:.86rem;color:#51665e;line-height:1.3}
+#unknown{padding:.6rem 0 1.05rem;display:grid;justify-items:center;gap:.95rem}
+#unknown h3{font:800 1.86rem/1.04 var(--heading);letter-spacing:-.018em;text-wrap:balance}
+.rip{font:850 3rem/1.38 var(--heading);width:1.4em;background:#fed892;rotate:-8deg;color:#813c23;border-radius:40% 50% 45% 50%;box-shadow:inset 0 -.08em 0 #eab478}
+#reason{max-width:19rem;text-wrap:pretty}
+#retry{background:var(--pine);color:var(--cream);border-radius:.78rem;padding:.78rem 1rem}
+footer{padding-bottom:1.25rem;color:#bdd8cc;line-height:1.25;font-size:.9rem}
+footer p{max-width:47rem}
+footer button{flex-shrink:0}
+dialog{padding:2rem;color:var(--pine);border:none;background:var(--cream);width:min(32rem,94%);max-height:88dvh;border-radius:1.46rem;box-shadow:0 1.6rem 4rem #031a1d55}
+dialog h2{padding-right:1.6rem;font:800 1.9rem/1.02 var(--heading);letter-spacing:-.024em}
+dialog p,details{margin-top:1.14rem}
+dialog summary{font-weight:850;cursor:pointer}
+dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;max-height:13rem;overflow:auto;font-size:.76rem}
+#close{position:absolute;right:1.1rem;top:1.29rem;border-radius:50%;font:750 1.45rem/1 var(--body);width:2.35rem;height:2.35rem;background:#edebd8}
+dialog::backdrop{background:#031a20b8}
+@media(min-width:52rem) and (max-width:66rem){
+ main{gap:2.2rem;grid-template-columns:1fr 1fr;width:93%}
+ .mascot{left:0;width:12.7rem;bottom:-3.7rem}
+ .balloon{right:1%;font-size:.95rem}
+ .paper{margin-inline:.85rem}
+}
+@media(min-width:52rem) and (max-height:49rem){
+ header{padding-top:.95rem}
+ main{padding-block:.55rem 1.48rem}
+ .buddy{height:7.95rem}
+ .mascot{width:12.7rem;bottom:-4rem}
+ .mascot[data-pose=asleep]{width:11.4rem;bottom:-2.3rem}
+ .paper{padding-block:1.95rem 1rem}
+ .segments{margin:.65rem auto .88rem}
+ .total[data-length=short]{font-size:clamp(3.3rem,5.2vw,4.6rem)}
+ .lines{gap:.2rem;padding-bottom:.72rem}
+ #after{margin-top:.64rem}
+ .explain{margin:.4rem auto .71rem}
+ #chart{max-height:3.2rem}
+ h1,:lang(en) h1{font-size:clamp(3.05rem,4.7vw,4.25rem)}
+ .modes{margin-top:1.2rem}
+ footer{padding-bottom:.68rem}
+}
+@media(max-width:51.99rem){
+ header,footer,main{width:min(32rem,91.4%)}
+ header{padding-top:1rem}
+ .brand{font-size:1.9rem}
+ .rail{gap:.74rem}
+ .rail button{font-size:.86rem}
+ main{grid-template-columns:100%;gap:1.45rem;padding:2.15rem 0 2rem}
+ .shop{display:contents}
+ .shop h1{font-size:clamp(2.42rem,8vw,3.65rem);margin-bottom:.1rem}
+ .kicker{display:none}
+ .lead{font-size:1rem;margin-top:-.76rem}
+ .modes{margin:0 0 -1.05rem}
+ #examples{order:6;margin-top:0;justify-content:center}
+ .machine{order:5}
+ .buddy{height:7.4rem}
+ .mascot{bottom:-3.5rem;width:11.35rem}
+ .mascot[data-pose=asleep]{width:10.6rem;bottom:-2.5rem}
+ .balloon{font-size:.94rem;right:2%;padding:.69rem}
+ .slit{left:0;width:100%}
+ .paper{margin-inline:1.16rem;padding:1.8rem 1rem 1.15rem}
+ .segments button{font-size:.86rem}
+ .lines{font-size:.94rem}
+ footer{display:block;text-align:center}
+ footer button{margin-top:.52rem}
+}
+@media(max-width:23.5rem){
+ .brand{font-size:1.65rem}
+ .rail{gap:.35rem}
+ .rail button{font-size:.78rem}
+ header{gap:.5rem}
+ #privacy svg{display:none}
+ #switch{width:2.25rem;min-height:2.25rem}
+ .paper{margin-inline:.7rem}
+ .values{gap:.65rem}
+ .values input{font-size:1.04rem;padding-inline:.63rem}
+ #manual label{font-size:.865rem}
+ .total[data-length=long]{font-size:1.45rem}
+ .mascot{left:0;width:10rem;bottom:-3rem}
+ .mascot[data-pose=asleep]{width:9.55rem}
+ .balloon{bottom:42%;max-width:46%}
+ .modes button{font-size:.89rem}
+ .segments button{padding:.45rem .15rem;font-size:.78rem}
+ .lines>div{font-size:.85rem}
+ .total{font-size:3rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){
+ button,textarea,input{border:1px solid ButtonText}
+ [aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+ #chart{display:none}
+}
+/* The demo begins with the store. A separate receipt belongs to Trasto. */
+#automatic{margin:1.55rem 0 .45rem}
+.store{border-radius:1.35rem;overflow:hidden;color:var(--pine);background:#fff8e9;box-shadow:0 .4rem 1.8rem #031b1d30}
+.store-head,.cup,#offerLine,#offers{display:flex;align-items:center}
+.store-head{gap:.63rem;background:#efdfc3;padding:.79rem 1.15rem;border-bottom:1px dashed #bb976d}
+.store-head h2{font:800 1.34rem/1.12 var(--heading);letter-spacing:-.03em}
+.store-head>span{margin-left:auto;font-size:.81rem;font-weight:840;color:#684624;text-align:right}
+.cup{color:var(--cream);background:var(--ruby);flex:none;width:2.35rem;height:2.35rem;border-radius:50%;justify-content:center;transform:rotate(-8deg)}
+.cup svg{width:77%;height:77%;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.cup .spark{stroke:var(--gold);stroke-width:2.4}
+#listing{padding:1.2rem 1.4rem .8rem;background:radial-gradient(circle at 97% 120%,#f8eaca,transparent 60%)}
+#offerLine{gap:.8rem;font-size:1.12rem;font-weight:790;line-height:1.14;max-width:22rem}
+#offerValue{flex:none;color:var(--pine);font:800 clamp(3.1rem,5vw,4.1rem)/1 var(--heading);letter-spacing:-.058em;white-space:nowrap}
+#offerDuration{max-width:13rem}
+#termsLink,#noLink,#offerRenewal{margin-top:.35rem;display:block;font-size:.98rem;min-height:1.9rem}
+#noLink,#offerRenewal{padding-top:.23rem}
+#termsLink,#proofLine{color:#943425;text-decoration-color:#94342566}
+#termsLink:hover,#proofLine:hover{color:#741f18;text-decoration-color:currentColor}
+#quotation{padding:.75rem 1.4rem 1rem;background:#ffecbe;border-top:1px dashed #b77742}
+#quotation span,#quotation q{display:block}
+#quotation span{letter-spacing:.1em;text-transform:uppercase;font-size:.68rem;font-weight:960;color:#74301a}
+#quotation q{margin-top:.21rem;font-weight:800;font-size:1rem}
+#offers{margin-top:.97rem;gap:.36rem;flex-wrap:wrap;font-size:.84rem}
+#swap,#fallback{color:#d2ede1;font-size:.87rem}
+#offers button{border:1px solid #d5f7ea57;border-radius:2rem;padding:.54rem .6rem}
+#offers button:hover,#offers button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:#fbd78916}
+#proofLine{font-size:.89rem;margin-top:.25rem}
+#checking{display:grid;place-content:center;min-height:15rem;gap:.75rem}
+#checking span{font-size:4rem;color:var(--ruby)}
+#checking p{font:800 1.4rem var(--heading)}
+@media(max-width:51.99rem){
+ #automatic{margin:0}
+ #offers{gap:.35rem;margin-top:.76rem}
+ #offers button{font-size:.82rem;padding:.5rem .62rem}
+ #fallback{order:7;justify-self:center}
+ .store-head{padding:.64rem .87rem}
+ .store-head h2{font-size:1.17rem}
+ .store-head>span{font-size:.73rem}
+ #listing{padding:.8rem 1rem .5rem}
+ #offerLine{font-size:1rem}
+ #quotation{padding:.68rem 1rem .8rem}
+}
+@media(min-width:52rem) and (max-height:49rem){
+ #automatic{margin-top:1rem}
+ #listing{padding:1rem 1.2rem .55rem}
+}
+@media(forced-colors:active){#offers button[aria-pressed=true]{outline:2px solid currentColor}.store{border:1px solid}}
+#openStore{margin:0 1.15rem 0 0;display:inline-block;font-size:.94rem;color:var(--gold);font-weight:860;text-underline-offset:.22em}
+#openStore:focus-visible{outline:2px solid white;outline-offset:3px}
+#openStore::after{content:" ↗"}
+@media(max-width:51.99rem){#openStore{justify-self:center;order:6;margin:.22rem 0 -.8rem}}
+</style>
+</head>
+<body data-site>
+  <header>
+    <a class="brand" id="home" href="es.html"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 5v30M7 12.5l26 15m0-15-26 15"/></svg>Trasto</a>
+    <div class="rail">
+      <button id="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg><span data-i="local"></span></button>
+      <button id="switch"></button>
+    </div>
+  </header>
+  <main>
+    <section class="shop" aria-labelledby="headline">
+      <div class="kicker"><b></b><span data-i="kicker"></span></div>
+      <h1 id="headline" data-i="headline"></h1>
+      <p id="lead" class="lead" data-i="lead"></p>
+      <section id="automatic" aria-labelledby="merchant">
+        <div class="store">
+          <div class="store-head">
+            <div class="cup"><svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M12 25h34v10a17 17 0 0 1-34 0zm35 3h4a7 7 0 0 1 0 14h-5M9 55h45M22 18c-6-4 5-6 0-11m12 11c-6-4 5-6 0-11"/>
+              <path class="spark" d="M29 30v15m-6-11 12 7m-12 0 12-7"/>
+            </svg></div>
+            <h2 id="merchant">Midnight Coffee</h2>
+            <span data-i="fiction"></span>
+          </div>
+          <div class="price-card" id="listing">
+            <p id="offerLine"><b id="offerValue"></b> <span id="offerDuration"></span></p>
+            <p id="offerRenewal" hidden></p>
+            <button type="button" class="under" id="termsLink" aria-controls="quotation" aria-expanded="false" data-i="termsLink"></button>
+            <div id="noLink" data-i="missingLink" hidden></div>
+          </div>
+          <div id="quotation" hidden><span data-i="publicClause"></span><q id="quote"></q></div>
+        </div>
+        <div id="offers" role="group" aria-labelledby="swap">
+          <span id="swap" data-i="swap"></span>
+          <button data-offer="coffee" data-i="regular"></button>
+          <button data-offer="flat" data-i="flat"></button>
+          <button data-offer="limited" data-i="limited"></button>
+          <button data-offer="mismatch" data-i="mismatch"></button>
+          <button data-offer="missing" data-i="noTerms"></button>
+        </div>
+      </section>
+      <div class="modes" role="group" id="mode" hidden>
+        <button id="sentence" data-i="text"></button>
+        <button id="numbers" data-i="numbers"></button>
+      </div>
+      <section id="written" hidden aria-labelledby="sentence">
+        <div class="row"><label for="terms" data-i="terms"></label><button class="under" data-i="clear" id="clear"></button></div>
+        <textarea rows="3" id="terms" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" translate="no"></textarea>
+        <div class="comparison">
+          <label class="inline"><input type="checkbox" id="together"><span data-i="compare"></span></label>
+          <div id="adbox" hidden>
+            <label for="ad" class="sr" data-i="ad"></label>
+            <input id="ad" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no">
+          </div>
+        </div>
+      </section>
+      <section id="manual" hidden aria-labelledby="numbers">
+        <div class="values">
+          <label for="amount"><span data-i="amount"></span>
+            <input type="text" id="amount" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </label>
+          <label for="renewal"><span data-i="renewal"></span>
+            <input type="text" id="renewal" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div class="row">
+          <label for="duration" data-i="duration"></label><output id="count" for="duration"></output>
+        </div>
+        <input id="duration" type="range" min="1" max="12" value="1" step="1" autocomplete="off">
+        <label class="inline"><input type="checkbox" id="upto"><span data-i="upto"></span></label>
+      </section>
+      <div id="examples" hidden role="group">
+        <span data-i="samples"></span>
+        <button data-example="coffee" data-i="coffee"></button>
+        <button data-example="trial" data-i="trial"></button>
+        <button data-example="limited" data-i="limited"></button>
+        <button data-example="flat" data-i="flat"></button>
+        <button data-example="mismatch" data-i="mismatch"></button>
+      </div>
+      <a id="openStore" href="coffee.html">Ver la tienda (EN)</a> <button id="fallback" class="under" type="button"></button>
+    </section>
+    <section class="machine" aria-labelledby="receipt">
+      <div class="buddy">
+        <span class="star" aria-hidden="true"></span>
+        <div class="mascot" role="img"></div>
+        <span class="balloon" id="murmur"></span>
+      </div>
+      <article>
+        <div class="slit"></div>
+        <div class="paper">
+          <h2 id="receipt" data-i="receipt"></h2>
+          <div class="segments" role="group" id="period">
+            <button data-period="6"></button><button data-period="12"></button><button data-period="24"></button>
+          </div>
+          <div id="checking" hidden><span aria-hidden="true">✳</span><p data-i="checking"></p></div>
+          <div id="known" hidden>
+            <p class="total" id="total"></p>
+            <p class="explain" id="note"></p>
+            <svg id="chart" viewBox="0 0 360 56" aria-hidden="true"></svg>
+            <div class="lines">
+              <div><span class="item"><i></i><span id="intro-label"></span></span><b id="intro-price"></b></div>
+              <div><span class="item"><i></i><span id="regular-label"></span></span><b id="regular-price"></b></div>
+            </div>
+            <p id="after"></p>
+          </div>
+          <div id="unknown" hidden>
+            <div class="rip" aria-hidden="true">?</div>
+            <h3 data-i="unknown"></h3>
+            <p id="reason"></p>
+            <button id="retry" data-i="retry"></button>
+          </div>
+          <p class="fine" id="assumption"></p>
+          <button class="under" id="proofLine" aria-controls="quotation" aria-expanded="false" data-i="proofLine" hidden></button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p data-i="limitations"></p>
+    <button class="under" id="about" data-i="guide"></button>
+  </footer>
+  <div id="announce" role="status" class="sr"></div>
+  <dialog id="help" aria-labelledby="help-title">
+    <button id="close" autofocus>×</button>
+    <h2 id="help-title" data-i="guide"></h2>
+    <p data-i="use"></p><p data-i="privacyInfo"></p><p data-i="boundaries"></p>
+    <details><summary data-i="credits"></summary><pre id="credits"></pre></details>
+  </dialog>
+  <noscript>Esta herramienta local necesita JavaScript. This local tool needs JavaScript.</noscript>
+  <script>"use strict";
+{
+const credits="Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n\nCopyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n";
+// Intentionally small grammar. No NLP, fuzzy matching, URLs, network or page reads.
+// Values are EUR cents per monthly instalment. Keep bundles and annual plans out.
+const digits = '(?:0|[1-9][0-9]{0,5})';
+const esMoney = '('+digits+'(?:,[0-9]{2})?) ?€';
+const enMoney = '€ ?('+digits+'(?:\\.[0-9]{2})?)';
+const monthCount = '([1-9]|1[0-2])';
+const esUnit = '(?: ?/ ?mes| al mes| mensuales)';
+const enUnit = '(?: ?/ ?(?:month|mo)| per month| a month| monthly)';
+const esRate = new RegExp('^'+esMoney+esUnit+'$','iu');
+const enRate = new RegExp('^'+enMoney+enUnit+'$','iu');
+const esIntro = new RegExp('^'+esMoney+'(?:'+esUnit+')? (?:el |durante el |por el )?primer mes$','iu');
+const enIntro = new RegExp('^'+enMoney+'(?:'+enUnit+')? (?:for )?(?:the |your )?first month$','iu');
+const esHeadline = new RegExp('^(?:el |tu )?primer mes:? '+esMoney+'$','iu');
+const enHeadline = new RegExp('^(?:the |your )?first month:? '+enMoney+'$','iu');
+const esLong = new RegExp('^'+esMoney+'('+esUnit+')? (?:por|durante) (hasta )?(?:los )?'+monthCount+' (?:primeros )?(mes|meses)$','iu');
+const enLong = new RegExp('^'+enMoney+'('+enUnit+')? for (up to )?(?:the )?(?:first )?'+monthCount+' (month|months)$','iu');
+const freeEs = new RegExp('^(hasta )?'+monthCount+' (mes|meses) (?:gratis|por 0(?:,00)? ?€)$','iu');
+const freeEn = new RegExp('^(up to )?'+monthCount+' (?:free (month|months)|(month|months) (?:free|for € ?0(?:\\.00)?))$','iu');
+const esRest = new RegExp('^(.{1,110}?)(?: *[,.;·] *| )(?:(?:después|luego|a continuación|desde el segundo mes|a partir del segundo mes|se renueva por|renovación por),? )'+esMoney+esUnit+'\\.?$','iu');
+const enRest = new RegExp('^(.{1,110}?)(?: *[,.;·] *| )(?:then|after that|starting in month 2|renews at|renews for|then renews at),? '+enMoney+enUnit+'\\.?$','iu');
+const esSplit = /(?:desde el|a partir del) segundo mes/iu;
+const enSplit = /starting in month 2/iu;
+
+function compact(value, limit = 260) {
+  // Keep the entire statement. Never make an offer match by silently clipping it.
+  if (typeof value !== 'string' || value.length > limit ||
+      /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/u.test(value))
+    return '';
+  return value.replace(/[ \n\r\t\u00a0\u202f]+/gu,' ').trim();
+}
+
+function cents(value) {
+  const [whole, fraction='0']=value.split(/[,.]/u);
+  return Number(whole)*100+Number(fraction);
+}
+
+function asCents(input) {
+  if(typeof input!=='string' || input.length>9 || !/^(?:0|[1-9][0-9]{0,5})(?:[,.][0-9]{1,2})?$/u.test(input))
+    return null;
+  const [euros,cent='']=input.split(/[,.]/u);
+  return Number(euros)*100+Number(cent.padEnd(2,'0'));
+}
+
+function money(value, lang) {
+  if (!Number.isSafeInteger(value)||Math.abs(value)>2400000000||!['es','en'].includes(lang)) throw Error('amount');
+  const abs=Math.abs(value);
+  let result=String(Math.floor(abs/100));
+  if(abs%100)result+=(lang==='es'?',':'.')+String(abs%100).padStart(2,'0');
+  return (value<0?'−':'')+(lang==='es'?result+'\u00a0€':'€'+result);
+}
+
+const uncertain = reason=>({state:'unknown',reason});
+function grammatical(n,word) {
+  return n===1?/^(mes|month)$/iu.test(word):/^(meses|months)$/iu.test(word);
+}
+
+// A monthly label by itself never proves the length of a promotion. Only
+// use it to cross-check the amount in a complete, explicitly linked clause.
+function advertisedRate(input){
+  const text=compact(input,80);
+  const match=esRate.exec(text)||enRate.exec(text);
+  return match?cents(match[1]):null;
+}
+
+function introOnly(input, lang) {
+  const text=compact(input,128).replace(/\.$/u,'');
+  if (!text || !['es','en'].includes(lang))return null;
+  const es=lang==='es';
+  const single=(es?esIntro:enIntro).exec(text)||(es?esHeadline:enHeadline).exec(text);
+  if(single)return {first:cents(single[1]),duration:1,upTo:false};
+  const trial=(es?freeEs:freeEn).exec(text);
+  if(trial&&grammatical(+trial[2],trial[3]||trial[4]))
+    return {first:0,duration:+trial[2],upTo:!!trial[1]};
+  const multi=(es?esLong:enLong).exec(text);
+  if(!multi||!grammatical(+multi[4],multi[5]))return null;
+  const duration=+multi[4],first=cents(multi[1]);
+  // "€9 for 3 months" is ambiguous. A positive amount needs a monthly unit.
+  if(first>0&&duration>1&&!multi[2])return null;
+  return {first,duration,upTo:!!multi[3]};
+}
+
+function estimate({first,renewal,duration,upTo=false}={},months=12) {
+  if(![first,renewal].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=99999999) ||
+    !Number.isInteger(duration)||duration<1||duration>12||
+    !Number.isInteger(months)||months<1||months>24||typeof upTo!=='boolean')return uncertain('invalid');
+  const n=Math.min(months,duration);
+  const extended=first*n+renewal*(months-n);
+  const standard=months*renewal;
+  const low=upTo?Math.min(extended,standard):extended;
+  const high=upTo?Math.max(extended,standard):extended;
+  return {state:renewal>first?'alert':'quiet',first,renewal,duration,upTo,months,
+    low,high,extended,delta:renewal-first};
+}
+
+function readClause(terms, advertised='',months=12) {
+  const text=compact(terms);
+  if(!text)return uncertain('missing');
+  const es=esRest.exec(text);
+  const match=es||enRest.exec(text);
+  if(!match)return uncertain('format');
+  const lang=es?'es':'en';
+  const base=introOnly(match[1],lang);
+  if(!base || ((es?esSplit:enSplit).test(text)&&(base.duration!==1||base.upTo)))
+    return uncertain('period');
+  if(advertised!==''){
+    const ad=introOnly(advertised,lang);
+    if(!ad||ad.first!==base.first||ad.duration!==base.duration||ad.upTo!==base.upTo)
+      return uncertain('conflict');
+  }
+  return estimate({...base,renewal:cents(match[2])},months);
+}
+
+// Each entry points at exactly one public pricing page. Chrome itself grants an
+// entire origin. Both the script registration and this second guard narrow it.
+const sites=Object.freeze({
+  music:Object.freeze({address:'https://www.spotify.com/es/premium/',name:'Spotify · Premium ES',
+    scope:'section[data-testid="intro-section"]'}),
+  away:Object.freeze({address:'https://orbtile.com/pricing',name:'Orbtile · Away',
+    scope:'main article.away-card'})
+});
+const siteFor=address=>Object.keys(sites).find(k=>sites[k].address===address);
+
+// Public marketing pages only. Hard-coded adapters take precedence over a
+// generic reader, including redirects to another path on their own host.
+
+const listingPath=/^\/(?:(?:en|es)(?:-[a-zA-Z]{2})?\/)?(?:pricing|plans|premium|precios|tarifas|offers|subscriptions|suscripciones|ofertas)\/?$/u;
+const excludedLabel=/^(?:localhost|local|intranet|internal|corp|home|lan|my|portal|admin|accounts?|checkout|login|billing|mail|bank|banking|secure|private|pay|auth|dashboard|app|xn--.*)$/iu;
+const knownHosts=Object.values(sites).map(v=>new URL(v.address).hostname);
+function publicPage(address){
+  if(typeof address!=='string'||address.length>240)return null;
+  let u;
+  try{u=new URL(address);}catch{return null;}
+  if(u.href!==address||u.protocol!=='https:'||u.port||u.username||u.password||
+    address!==u.origin+u.pathname||!listingPath.test(u.pathname))return null;
+  const labels=u.hostname.split('.');
+  if(labels.length<2||labels.length>7||!/^[a-z]{2,24}$/u.test(labels.at(-1))||
+     labels.some(t=>excludedLabel.test(t)||!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/u.test(t)))return null;
+  const key=siteFor(address);
+  if(!key&&knownHosts.includes(u.hostname))return null;
+  return {address,key:key??'custom',origin:u.origin,caption:u.hostname+u.pathname};
+}
+
+// An exact label plus a short root-relative or absolute path on this same
+// approved origin. Never resolve a merchant-supplied URL against a <base> tag.
+const publicLabel=/^(?:(?:monthly )?renewal (?:terms|price|conditions)|(?:see |view )?(?:subscription )?renewal terms|condiciones de renovación|precio de renovación|ver condiciones de renovación)$/iu;
+const renewalLabel=label=>typeof label==='string'&&publicLabel.test(label);
+const publicTermsPaths=Object.freeze([
+  '/renewal-terms','/renewal-terms/','/renewal-terms.txt','/renewal-terms.html',
+  '/terms/renewal','/terms/renewal/','/subscription-terms','/subscription-terms/',
+  '/condiciones-de-renovacion','/condiciones-de-renovacion/','/condiciones/renovacion',
+  '/terms','/terms/','/condiciones','/condiciones/'
+]);
+function publicClause(address,label,raw){
+  const page=publicPage(address);
+  if(!page||page.key!=='custom'||!renewalLabel(label)||typeof raw!=='string')return null;
+  const path=publicTermsPaths.find(item=>raw===item||raw===page.origin+item);
+  return path?page.origin+path:null;
+}
+
+const cardSelector=[
+  '[itemtype="https://schema.org/Offer"]','[data-pricing-card]','[data-price-card]',
+  '.pricing-card','.price-card','.plan-card','article.plan','section.pricing','article.pricing'
+].join(',');
+
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'});
+function madridDay(when) {
+  const values=Object.fromEntries(clock.formatToParts(when).map(({type,value})=>[type,value]));
+  return [values.year,values.month,values.day].join('-');
+}
+
+
+
+function dateOnCard(value) {
+  const months=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const date=/^([1-9]|[12][0-9]|3[01]) de ([a-z]+) de (20[0-9]{2})$/u.exec(value);
+  if(!date)return null;
+  const month=months.indexOf(date[2]);
+  if(month<0)return null;
+  const time=new Date(Date.UTC(+date[3],month,+date[1]));
+  return time.getUTCMonth()===month?time.toISOString().slice(0,10):null;
+}
+
+// The public headline and the small print are part of the same page. This only
+// corroborates their arithmetic. It does not establish a person's eligibility.
+function musicPlan(lines,day) {
+  if(!Array.isArray(lines)||lines.length<2||lines.length>6)return uncertain('changed');
+  const text=lines.map(line=>compact(line,290));
+  if(text.some(t=>!t))return uncertain('changed');
+  const fine=text.filter(s=>/^Solo con Premium /u.test(s));
+  if(fine.length!==1)return uncertain('conflict');
+  const match=/^Solo con Premium (Individual|Duo)\. (.{1,118}\.) ([^.]{1,75}\.) Consulta las condiciones\.(?: La oferta termina el (.{1,32})\.)?$/u.exec(fine[0]);
+  if(!match)return uncertain('changed');
+  const [,plan,statement,condition,expires]=match;
+  const ends=expires?dateOnCard(expires):null;
+  if(expires&&(!ends||typeof day!=='string'||!/^\d{4}-\d\d-\d\d$/u.test(day)||ends<=day))return uncertain('expired');
+  const clauses=readClause(statement);
+  if(clauses.state==='unknown')return clauses;
+  if((plan==='Duo'&&condition!=='Para parejas que convivan.')||
+     (plan==='Individual'&&condition!=='Oferta disponible solo si no has probado Premium.'))
+    return uncertain('eligibility');
+  // Never infer that "sin coste adicional" means an introductory price of zero.
+  // Read only what the eligible card explicitly says. The page can vary by visitor.
+  const rest=text.filter(s=>s!==fine[0]);
+  let title=false,price=false,upTo=clauses.upTo;
+  for (const line of rest) {
+    const offer=/^Prueba (hasta )?([1-9]|1[0-2]) mes(es)? de Premium (Individual|Duo) (sin coste adicional|por (?:0|[1-9]\d{0,5})(?:,\d{2})? ?€)(?:\. (?:Luego|Después), ((?:0|[1-9]\d{0,5})(?:,\d{2})?) ?€\/mes(?:\. Cancela cuando quieras)?)?\.?$/u.exec(line);
+    if(offer){
+      if(title||+offer[2]!==clauses.duration||(+offer[2]===1)===!!offer[3]||offer[4]!==plan)
+        return uncertain('conflict');
+      if(offer[5]==='sin coste adicional'){
+        if(plan!=='Duo')return uncertain('changed');
+        upTo=true;
+      }else if(asCents(offer[5].slice(4).replace(/ ?€$/u,''))!==clauses.first)return uncertain('conflict');
+      upTo=upTo||!!offer[1];
+      if(offer[6]){
+        if(asCents(offer[6])!==clauses.renewal)return uncertain('conflict');
+        price=true;
+      }
+      title=true;
+      continue;
+    }
+    const subsequent=/^(?:Después|Luego), ((?:0|[1-9]\d{0,5})(?:,\d{2})?) ?€\/mes\.?$/u.exec(line);
+    if(!subsequent||asCents(subsequent[1])!==clauses.renewal)return uncertain('conflict');
+    price=true;
+  }
+  if(!title||!price)return uncertain('missing');
+  return {...estimate({...clauses,upTo}),plan:plan==='Duo'?'duo':'solo',ends};
+}
+
+function awayPlan({name,amount,unit,note}) {
+  if(compact(name)!=='Orbtile Away'||!/^\/ ?month$/u.test(compact(unit)))
+    return uncertain('changed');
+  const price=/^€((?:0|[1-9]\d{0,5})(?:\.\d{2})?)$/u.exec(compact(amount));
+  const terms=/^With an Orbtile licence: 50% off, forever\. Without a licence: (.{1,110})$/u.exec(compact(note));
+  if(!price||!terms)return uncertain('eligibility');
+  const result=readClause(terms[1],'€'+price[1]+' for the first month');
+  return result.state==='unknown'?result:{...result,plan:'away',ends:null};
+}
+
+const privateScope='form,input,select,textarea,iframe,canvas,script,[contenteditable],[role="textbox"],[role="dialog"],[inert],[hidden],[aria-hidden="true"]';
+const sensitive=privateScope+',button';
+function safe(node,buttonLabel=false) {
+  return !node.closest(buttonLabel===true?privateScope:sensitive) && !node.isContentEditable && node.checkVisibility({
+    opacityProperty:true,visibilityProperty:true,contentVisibilityAuto:true
+  });
+}
+// innerText can contain transparent digits and omit generated fees.
+// CSS may paint a strike from a wrapper outside the price element.
+function struckAbove(node){
+  let depth=0;
+  for(let n=node;n;n=n.parentElement){
+    if(++depth>48)return true;
+    const css=n.ownerDocument?.defaultView?.getComputedStyle(n);
+    if(css?.textDecorationLine?.includes('line-through'))return true;
+  }
+  return false;
+}
+function uncertainStyle(node){
+  const view=node.ownerDocument?.defaultView;
+  if(!view)return false;
+  const css=view.getComputedStyle(node);
+  if(css.textDecorationLine?.includes('line-through')||css.display==='contents'||
+      css.opacity==='0'||css.visibility==='hidden'||css.fontSize==='0px'||css.color==='rgba(0, 0, 0, 0)')return true;
+  for(const name of ['::before','::after']){
+    const label=view.getComputedStyle(node,name)?.content;
+    if(label&&!['none','normal','""',"''"].includes(label))return true;
+  }
+  return false;
+}
+function fragment(node){
+  if(!node||!safe(node)||node.querySelector(sensitive+',s,del,strike')||node.childElementCount>7)return '';
+  if(struckAbove(node)||uncertainStyle(node))return '';
+  const nested=node.querySelectorAll?.('*')??[];
+  if(nested.length>18)return '';
+  for(const child of nested)if(!safe(child)||uncertainStyle(child))return '';
+  return compact(node.innerText,290);
+}
+
+function inspectSite(address,doc,at) {
+  const key=siteFor(address);
+  if(!key||doc.visibilityState!=='visible'||doc.prerendering)return uncertain('outside');
+  const container=doc.querySelectorAll(sites[key].scope);
+  if(container.length!==1||!safe(container[0]))return uncertain('missing');
+  const parent=container[0];
+  if(key==='music'){
+    const paragraphs=parent.querySelectorAll('p');
+    if(paragraphs.length>6)return uncertain('changed');
+    return musicPlan(Array.from(paragraphs,fragment),madridDay(at));
+  }
+  const one=selector=>{
+    const nodes=parent.querySelectorAll(selector);
+    return nodes.length===1?fragment(nodes[0]):'';
+  };
+  return awayPlan({name:one('span.kicker'),amount:one('div.amount > b'),
+    unit:one('div.amount > span'),note:one('p.away-price-note')});
+}
+
+
+const annotate=(result,source)=>result.state==='unknown'?result:{...result,plan:'monthly',ends:null,source};
+
+// Only a short, standalone, static public price clause is evidence. Never
+// parse fetched markup as a DOM, run scripts or load nested subresources.
+function clauseText(body,mime){
+  if(typeof body!=='string'||body.length>16384||!['text/plain','text/html'].includes(mime))return '';
+  let text=body.trim();
+  if(mime==='text/html'){
+    const wrapper=/^(?:<!doctype html>\s*)?(?:<html(?: lang="(?:en|es)")?>\s*)?(?:<head>\s*(?:<meta charset="utf-8"\s*\/?>\s*)?<title>(?:renewal terms|condiciones de renovación)<\/title>\s*<\/head>\s*)?(?:<body>\s*)?(?:<main>\s*)?(?:<h1>(?:renewal terms|condiciones de renovación)<\/h1>\s*)?<p>([^<>]{1,320})<\/p>\s*(?:<\/main>\s*)?(?:<\/body>\s*)?(?:<\/html>)?$/iu.exec(text);
+    if(!wrapper)return '';
+    text=wrapper[1].replace(/&(?:euro|#8364|#x20ac);/giu,'€').replace(/&(?:nbsp|#160);/giu,' ');
+  }
+  if(mime==='text/plain')text=text.replace(/^(?:renewal terms|condiciones de renovación)[: ]*\r?\n+/iu,'');
+  return compact(text);
+}
+
+function matchClause(plan,body,mime){
+  if(plan?.state!=='lookup')return uncertain('unverified');
+  const line=clauseText(body,mime);
+  if(!line)return uncertain('unverified');
+  const parsed=readClause(line);
+  if(parsed.state==='unknown')return uncertain('unverified');
+  if(parsed.first!==plan.first||
+    (plan.duration!==null&&(parsed.duration!==plan.duration||parsed.upTo!==plan.upTo)))
+    return uncertain('conflict');
+  return annotate(parsed,'link');
+}
+
+// Read one unambiguous EUR offer inside a visible price card. No page-wide
+// text, fields, profile names or link destinations leave this reader.
+
+const priceParts='p,small,li,h2,h3,strong,.price,.pricing,.amount,.terms,.period,.billing,.duration,.renewal,[data-price],[itemprop="price"]';
+const forbiddenCard='form,input,textarea,select,iframe,canvas,script,[role="combobox"],[contenteditable],[role="dialog"],[role="textbox"],s,del,strike';
+const caution=/(?:€|[$£¥]|(?:^|\s)(?:EUR|USD|GBP|free|gratis|payments?|months?|monthly|mo|mes(?:es)?|mensuales|renews?|then|después|luego|year(?:ly)?|annual(?:ly)?|anual(?:es)?|año|semanal|weekly|billed|VAT|IVA|fees?|tax(?:es)?|per user|por usuario|minimum|mínimo|commitment|permanencia|except|expires?|termina|valid until|conditions apply|subject to|siempre que|eligible|excl\.?|for new|solo para|taxes excluded|excludes|extra|additional|plus|limited to|sin impuestos|impuestos|gastos|tarifas|charges?|one[ -]time|activation|surcharge|deposit|setup|cuota|recargo|alta|matrícula|depósito|cargos?|instalación|cancelación|excepto|sujeto a|finaliza)(?:\s|[.,:]|$))/iu;
+function signature(text){
+  for(const locale of ['en','es']){
+    const intro=introOnly(text,locale);
+    if(intro)return {...intro,locale};
+  }
+  const first=advertisedRate(text);
+  return first===null?null:{first,duration:null,upTo:null};
+}
+
+function sniffOffer(lines,links,address){
+  if(publicPage(address)?.key!=='custom')return uncertain('outside');
+  if(!Array.isArray(lines)||lines.length>16||!Array.isArray(links)||links.length>6)return uncertain('changed');
+  const relevant=[];
+  for(const line of lines){
+    const text=compact(line,290);
+    if(!text)return uncertain('changed');
+    if(caution.test(text)&&!renewalLabel(text))relevant.push(text);
+  }
+  if(relevant.length===0)return uncertain('missing');
+  if(relevant.length>5)return uncertain('multiple');
+  const sentence=relevant.join(' ');
+  const whole=readClause(sentence);
+  if(whole.state!=='unknown')return annotate(whole,'page');
+  // A headline might be split over several lines and repeated in full
+  // underneath. Check both versions before treating it as one offer.
+  for(let i=1;i<relevant.length;i++){
+    const ad=relevant.slice(0,i).join(' ');
+    const terms=relevant.slice(i).join(' ');
+    const parsed=readClause(terms);
+    if(parsed.state==='unknown')continue;
+    const headline=signature(ad);
+    if(!headline||parsed.first!==headline.first||
+      (headline.duration!==null&&(parsed.duration!==headline.duration||parsed.upTo!==headline.upTo)))
+      return uncertain('conflict');
+    return annotate(parsed,'page');
+  }
+  const promo=signature(sentence);
+  if(!promo)return uncertain(relevant.length>1?'conflict':'format');
+  const renewal=links.filter(link=>link&&renewalLabel(link.label));
+  if(renewal.length!==1)return uncertain(renewal.length?'conflict':'unverified');
+  const target=publicClause(address,renewal[0].label,renewal[0].raw);
+  if(!target)return uncertain('unverified');
+  // No raw page text in the request plan.
+  return {state:'lookup',target,...promo};
+}
+
+function seeOffer(address,doc){
+  const page=publicPage(address);
+  if(!page||page.key!=='custom'||doc.visibilityState!=='visible'||doc.prerendering)return uncertain('outside');
+  const found=doc.querySelectorAll(cardSelector);
+  if(found.length>8)return uncertain('multiple');
+  const visible=Array.from(found).filter(safe);
+  if(visible.length!==1)return uncertain(visible.length?'multiple':'missing');
+  return readCard(visible[0],address);
+}
+
+// An unstructured charge outside the selected price paragraphs is a veto,
+// never an extra source of pricing. Walk only the bounded visible card.
+// Never read control values. A public button label can veto a misleading total.
+function cleanStructure(card,blocks){
+  if(struckAbove(card))return false;
+  const stack=[card];
+  let budget=96;
+  while(stack.length){
+    const current=stack.pop();
+    if(--budget<0)return false;
+    if(current.matches?.('svg,img,style,noscript,template'))continue;
+    if(current.matches?.('button,[role="button"]')){
+      if(!safe(current,true))continue;
+      if(current.form||current.childElementCount>7||uncertainStyle(current))return false;
+      const caption=current.innerText;
+      const label=compact(caption,130);
+      if(caution.test(label)||(!label&&caption))return false;
+      continue;
+    }
+    if(current!==card&&!safe(current)){
+      // display:contents discards the box but still renders its children.
+      if(current.ownerDocument?.defaultView?.getComputedStyle(current)?.display==='contents')return false;
+      continue;
+    }
+    if(uncertainStyle(current))return false;
+    if(current.matches?.('a[href]')||blocks.includes(current))continue;
+    const children=current.childNodes??[];
+    if(children.length>32)return false;
+    for(const node of children){
+      if(node.nodeType===1)stack.push(node);
+      if(node.nodeType!==3)continue;
+      if(node.length>290||caution.test(node.nodeValue))return false;
+    }
+  }
+  return true;
+}
+
+function readCard(card,address,sampleLinks=null){
+  if(card.querySelector(forbiddenCard))return uncertain('changed');
+  // Prefer the surrounding paragraph over a bold or small fragment nested
+  // inside it. A heading on the card can identify the plan but is never kept.
+  const parts=card.querySelectorAll(priceParts);
+  if(parts.length>32)return uncertain('changed');
+  const candidates=Array.from(parts);
+  const blocks=candidates.filter(n=>!candidates.some(p=>p!==n&&p.contains(n)));
+  if(!cleanStructure(card,blocks))return uncertain('changed');
+  const visible=blocks.filter(safe);
+  const lines=visible.map(fragment);
+  if(sampleLinks!==null)return sniffOffer(lines,sampleLinks,address);
+  const links=[];
+  const anchors=card.querySelectorAll('a[href]');
+  if(anchors.length>6)return uncertain('changed');
+  for(const node of anchors){
+    if(!safe(node))continue;
+    const label=fragment(node);
+    if(renewalLabel(label)){
+      // A <base> must not silently point the label somewhere else.
+      const raw=node.getAttribute('href');
+      const target=publicClause(address,label,raw);
+      if(!target||node.href!==target||node.hasAttribute('download'))return uncertain('unverified');
+      // A verified terminal link can share a paragraph with the headline.
+      // Keep every other word. An annual fee or qualifier still vetoes it.
+      const owner=visible.findIndex(parent=>parent.contains(node));
+      if(owner>=0&&lines[owner].endsWith(' '+label))
+        lines[owner]=lines[owner].slice(0,-label.length).trimEnd();
+      links.push({label,raw});
+    }else if(caution.test(label))return uncertain('conflict');
+  }
+  return sniffOffer(lines,links,address);
+}
+
+// Coalesce DOM changes. Look at structure, never the text of unrelated nodes.
+// Forget outstanding work as soon as the promo changes or the tab disappears.
+function affectsPrice(records,selector,previous=[]){
+  for(const record of records){
+    const target=record.target.nodeType===1?record.target:record.target.parentElement;
+    if(target?.closest?.(selector))return true;
+    // A previous card might just have lost its class or been hidden by an
+    // ancestor. Keep at most eight element references, never attribute values.
+    if(record.type==='attributes'&&previous.some(n=>n===target||target?.contains?.(n)))return true;
+    if(record.type==='childList'){
+      for(const list of [record.addedNodes,record.removedNodes]){
+        for(const node of list)if(node.nodeType===1&&(node.matches(selector)||node.querySelector(selector)))return true;
+      }
+    }
+  }
+  return false;
+}
+function followPrice({selector,root,active,read,clear,paint,observe,wait=320,maxPerMinute=12,clock=()=>Date.now(),later=setTimeout,cancel=clearTimeout}){
+  let revision=0,current=false,timer=null,assigned=false,pendingResume=false,stopped=false,settled=false;
+  const times=[];
+  let previous=[];
+  function invalidate(recheck=false){
+    revision++;
+    settled=false;
+    cancel(timer);
+    timer=null;
+    if(assigned||(!recheck&&pendingResume))clear(recheck);
+    pendingResume=recheck&&(assigned||pendingResume);
+    assigned=false;
+  }
+  async function check(){
+    timer=null;
+    if(!current||!active()){pause();return;}
+    const snapshot=revision;
+    pendingResume=false;
+    assigned=settled=true;
+    if(maxPerMinute)times.push(clock());
+    const cards=root.querySelectorAll?.(selector);
+    previous=cards?.length<=8?Array.from(cards):[];
+    let result=null;
+    try{result=await read();}catch{/* The permission or document may have gone away. */}
+    if(current&&snapshot===revision&&active())paint(result);
+  }
+  function queue(){
+    if(!current||!active()){pause();return;}
+    invalidate(true);
+    const now=clock();
+    while(times.length&&(now-times[0]>=60000||now<times[0]))times.shift();
+    const delay=maxPerMinute&&times.length>=maxPerMinute?Math.max(wait,60000-(now-times[0])+1):wait;
+    timer=later(check,delay);
+  }
+  const watcher=observe(records=>{
+    if(current&&affectsPrice(records,selector,previous))queue();
+  });
+  function pause(){
+    if(!current)return;
+    current=false;
+    previous=[];
+    watcher.disconnect();
+    invalidate();
+  }
+  function start(){
+    if(stopped||!active()){pause();return;}
+    if(current)return;
+    current=true;
+    watcher.observe(root,{childList:true,characterData:true,subtree:true,attributes:true,
+      attributeFilter:['class','style','hidden','inert','aria-hidden','href','download','open','contenteditable',
+        'data-testid','data-price','data-price-card','data-pricing-card','itemprop','itemtype']});
+    queue();
+  }
+  return {start,pause,stop(){stopped=true;pause();},get revision(){return revision;},
+    ready:()=>current&&settled&&active()};
+}
+
+const labels={
+  es:{
+    title:'Trasto · La letra pequeña',local:'Solo en tu equipo',switchTo:'EN',lang:'Switch to English',
+    kicker:'Letra pequeña  /  automática',headline:'¿Y después, cuánto?',lead:'Cambia la oferta. Trasto revisa la letra pequeña por su cuenta.',
+    fiction:'Tienda ficticia',termsLink:'Condiciones de renovación',publicClause:'Documento de ejemplo',missingLink:'Falta el precio de renovación',
+    swap:'Prueba',regular:'Oferta',noTerms:'Sin datos',checking:'Comprobando el precio…',checkingShort:'Un segundo…',
+    proofLine:'Ver la frase',hideLine:'Ocultar la frase',returnAuto:'Volver a la lectura automática',fallback:'Comprobar otra oferta a mano',
+    linked:'Fuente · Condiciones enlazadas del ejemplo.',visibleRate:'Fuente · La propia oferta.',
+    unverified:'Veo la oferta, pero no está claro el precio de renovación. Compruébalo antes de pagar.',
+    manualLead:'Introduce los importes mensuales o pega solo la frase con el precio.',
+    listings:{
+      coffee:['5 €','el primer mes','5 € el primer mes. Después, 20 € al mes.'],
+      limited:['8 €','al mes durante hasta 3 meses','8 € al mes durante hasta 3 meses. Luego, 15 € al mes.'],
+      flat:['5 €','el primer mes',null,'Luego, 5 € al mes.'],
+      mismatch:['5 €','el primer mes','9 € el primer mes. Después, 20 € al mes.'],
+      missing:['5 €','el primer mes',null]
+    },
+    mode:'Cómo introducir el precio',text:'Leer una oferta',numbers:'Usar cifras',terms:'Condiciones de la oferta',clear:'Borrar',
+    compare:'Comprobar también el precio del anuncio',ad:'Frase de bienvenida del anuncio',
+    placeholder:'5 € el primer mes. Después, 20 € al mes.',adHint:'5 € el primer mes',
+    amount:'Oferta al mes (€)',renewal:'Luego al mes (€)',duration:'Duración de la oferta',upto:'Es una duración máxima',
+    samples:'Prueba',exampleGroup:'Ejemplos que sustituyen la frase',coffee:'5 € → 20 €',trial:'Gratis',limited:'Hasta 3 meses',flat:'Sin subida',mismatch:'No cuadra',
+    receipt:'Si te quedas…',period:'Meses que quieres comparar',plural:'meses',one:'mes',
+    unknown:'No me salen las cuentas',retry:'Introducir las cifras',missing:'Me falta el precio de renovación. Pega la frase completa con las dos tarifas.',
+    format:'Necesito una oferta en euros con dos precios y renovación mensual. Si hay permanencia, impuestos o varias tarifas, comprueba los términos completos.',
+    periodError:'Me falta saber cuánto dura la oferta o si ese importe es por mes. No voy a adivinarlo.',
+    conflict:'El precio inicial o la duración no coinciden con el anuncio. Comprueba el plan y sus condiciones.',
+    invalid:'Usa importes en euros desde 0 hasta 999999,99 con dos decimales como máximo. Sin símbolos ni separadores de miles.',
+    alert:'¡Mira el asterisco!',quiet:'Todo en su sitio.',ask:'Me falta una pista.',range:'Ojo con el «hasta».',
+    rise:'Después sube {delta} al mes.',same:'La cuota mensual se mantiene.',drop:'Después baja {delta} al mes.',
+    exact:'La oferta dura {time}. Luego, {renewal} al mes.',
+    possible:'El intervalo incluye el caso sin descuento. El desglose supone {time} de oferta.',
+    bound:'Es un máximo de {time}. Luego, {renewal} al mes.',
+    intro:'Con oferta',standard:'Tarifa normal',renew:'Después',mul:'{count} × {rate}',
+    manual:'Cálculo con tus cifras.',compared:'Coinciden importe y duración.',clause:'Según la frase que has pegado.',sample:'Ejemplo de precio mensual.',
+    unknownNote:'Si no lo veo claro, dejo el total en blanco.',
+    limitations:'Solo euros y cuotas mensuales. Comprueba requisitos, impuestos y permanencia antes de contratar.',
+    guide:'Qué puede comprobar',close:'Cerrar ayuda',credits:'Licencias de las tipografías',
+    use:'La tienda ficticia y sus condiciones están incluidas en la página. Elige una oferta y observa cómo la revisa Trasto. También puedes comprobar otro precio a mano.',
+    privacyInfo:'Esta demo funciona en una sola pestaña. No lee otras webs, no guarda el texto ni consulta precios externos. Para otras webs se requiere la extensión de Chrome y dar permiso a cada página de precios.',
+    boundaries:'El resultado suma cuotas mensuales según las cifras indicadas. No verifica que te corresponda la promoción ni incluye importes adicionales. Con «hasta» enseña el intervalo entre recibir la duración máxima y no recibir descuento. La comparación solo comprueba el importe y la duración, sin autenticar el plan ni el comercio.',
+    poses:{warning:'Trasto enseña el asterisco de un recibo.',inspect:'Trasto estudia un recibo con la lupa.',asleep:'Trasto duerme sobre su cola.'},
+    examples:{
+      coffee:['5 € el primer mes. Después, 20 € al mes.'],
+      trial:['3 meses gratis. Luego, 11,99 € al mes.'],
+      limited:['8 € al mes durante hasta 3 meses. Luego, 15 € al mes.'],
+      flat:['5 € el primer mes. Luego, 5 € al mes.'],
+      mismatch:['9 € el primer mes. Después, 20 € al mes.','5 € el primer mes']
+    }
+  },
+  en:{
+    title:'Trasto · Fine print',local:'On this device',switchTo:'ES',lang:'Cambiar a español',
+    kicker:'Fine print  /  automatic',headline:'What’s the next bill?',lead:'Change the offer. Trasto checks the renewal.',
+    fiction:'Sample shop',termsLink:'Renewal terms',publicClause:'Sample document',missingLink:'Renewal price missing',
+    swap:'Try',regular:'Intro deal',noTerms:'No terms',checking:'Checking the price…',checkingShort:'One second…',
+    proofLine:'Show me the line',hideLine:'Hide the line',returnAuto:'Back to automatic checks',fallback:'Check a different offer by hand',
+    linked:'Source · Linked renewal terms in this demo.',visibleRate:'Source · On the price card.',
+    unverified:'I can see the offer, but there’s no clear renewal price. Check before paying.',
+    manualLead:'Enter the monthly rates or paste just the pricing sentence.',
+    listings:{
+      coffee:['€5','for the first month','€5 for the first month. Then €20/month.'],
+      limited:['€8','per month for up to 3 months','€8 per month for up to 3 months. Then €15/month.'],
+      flat:['€5','for the first month',null,'Then €5/month.'],
+      mismatch:['€5','for the first month','€9 for the first month. Then €20/month.'],
+      missing:['€5','for the first month',null]
+    },
+    mode:'How to enter the price',text:'Read an offer',numbers:'Use numbers',terms:'Offer terms',clear:'Clear',
+    compare:'Check the advertised price too',ad:'Introductory phrase from the ad',
+    placeholder:'€5 for the first month. Then €20/month.',adHint:'€5 for the first month',
+    amount:'Intro per month (€)',renewal:'Then per month (€)',duration:'Intro period',upto:'This is a maximum',
+    samples:'Try',exampleGroup:'Examples replace the current offer',coffee:'€5 → €20',trial:'Free trial',limited:'Up to 3 months',flat:'Flat price',mismatch:'Mismatch',
+    receipt:'If you stay for…',period:'Months to compare',plural:'months',one:'month',
+    unknown:'I can’t confirm the total',retry:'Enter the numbers',missing:'I need a renewal price. Paste the full sentence with both rates.',
+    format:'I need two euro prices and monthly renewal. Check the full terms if there’s an annual commitment, tax or more than one offer.',
+    periodError:'How long is the deal, and is that amount per month? I’d rather leave the total blank.',
+    conflict:'The starting price or duration differs from the ad. Check that the offer and terms describe the same plan.',
+    invalid:'Enter amounts from 0 to 999999.99 with up to two decimals. Leave out symbols and thousands separators.',
+    alert:'The price goes up!',quiet:'Nothing to flag.',ask:'I need another clue.',range:'Careful with “up to”.',
+    rise:'It goes up by {delta} a month.',same:'The monthly rate stays the same.',drop:'It goes down by {delta} a month.',
+    exact:'The offer lasts {time}. Then it’s {renewal} a month.',
+    possible:'The range includes getting no discount. This breakdown assumes {time} at the intro rate.',
+    bound:'Up to {time} at the intro rate. Then {renewal} a month.',
+    intro:'Intro',standard:'Regular',renew:'Then',mul:'{count} × {rate}',
+    manual:'Calculated from your figures.',compared:'Intro price and duration match.',clause:'Based on the pasted sentence.',sample:'Example monthly pricing.',
+    unknownNote:'When the evidence is unclear I leave the total blank.',
+    limitations:'Monthly payments in euros only. Check eligibility, taxes and commitments before subscribing.',
+    guide:'What I can check',close:'Close help',credits:'Font licences',
+    use:'The sample shop and its renewal document are built into this page. Pick an offer to watch Trasto check it. You can also try your own prices using “Check a different offer by hand”.',
+    privacyInfo:'This demo runs in one tab. It never reads other websites, stores input or sends requests for prices. Real websites require the separate Chrome add-on and approval for each pricing page.',
+    boundaries:'The total adds up the monthly fees you provide. It cannot verify your eligibility and excludes other fees. “Up to” shows a range from getting the full promotion to getting no discount. Only the introductory amount and duration are compared. Check the merchant and plan yourself.',
+    poses:{warning:'Trasto holds up the asterisk on a receipt.',inspect:'Trasto inspects a receipt with his lens.',asleep:'Trasto is asleep on his tail.'},
+    examples:{
+      coffee:['€5 for the first month. Then €20/month.'],
+      trial:['3 free months. Then €11.99/month.'],
+      limited:['€8 per month for up to 3 months. Then €15/month.'],
+      flat:['€5 for the first month. Then €5/month.'],
+      mismatch:['€9 for the first month. Then €20/month.','€5 for the first month']
+    }
+  }
+};
+function interpolate(template,parts){
+  return template.replace(/\{([a-z]+)\}/gu,(_,key)=>{
+    if(!Object.hasOwn(parts,key))throw Error(key);
+    return String(parts[key]);
+  });
+}
+
+// Standalone store. Use the same DOM reader and matcher, with a bundled
+// document replacing the optional network request. No URL can be supplied.
+let automatic=true,offerId='coffee',receipt=null;
+const storeAddress='https://coffeecup.example/pricing';
+function openQuotation(open){
+  const w=lang(),available=automatic&&!!w.listings[offerId][2];
+  const visible=open&&available;
+  el('quotation').hidden=!visible;
+  show('quote',visible?w.listings[offerId][2]:'');
+  for(const id of ['termsLink','proofLine'])el(id).setAttribute('aria-expanded',visible);
+  show('proofLine',visible?w.hideLine:w.proofLine);
+}
+function pickDeal(key){
+  offerId=key;
+  const [amount,interval,clause,inline]=lang().listings[key];
+  openQuotation(false);
+  receipt=null;
+  show('offerValue',amount);
+  show('offerDuration',interval);
+  show('offerRenewal',inline??'');
+  el('offerRenewal').hidden=!inline;
+  el('termsLink').hidden=!clause;
+  el('noLink').hidden=!!(clause||inline);
+  each('[data-offer]',b=>b.setAttribute('aria-pressed',b.dataset.offer===key));
+  render();
+  watchShop.start();
+}
+function readDeal(){
+  const link=el('termsLink');
+  const refs=link.hidden?[]:[{label:link.textContent,raw:'/renewal-terms'}];
+  const plan=readCard(el('listing'),storeAddress,refs);
+  if(plan.state!=='lookup')return plan;
+  // Only after a recognized introduction with no renewal on the card.
+  return matchClause(plan,lang().listings[offerId][2],'text/plain');
+}
+function manualEntry(){
+  automatic=false;
+  watchShop.pause();
+  openQuotation(false);
+  render();
+}
+function installStore(){
+  const watcher=followPrice({
+    maxPerMinute:0,selector:'#listing',root:el('listing'),
+    active:()=>automatic&&document.visibilityState==='visible'&&!document.prerendering,
+    read:readDeal,
+    clear:()=>{receipt=null;if(automatic)render();},
+    paint:model=>{receipt=model||uncertain('unverified');render();},
+    observe:callback=>new MutationObserver(callback)
+  });
+  el('termsLink').onclick=el('proofLine').onclick=()=>openQuotation(el('quotation').hidden);
+  each('[data-offer]',b=>b.onclick=()=>pickDeal(b.dataset.offer));
+  el('fallback').onclick=()=>{
+    if(automatic){manualEntry();return;}
+    automatic=true;
+    numericMode=false;
+    pickDeal(offerId);
+  };
+  document.addEventListener('visibilitychange',watcher.start);
+  document.addEventListener('prerenderingchange',watcher.start);
+  addEventListener('pageshow',watcher.start);
+  return watcher;
+}
+
+// Static page. All user input stays in the active document.
+const el=id=>document.getElementById(id);
+const each=(selector,fn)=>document.querySelectorAll(selector).forEach(fn);
+const show=(id,text)=>{el(id).textContent=text;};
+let locale=document.documentElement.lang;
+let period=12, numericMode=false, selected='coffee', reuseNumbers=false, timer;
+const lang=()=>labels[locale];
+const euros=n=>money(n,locale);
+const durationText=n=>n+' '+lang()[n===1?'one':'plural'];
+const time=()=>Number(el('duration').value);
+const inserted=(id,v)=>interpolate(lang()[id],v);
+
+function paintBars(model){
+  const graph=el('chart');
+  graph.replaceChildren();
+  const max=Math.max(model.first,model.renewal,1);
+  const width=360/model.months,space=model.months===24?3:5;
+  for(let i=0;i<model.months;i++){
+    const isIntro=i<model.duration;
+    const value=isIntro?model.first:model.renewal;
+    const height=4+50*value/max;
+    const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    for(const [key,val] of Object.entries({x:i*width+space/2,y:55-height,width:width-space,height,rx:Math.min(height/2,4),
+      class:isIntro?'promo':'usual'}))rect.setAttribute(key,val);
+    graph.append(rect);
+  }
+}
+function say(text){
+  clearTimeout(timer);
+  show('announce','');
+  timer=setTimeout(()=>show('announce',text),300);
+}
+function getModel(){
+  if(automatic)return !receipt?uncertain('checking'):
+    receipt.state==='unknown'?receipt:{...receipt,...estimate(receipt,period)};
+  if(numericMode)return estimate({first:asCents(el('amount').value),renewal:asCents(el('renewal').value),
+    duration:time(),upTo:el('upto').checked},period);
+  const active=el('together').checked;
+  const ad=active?el('ad').value:'';
+  if(active&&!compact(ad,128))return uncertain('conflict');
+  return readClause(el('terms').value,ad,period);
+}
+
+function render(){
+  const m=getModel(),w=lang();
+  const unknown=m.state==='unknown',checking=unknown&&m.reason==='checking';
+  el('automatic').hidden=!automatic;
+  el('mode').hidden=el('examples').hidden=automatic;
+  show('lead',automatic?w.lead:w.manualLead);
+  show('fallback',automatic?w.fallback:w.returnAuto);
+  el('proofLine').hidden=!automatic||checking||!w.listings[offerId][2];
+  el('checking').hidden=!checking;
+  const pose=unknown||m.upTo?'inspect':m.state==='alert'?'warning':'asleep';
+  const mascot=document.querySelector('.mascot');
+  mascot.dataset.pose=pose;
+  mascot.setAttribute('aria-label',w.poses[pose]);
+  document.querySelector('.machine').dataset.state=m.state;
+  show('murmur',checking?w.checkingShort:unknown?w.ask:m.upTo?w.range:w[m.state]);
+  el('written').hidden=automatic||numericMode;
+  el('manual').hidden=automatic||!numericMode;
+  el('adbox').hidden=!el('together').checked;
+  el('sentence').setAttribute('aria-pressed',!numericMode);
+  el('numbers').setAttribute('aria-pressed',numericMode);
+  each('[data-period]',b=>b.setAttribute('aria-pressed',+b.dataset.period===period));
+  each('[data-example]',b=>b.setAttribute('aria-pressed',!numericMode&&selected===b.dataset.example));
+  show('count',durationText(time()));
+  el('duration').setAttribute('aria-valuetext',durationText(time()));
+  el('unknown').hidden=!unknown||checking;
+  el('retry').hidden=automatic||numericMode;
+  el('known').hidden=unknown;
+  el('amount').setAttribute('aria-invalid',numericMode&&asCents(el('amount').value)===null);
+  el('renewal').setAttribute('aria-invalid',numericMode&&asCents(el('renewal').value)===null);
+  if(unknown){
+    for(const id of ['total','intro-label','intro-price','regular-label','regular-price','note','after','chart'])show(id,'');
+    if(checking){
+      clearTimeout(timer);
+      for(const id of ['assumption','announce','reason'])show(id,'');
+      return;
+    }
+    const why=w[m.reason==='period'?'periodError':m.reason]||w.format;
+    show('reason',why);
+    show('assumption',w.unknownNote);
+    say(w.unknown+'. '+why);
+    return;
+  }
+  show('reason','');
+  const total=m.low===m.high?euros(m.low):euros(m.low)+' – '+euros(m.high);
+  el('total').dataset.length=total.length>23?'wide':total.length>12?'long':'short';
+  show('total',total);
+  const length=durationText(m.duration);
+  const after=inserted(m.upTo?'bound':'exact',{time:length,renewal:euros(m.renewal)});
+  const n=Math.min(m.duration,period);
+  const note=m.upTo?inserted('possible',{time:length}):m.delta===0?w.same:inserted(
+    m.delta>0?'rise':'drop',{delta:euros(Math.abs(m.delta))});
+  show('note',note);
+  show('intro-label',inserted('mul',{count:n,rate:euros(m.first)}));
+  show('intro-price',euros(n*m.first));
+  show('regular-label',inserted('mul',{count:period-n,rate:euros(m.renewal)}));
+  show('regular-price',euros((period-n)*m.renewal));
+  show('after',after);
+  show('assumption',automatic?(m.source==='link'?w.linked:w.visibleRate):numericMode?w.manual:el('together').checked?w.compared:selected?w.sample:w.clause);
+  paintBars(m);
+  say(durationText(period)+'. '+total+'. '+after+' '+note);
+}
+
+function switchMode(useNumbers){
+  if(useNumbers&&!numericMode&&!reuseNumbers){
+    const sample=getModel();
+    if(sample.state!=='unknown'){
+      const input=n=>(n/100).toFixed(2).replace(/\.00$/u,'').replace('.',locale==='es'?',':'.');
+      el('amount').value=input(sample.first);
+      el('renewal').value=input(sample.renewal);
+      el('duration').value=String(sample.duration);
+      el('upto').checked=sample.upTo;
+    }else{
+      el('amount').value='';
+      el('renewal').value='';
+      el('duration').value='1';
+      el('upto').checked=false;
+    }
+  }
+  if(useNumbers)reuseNumbers=true;
+  numericMode=useNumbers;
+  render();
+}
+function choose(key){
+  selected=key;
+  reuseNumbers=false;
+  const [sentence='',ad='']=key?lang().examples[key]:[];
+  el('terms').value=sentence;
+  el('ad').value=ad;
+  el('together').checked=!!ad;
+  numericMode=false;
+  render();
+}
+function translate(){
+  const w=lang();
+  document.documentElement.lang=locale;
+  document.title=w.title;
+  if(document.body?.hasAttribute('data-site')){
+    const home=el('home');
+    show('openStore',locale==='es'?'Ver la tienda (EN)':'See Trasto in the shop');
+    home.href=locale==='es'?'es.html':'index.html';
+    home.setAttribute('aria-label',locale==='es'?'Volver a la historia de Trasto':'Back to Trasto’s story');
+  }
+  each('[data-i]',node=>{node.textContent=w[node.dataset.i];});
+  each('[data-period]',node=>{node.textContent=durationText(+node.dataset.period);});
+  for(const [id,key] of Object.entries({'switch':'lang',close:'close',period:'period',mode:'mode',examples:'exampleGroup'}))
+    el(id).setAttribute('aria-label',w[key]);
+  show('switch',w.switchTo);
+  el('terms').placeholder=w.placeholder;
+  el('ad').placeholder=w.adHint;
+  if(automatic){pickDeal(offerId);return;}
+  if(selected&&!numericMode){const reuse=reuseNumbers;choose(selected);reuseNumbers=reuse;}
+  else render();
+}
+const watchShop=installStore();
+el('sentence').onclick=()=>switchMode(false);
+el('numbers').onclick=()=>switchMode(true);
+el('retry').onclick=()=>{switchMode(true);el('amount').focus();};
+el('switch').onclick=()=>{locale=locale==='es'?'en':'es';translate();};
+el('clear').onclick=()=>{choose(null);el('terms').focus();};
+for(const id of ['terms','ad','together'])el(id).oninput=()=>{selected=null;reuseNumbers=false;render();};
+for(const id of ['duration','upto','amount','renewal'])el(id).oninput=render;
+each('[data-example]',b=>b.onclick=()=>choose(b.dataset.example));
+each('[data-period]',b=>b.onclick=()=>{period=+b.dataset.period;render();});
+for(const id of ['privacy','about'])el(id).onclick=()=>el('help').showModal();
+el('close').onclick=()=>el('help').close();
+show('credits',credits);
+addEventListener('pagehide',()=>{
+  watchShop.pause();
+  openQuotation(false);
+  clearTimeout(timer);
+  for(const id of ['terms','ad','amount','renewal'])el(id).value='';
+  el('together').checked=el('upto').checked=false;
+  el('duration').value='1';
+  selected=null;
+  reuseNumbers=false;
+  numericMode=false;
+  render();
+  clearTimeout(timer);
+  show('announce','');
+});
+translate();
+
+}</script>
+</body>
+</html>

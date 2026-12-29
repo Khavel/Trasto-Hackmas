@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10363c">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JNXtEUL8Gh0r0u9fm+XgfvjequeXckL1uy5dattQb1Y='; img-src 'self' data:; font-src 'self' data:; style-src 'sha256-ZE45LD+4Ae2PMXe2ka7i3A0zpu9bUlmxVWchX/eOy/Q='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <title>Trasto • Una segunda mirada antes de avisarte</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23c3392a'/%3E%3Cpath d='M32 13v38M15 22l34 20m0-20L15 42' stroke='%23fff8da' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>@font-face{font-family:Bricolage;src:url("fonts/bricolage-grotesque/latin.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Nunito;src:url("fonts/nunito-sans/latin.woff2") format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+  --ink:#113840;--paper:#fff8e6;--teal:#165954;--red:#b63423;--gold:#ffda80;
+  --display:Bricolage,"Trebuchet MS",system-ui,sans-serif;
+  --type:Nunito,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{min-width:280px;background:#0a2e34;color:var(--ink);font:500 100%/1.45 var(--type)}
+body,h1,h2,h3,p{margin:0}
+button,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:none;background:none;padding:0;line-height:1.2}
+button,summary,a{-webkit-tap-highlight-color:transparent}
+button:active{translate:0 1px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 0 7px #1368a1}
+h1:focus{outline:none}
+[hidden]{display:none!important}
+#skip{position:fixed;z-index:10;left:1rem;top:1rem;transform:translateY(-200%);color:#fff;background:var(--ink);padding:.8rem}
+#skip:focus{transform:none}
+.defs,.sr{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.icon{display:inline-block;width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;pointer-events:none}
+.room{
+  position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;
+  min-height:max(43rem,100vh);min-height:max(43rem,100svh);overflow:hidden;
+  background-color:#0f3239;
+}
+/* Keep the embedded workshop in a literal declaration. A data URI this large
+   can exceed a browser's limit for substitution through a CSS variable. */
+.room::before,.room::after{content:"";position:absolute;inset:0;pointer-events:none}
+.room::before{z-index:-2;background:url("art/workshop.png") center/100% 100% no-repeat}
+.room::after{z-index:-1;background:linear-gradient(180deg,#061f26e8 0,#092a3170 10%,transparent 23% 86%,#1e140ee0)}
+header,footer{width:min(100%,108rem);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;color:#fff9e9;position:relative;z-index:2}
+header{display:grid;grid-template-columns:1fr auto 1fr;padding:clamp(1rem,3vh,2.4rem) clamp(1.65rem,5vw,7.5rem) 1rem}
+.brand{display:inline-flex;align-items:center;gap:.45rem;justify-self:start;font:800 clamp(1.8rem,2.65vw,2.65rem)/1 var(--display);letter-spacing:-.035em;filter:drop-shadow(0 2px 6px #03222bb0);border-radius:.5rem}
+.brand-icon{width:1.43em;height:1.1em}
+#switcher,.tools,.proof,.round,#switcher button,.context,.stamp,.actions,.cta,.price-line{display:flex;align-items:center}
+#switcher,.round,.proof{border:1px solid #f9fcff4a;background:#072932ed;box-shadow:0 3px 14px #07232c30}
+#switcher{padding:5px;border-radius:4rem;gap:.15rem}
+#switcher button{font-weight:810;gap:.5rem;min-height:43px;justify-content:center;padding:.5rem 1.25rem;border-radius:2rem;font-size:1rem}
+#switcher button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#switcher button:not([aria-pressed=true]):hover,.round:hover,.proof:hover{background:#27545b}
+.tools{justify-self:end;gap:.65rem}
+.round{width:45px;height:45px;border-radius:50%;justify-content:center;font-size:.95rem;font-weight:840}
+#tour,.foot-actions,#motion{display:flex;align-items:center;justify-content:center;gap:.45rem}
+#tour{font-weight:820;color:var(--ink);font-size:1rem;background:var(--gold);border-radius:1.6rem;min-height:44px;padding:.6rem 1rem;white-space:nowrap}
+#tour .icon{fill:currentColor;width:1.05rem;height:1.05rem}
+#tour:hover{background:#ffebb4}
+.foot-actions{gap:1.1rem}
+#motion{color:#fff8e4;min-height:44px;font-size:.95rem;font-weight:780;text-shadow:0 1px 5px #341a11,0 1px 7px #22140d}
+#motion .icon{width:1.1em;height:1.1em;background:var(--ink);box-shadow:0 0 0 1px #fffa;border-radius:.34rem;color:var(--gold)}
+#motion[aria-pressed=false] .icon{color:transparent}
+main{
+  width:min(100%,102rem);padding:1.4rem 0 1.8rem;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;justify-items:center;align-self:stretch;margin-inline:auto;position:relative;
+}
+.stage{align-self:stretch;width:100%;position:relative;min-height:25rem}
+#pet{
+  position:absolute;bottom:2.4%;left:53%;transform:translateX(-50%);width:min(46vw,68vh,41rem);
+  aspect-ratio:1;border-radius:44%;isolation:isolate;
+}
+#pet::before{
+  content:"";position:absolute;inset:auto 11% 1.5%;height:8%;border-radius:50%;
+  background:radial-gradient(closest-side,#300f00aa,#39120050 70%,transparent);
+  filter:blur(4px);z-index:-1;
+}
+#pet:is([data-pose=peek],[data-pose=dive],[data-pose=found])::before{inset-inline:21%;bottom:1.4%}
+.pose{
+  display:block;position:absolute;inset:0;background-image:url("art/trasto-shift.png");background-size:200% 200%;
+  background-repeat:no-repeat;transform-origin:50% 95%;filter:drop-shadow(2px 6px 3px #280c002e);
+}
+[data-pose=peek] .pose{background-position:0 0}
+[data-pose=dive] .pose{background-position:100% 0}
+[data-pose=found] .pose{background-position:0 100%}
+[data-pose=gift] .pose{background-position:100% 100%}
+:is([data-pose=asleep],[data-pose=waking],[data-pose=inspect],[data-pose=warning]) .pose{
+  background-image:url("art/trasto-pocket.png");
+}
+:is([data-pose=asleep],[data-pose=waking]) .pose{top:12%;bottom:-12%}
+[data-pose=asleep] .pose{background-position:0 0}
+[data-pose=waking] .pose{background-position:100% 0}
+[data-pose=inspect] .pose{background-position:0 100%}
+[data-pose=warning] .pose{background-position:100% 100%}
+#pet[data-pose=dive] .pose{animation:land 445ms ease-out}
+#pet[data-pose=found] .pose,#pet[data-pose=gift] .pose{animation:up 410ms ease-out}
+@keyframes land{0%{translate:0 -4%}40%{translate:0 0}66%{translate:0 -1.6%}100%{translate:0 0}}
+@keyframes up{0%{translate:0 1.5%}37%{translate:0 -2.5%}75%{translate:0 .4%}100%{translate:0 0}}
+.scrap{display:none;pointer-events:none;position:absolute;top:4%;left:13%;width:11%;aspect-ratio:.86;background:#f9edce;border-radius:2px;box-shadow:0 5px 8px #1114;color:#13674f;place-items:center}
+.scrap .icon{width:56%;height:auto;stroke-width:3}
+.scrap.two{left:auto;right:9%}
+#pet[data-effect=bin] .scrap{display:grid;animation:drop .54s cubic-bezier(.42,0,.8,.36) both}
+#pet[data-effect=bin] .two{animation-delay:90ms;--x:-240%;--r:-260deg}
+@keyframes drop{
+  from{transform:translate(0,-15%) rotate(9deg);opacity:0}
+  18%{opacity:1}78%{opacity:1}
+  to{opacity:0;transform:translate(var(--x,225%),355%) rotate(var(--r,230deg))}
+}
+.sheet{
+  width:min(42vw,35.6rem);justify-self:center;position:relative;margin-right:3%;z-index:1;
+  filter:drop-shadow(3px 14px 9px #0e120f55) drop-shadow(1px 3px 1px #0e120f3b);
+}
+.paper{
+  padding:clamp(2rem,4.6vh,3.8rem) clamp(1.65rem,3.25vw,3.6rem) clamp(2.2rem,4.8vh,3.65rem);
+  position:relative;isolation:isolate;border-radius:.4rem .4rem 0 0;
+  background:radial-gradient(ellipse at 40% -50%,white,transparent 71%),
+    linear-gradient(90deg,#fffaeb 0,#fff8e7 77%,#fdf1d9);
+}
+.paper::after{
+  content:"";display:block;width:100%;height:11px;position:absolute;top:calc(100% - 1px);left:0;
+  background:linear-gradient(135deg,#fff7e4 48%,transparent 51%) top left/18px 11px repeat-x,
+    linear-gradient(225deg,#fff7e4 48%,transparent 51%) top left/18px 11px repeat-x;
+}
+.clip{width:2.15rem;height:4.7rem;border:.27rem solid #cd5935;border-radius:1.25rem;box-shadow:1px 2px 1px #74230f,3px 4px 5px #36150c2c,inset 1px 1px #ffb26d;position:absolute;z-index:3;top:-1.55rem;right:11%;transform:rotate(9deg);pointer-events:none}
+.clip::before{content:"";position:absolute;inset:7px 4px -3px;border:.23rem solid #d66140;border-bottom-color:transparent;border-radius:1.15rem;filter:drop-shadow(1px 1px .5px #812f11)}
+.stamp{gap:.65rem;font-size:1.06rem;font-weight:820;color:#aa3326;margin-bottom:clamp(.65rem,2.1vh,1.3rem)}
+.stamp .icon{width:1.35em;height:1.35em}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.045;letter-spacing:-.008em;text-wrap:balance}
+h1{font-size:clamp(2.55rem,4.1vw,4.28rem);margin:0 0 .36em}
+#subtitle{font-size:clamp(1.1rem,1.45vw,1.38rem);font-weight:610;max-width:39ch;line-height:1.38;text-wrap:pretty;color:#345456}
+.actions{align-items:flex-start;justify-content:center;flex-direction:column;gap:.35rem;margin-top:clamp(1.2rem,3vh,2.1rem)}
+.cta,.link{font-weight:860;font-size:clamp(1.02rem,1.25vw,1.21rem)}
+.cta{
+  background:var(--red);color:white;min-height:3.26rem;padding:.94rem 1.4rem;border-radius:1.08rem;justify-content:center;
+  gap:.9rem;box-shadow:inset 0 1px 0 #f87c5a,0 4px #81291b,0 8px 11px #7823132a;text-align:left;
+}
+.cta:hover{background:#a82d1d;box-shadow:inset 0 1px 0 #f87c5a,0 4px #752316,0 8px 10px #7823133d}
+.cta:active{box-shadow:0 2px #752316}
+.cta[aria-disabled=true]{cursor:progress}
+.link,.caption{font-size:1rem;min-height:42px;padding:.7rem 0 .2rem;color:#245a54}
+.link{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#245a5477}
+.link:hover{color:#8e2b20}
+.caption{font-weight:670;color:#476360}
+#insert:empty{display:none}
+.scores,.slips{margin:0;border-block:2px dashed #704f3445;padding:.75rem 0;display:grid;align-items:center;font-weight:800}
+.scores{grid-template-columns:repeat(2,1fr);position:relative}
+.scores::after{
+  content:"=";position:absolute;left:50%;top:54%;translate:-50% -50%;rotate:-8deg;
+  display:grid;place-items:center;width:1.55em;aspect-ratio:1;border:2px solid currentColor;border-radius:50%;
+  font:800 1.26rem/1 var(--display);color:var(--red);background:var(--paper)
+}
+.patch{display:none;pointer-events:none;position:absolute;top:8%;right:9%;width:14%;aspect-ratio:1;rotate:12deg;
+  filter:drop-shadow(0 .2rem .08rem #30191373);animation:stitch-in .44s .25s backwards}
+[data-page=bet] [data-pose=peek] .patch,[data-page=settled] [data-pose=gift] .patch{display:grid;place-items:center}
+[data-page=bet] .patch{border-radius:50%;background:var(--red);border:2px solid #952d1d;
+  outline:2px dashed #ffddaa;outline-offset:-6px;color:var(--paper)}
+[data-page=bet] .patch svg{display:none}
+[data-page=bet] .patch::after{content:"?";font:800 clamp(1.3rem,min(4.4vw,6.6vh),4rem)/1 var(--display)}
+[data-page=settled] .patch svg{width:100%;height:auto}
+@keyframes stitch-in{from{opacity:0;translate:-25% 35%;rotate:-16deg}68%{translate:3% -7%;rotate:19deg}}
+@media(max-width:850px){[data-page=bet] .patch::after{font-size:clamp(1.1rem,3.8vh,2rem)}}
+.scores div{display:grid;gap:.12rem;text-align:center;padding:0 .2rem;color:#315b56}
+.scores div+div{border-left:2px dashed #704f3445}
+.scores strong{font:800 clamp(2.2rem,4vw,3.55rem)/1 var(--display);letter-spacing:-.04em;color:var(--ink)}
+.slips{grid-template-columns:auto auto;gap:.45rem;color:var(--teal)}
+.slips dd{margin:0;text-align:right}
+[data-page=swap] .slips :nth-last-child(-n+2){color:var(--red)}
+@media (min-width:540px){
+  [data-page=bet] .actions{flex-direction:row;align-items:center;gap:1.25rem;flex-wrap:wrap}
+  [data-page=bet] .link{padding:.5rem 0}
+}
+#insert{margin-top:1.15rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-size:.99rem;padding:.38em 0;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+thead{color:#4a6866}
+thead th{font-size:.875rem;line-height:1.2;font-weight:720}
+tbody{font-weight:750}
+tr+tr,tbody tr:first-child{border-top:1px dashed #536f62a3}
+td .icon{width:1em;height:1em;vertical-align:-2px;margin-left:.45rem}
+tr[data-state=attention]{color:#a93520}
+tr[data-state=ok] td:last-child{color:#18614f}
+td:last-child{font-weight:860}
+aside{padding:.95rem 0 0;border-top:2px dashed #526b6255;font-size:1.02rem;font-weight:700;color:#25594f}
+#insert details{color:#12534e}
+summary{font-weight:810;line-height:1.35;padding:.65rem .15rem;min-height:44px}
+blockquote{margin:.5rem 0 0;padding-left:.9rem;font:600 1rem/1.5 var(--type);border-left:3px solid #ba4331;color:#213b3d}
+.translated{font-size:.96rem;margin-top:.7rem;line-height:1.4}
+.price-line{border-block:2px dashed #704f343b;justify-content:space-between;font-size:1rem;font-weight:820;gap:.45rem;padding:.65rem 0}
+.price-line strong{font:800 clamp(1.65rem,2.25vw,2.1rem)/1.15 var(--display);letter-spacing:-.03em}
+.price-line+details{margin-top:.22rem}
+.sheet:has(#insert:not(:empty)) h1{font-size:clamp(2.35rem,3.58vw,3.55rem)}
+.sheet:has(#insert:not(:empty)) .actions{margin-top:.85rem}
+footer{padding:1.1rem clamp(1.65rem,5vw,7.5rem) max(1.35rem,env(safe-area-inset-bottom))}
+.context{gap:.65rem;font-size:.99rem;line-height:1.3;font-weight:780;color:#fff7e2;text-shadow:0 1px 5px #140707,0 1px 6px #321508;flex-wrap:wrap}
+#synthetic{font-weight:700}
+#synthetic::before{content:"";display:inline-block;width:.31rem;height:.31rem;margin-right:.65rem;vertical-align:middle;background:var(--gold);border-radius:1rem}
+.proof{gap:.58rem;border-radius:2rem;padding:.63rem 1.15rem;min-height:44px;white-space:nowrap;font-weight:800}
+.proof .icon{color:var(--gold)}
+#try{background:var(--gold);color:#163d41;text-decoration:none;box-shadow:0 3px 0 #af7431;line-height:1.13}
+#try .icon{color:inherit}
+#try:hover{background:#ffebb4}
+#own{font-weight:860}
+body[data-site] .foot-actions{flex-wrap:wrap;gap:.8rem}
+@media(min-width:851px) and (max-width:1120px){
+  body[data-site] .context{flex-direction:column;align-items:flex-start;gap:.2rem;font-size:.86rem}
+  body[data-site] #synthetic::before{display:none}
+  body[data-site] .foot-actions{flex:none;gap:.74rem}
+  body[data-site] .proof{padding-inline:.8rem;font-size:.91rem}
+}
+@media(max-width:540px){
+  body[data-site] .foot-actions{display:grid;grid-template-columns:1fr 1fr;width:min(100%,25rem);gap:.5rem .7rem}
+  body[data-site] .proof{padding-inline:.53rem;font-size:.93rem;justify-content:center;gap:.4rem}
+  body[data-site] #motion{order:3;grid-column:span 2;min-height:2.45rem}
+}
+@media(max-width:386px){
+  body[data-site] .proof{font-size:.865rem;white-space:normal;text-align:center;line-height:1.15}
+  body[data-site] .proof .icon{display:none}
+}
+dialog{padding:0;border:1px solid #b69f7c;border-radius:1.35rem;width:min(42rem,94vw);max-height:88svh;background:var(--paper);color:var(--ink);box-shadow:0 24px 70px #00182160;overscroll-behavior:contain}
+dialog::backdrop{background:#061f25b5;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.dialog-top{position:sticky;z-index:3;top:0;padding:1.35rem 1.8rem .9rem;background:linear-gradient(var(--paper) 86%,transparent);display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.dialog-top h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+.dialog-top .round{flex:none;color:white;background:var(--ink);box-shadow:none}
+#receipt{padding:.3rem 1.9rem 2rem;font-size:1.03rem;font-weight:600;line-height:1.5}
+#receipt p{margin:0 0 .85rem}
+#receipt h3{margin:1.2rem 0 .85rem;font-size:1.48rem;letter-spacing:-.015em}
+#receipt table{margin-bottom:1.3rem}
+#receipt th,#receipt td{padding:.53rem .44rem}
+#receipt td{white-space:nowrap}
+#receipt tr[aria-current]{background:#fce5b5;color:#62340d}
+#receipt details{border-top:1px solid #6c857b55}
+#receipt pre{font:500 .84rem/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;background:#163639;color:#eff5e4;border-radius:.65rem;padding:1em;max-height:45vh;overflow:auto}
+#fail,noscript{position:fixed;inset:auto 0 0;background:#fff2db;color:#972417;font-weight:800;text-align:center;padding:1rem}
+@media(min-width:1900px){
+  main{width:min(90vw,132rem)}
+  #pet{width:min(43vw,69vh,52rem)}
+  .sheet{width:min(37vw,43rem)}
+  #subtitle{font-size:1.55rem}
+}
+@media(max-height:785px) and (min-width:851px){
+  .room{min-height:max(40rem,100svh)}
+  header{padding-block:.8rem}
+  footer{padding-block:.7rem}
+  .paper{padding-block:1.9rem}
+  .stamp{margin-bottom:.55rem;font-size:1rem}
+  h1{font-size:clamp(2.35rem,4vw,3.55rem)}
+  .sheet:has(#insert:not(:empty)) h1{font-size:clamp(2rem,3vw,2.8rem)}
+  #subtitle{font-size:1.1rem}
+  #insert{margin-top:.65rem}
+  #pet{bottom:-2%;width:min(44vw,66vh)}
+  .actions{margin-top:1.2rem}
+  .link,.caption{min-height:40px}
+}
+@media(min-width:851px) and (max-width:1070px){
+  .sheet{width:45vw}
+  .stage{margin-left:-5%}
+  #pet{bottom:4%;width:48vw}
+  .brand{font-size:1.8rem}
+  header,footer{padding-inline:1.65rem}
+  #switcher button{padding-inline:.95rem}
+  #subtitle{font-size:1.075rem}
+  .room::before{background-size:126% 100%;background-position:28% 50%}
+}
+@media(max-width:850px){
+  .room{
+    position:relative;display:flex;flex-direction:column;min-height:100svh;
+    background:linear-gradient(#07252b60,transparent 11rem),#123c41;--set-h:clamp(25rem,59svh,38rem)
+  }
+  .room::before,.room::after{bottom:auto;height:var(--set-h)}
+  .room::before{background-size:auto 100%;background-position:0 50%;background-color:#123c41}
+  .room::after{background:linear-gradient(#04262fe0 0,transparent 32%,transparent 89%,#123c41)}
+  header{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:.7rem;padding:.8rem 5.2vw 0}
+  .brand{font-size:1.8rem}
+  #switcher{grid-area:2/1/3/3;justify-self:center;gap:0;padding:4px}
+  #switcher button{font-size:.97rem;min-height:38px;padding:.4rem 1.1rem}
+  .tools{gap:.5rem}
+  .tools .round{width:41px;height:41px}
+  #tour{font-size:.92rem;padding-inline:.83rem;min-height:41px}
+  .foot-actions{gap:.9rem}
+  #motion{font-size:.85rem}
+  main{display:flex;flex-direction:column;align-items:center;padding:0 1.15rem .8rem;flex:0 0 auto;position:relative}
+  .stage{height:calc(var(--set-h) * .89 - 7.5rem);min-height:11rem}
+  #pet{width:min(calc(var(--set-h) * .89 - 7.4rem),78vw,27rem);bottom:0;left:50%}
+  .sheet{width:min(100%,32.7rem);margin:0 0 .7rem}
+  .paper{padding:1.5rem clamp(1.25rem,5.7vw,2.25rem) 1.45rem}
+  .clip{width:1.55rem;height:3.4rem;border-width:.2rem;top:-.85rem}
+  .clip::before{border-width:.16rem;inset:5px 3px -3px}
+  .stamp{font-size:.94rem;margin-bottom:.6rem;gap:.43rem}
+  h1,.sheet:has(#insert:not(:empty)) h1{font-size:clamp(2.05rem,7.65vw,2.95rem);margin:0 0 .5rem}
+  #subtitle{font-size:clamp(1.015rem,3.9vw,1.14rem)}
+  .cta{font-size:1.05rem;padding:.8rem 1.2rem;min-height:3rem}
+  .actions{margin-top:1rem}
+  #insert{margin-top:.8rem}
+  footer{flex-direction:column-reverse;gap:.92rem;padding:1.05rem .85rem max(1.45rem,env(safe-area-inset-bottom));margin-top:auto}
+  .context{justify-content:center;text-shadow:none;font-size:.85rem;gap:.35rem;text-align:center}
+  #synthetic::before{margin-right:.45rem}
+  .dialog-top{padding:1rem 1.15rem .85rem}
+  #receipt{padding:.1rem 1.15rem 1.5rem;font-size:1rem}
+  #receipt th,#receipt td{font-size:.9rem;padding-inline:.3rem}
+  #receipt thead th{font-size:.8rem}
+}
+@media(max-width:460px){
+  .stamp{padding-right:2rem}
+  .room{--set-h:clamp(22.5rem,50svh,28rem)}
+  .room::before{background-position:8% 50%}
+  .cta{width:100%;justify-content:space-between;gap:.45rem}
+  .actions{align-items:center}
+  .context{flex-direction:column}
+  #synthetic::before{display:none}
+  .clip{right:7%}
+  .paper{padding-block:1.28rem}
+  #insert aside{font-size:.95rem}
+  #switcher button{font-size:.91rem;min-height:38px;padding-inline:.92rem}
+  .price-line{padding-block:.5rem}
+}
+@media(max-width:345px){
+  .clip{right:5%;top:-1.45rem}
+  .stamp{font-size:.875rem;line-height:1.15;padding-right:1.7rem}
+  .brand{font-size:1.45rem;gap:.35rem}
+  .brand-icon{width:1.2em}
+  #tour{font-size:.84rem;padding-inline:.65rem;gap:.23rem}
+  .foot-actions{gap:.6rem;flex-wrap:wrap}
+  .proof{padding-inline:.8rem;font-size:.9rem}
+  #switcher button{font-size:.86rem;padding-inline:.6rem;gap:.34rem}
+  main{padding-inline:.65rem}
+  .paper{padding-inline:1rem}
+  h1,.sheet:has(#insert:not(:empty)) h1{font-size:1.94rem}
+  #receipt th,#receipt td{font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){.room:not([data-still=false]) *{animation:none!important;transition:none!important}}
+[data-still=true] *{animation:none!important;transition:none!important}
+</style>
+</head>
+<body data-site>
+  <svg class="defs" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="star" viewBox="0 0 24 24"><path stroke-width="4" d="M12 3v18M4 7l16 10M4 17 20 7"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 1 1 9.5 3.4a7.8 7.8 0 0 0 11 11.1Z"/><path d="M17 3v6m-3-3h6"/></symbol>
+    <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M8 11h5m-5-3h3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11A9 9 0 1 1 5 18"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 8h6m-6 4h6"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M3 8h14v4a7 7 0 0 1-14 0ZM17 8h2a3 3 0 0 1 0 6h-2M3 22h15M6 4V2m4 2V2m4 2V2"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z"/></symbol>
+    <symbol id="snow" viewBox="0 0 24 24"><path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M9 3l3 3 3-3m3 3-1 3 4 1m0 4-4 1 1 3M9 21l3-3 3 3m-9-3 1-3-4-1m0-4 4-1-1-3"/></symbol>
+  </svg>
+  <a href="#headline" id="skip"></a>
+  <div class="room">
+    <header>
+      <button type="button" class="brand" id="restart">
+        <svg class="brand-icon" aria-hidden="true" viewBox="0 0 66 50">
+          <path fill="#f1c89d" d="M7 23Q0 3 9 2c5-1 13 4 16 9Q32 8 41 11C48 4 55 0 59 3Q66 6 59 23L65 30Q57 44 33 49Q8 44 1 30Z"/>
+          <path fill="#fffae8" d="M1 30Q12 27 18 20T33 25Q42 13 49 21Q59 28 65 30Q57 44 33 49Q7 44 1 30Z"/>
+          <path fill="#142d34" d="M5 28q8-2 14-7 6-4 14 7 9-11 15-7 6 5 13 7-5 12-19 8l-9-4-9 4Q11 40 5 28Z"/>
+          <circle fill="#fffae8" cx="21" cy="29" r="3.3"/><circle fill="#fffae8" cx="45" cy="29" r="3.3"/>
+          <path fill="#142d34" d="M28 38q5-4 10 0Q33 46 28 38Z"/><path fill="none" stroke="#142d34" stroke-linecap="round" stroke-width="2.7" d="M18 16q5-4 9 1m11 1q4-6 9-3"/>
+        </svg>
+        <span>Trasto</span>
+      </button>
+      <nav id="switcher">
+        <button type="button" data-action="guard"><svg class="icon"><use href="#moon"/></svg><span></span></button>
+        <button type="button" data-action="price"><svg class="icon"><use href="#magnify"/></svg><span></span></button>
+      </nav>
+      <div class="tools">
+        <button type="button" id="tour"><svg class="icon"><use href="#play"/></svg><span></span></button>
+        <button type="button" class="round" id="language"></button>
+      </div>
+    </header>
+    <main>
+      <div class="stage">
+        <button type="button" id="pet">
+          <span class="pose" aria-hidden="true"></span>
+          <span class="patch" aria-hidden="true"><svg viewBox="0 0 64 64">
+            <path d="M32 55C25 49 6 36 6 21C6 5 25 3 32 17C39 3 58 5 58 21C58 36 39 49 32 55Z" fill="#c13b26" stroke="#fff1cd" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M16 21Q17 15 23 17" fill="none" stroke="#ffb28e" stroke-linecap="round" stroke-width="4"/>
+          </svg></span>
+          <span class="scrap one" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span>
+          <span class="scrap two" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span>
+        </button>
+      </div>
+      <div class="sheet">
+        <div class="clip" aria-hidden="true"></div>
+        <article class="paper" aria-labelledby="headline">
+          <div class="stamp"><svg class="icon"><use href="#star"/></svg><span id="stamp"></span></div>
+          <div class="note">
+            <h1 id="headline" tabindex="-1">Trasto</h1>
+            <p id="subtitle"></p>
+          </div>
+          <div id="insert"></div>
+          <div class="actions">
+            <button type="button" class="cta" id="next"><span></span><svg class="icon"><use href="#arrow"/></svg></button>
+            <button type="button" class="link" id="alt"></button>
+            <span class="caption" id="caption" hidden></span>
+            <a class="link" id="own" hidden></a>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="context"><span id="played"></span><span id="synthetic"></span></div>
+      <div class="foot-actions">
+        <button type="button" id="motion"><svg class="icon"><use href="#check"/></svg><span></span></button>
+        <button type="button" class="proof" id="open"><svg class="icon"><use href="#paper"/></svg><span></span></button>
+        <a class="proof" id="try" hidden><span></span><svg class="icon"><use href="#arrow"/></svg></a>
+      </div>
+    </footer>
+  </div>
+  <dialog id="evidence" aria-labelledby="proof-title">
+    <div class="dialog-top">
+      <h2 id="proof-title"></h2>
+      <button type="button" id="close" class="round" autofocus><svg class="icon"><use href="#cross"/></svg></button>
+    </div>
+    <div id="receipt"></div>
+  </dialog>
+  <div role="status" id="status" class="sr"></div>
+  <p id="fail" role="alert" hidden></p>
+  <noscript>Trasto needs JavaScript to play this offline demonstration. Esta demo local necesita JavaScript.</noscript>
+  <script>"use strict";
+{
+const record = {"schema":1,"mode":"recorded","content":"synthetic","provider":"box","runtime":"sprites_2","startedUtc":"2026-12-27T10:03:23.773Z","endedUtc":"2026-12-27T10:03:49.122Z","elapsedMs":25346,"linuxSha256":"d507b8334de85f9d53e52e645450072c5a7a0b7f7ab4a39088c0d36d04948f1e","private":true,"removed":true,"cpuLimit":1,"ramLimitGiB":1,"diskLimitGiB":100,"capCents":10,"gatewayReads":10,"httpRequests":10,"receipts":[{"durationMs":261,"observation":{"schema":1,"source":"box","event":"browse","observedUtc":"2026-12-27T10:03:35Z","state":"quiet","reason":"no-intent","delivery":"none","ticket":null,"reads":[],"night":null,"price":null}},{"durationMs":1145,"observation":{"schema":1,"source":"box","event":"guard","observedUtc":"2026-12-27T10:03:35Z","state":"alert","reason":"still-failing","delivery":"show","ticket":"notice-1","reads":[{"slot":"night","result":"read","calls":1},{"slot":"again","result":"read","calls":1}],"night":{"batchNumber":27,"lanes":[{"first":{"lane":"cart","runNumber":44,"total":18,"passed":17,"completedUtc":"2026-12-27T07:33:04Z"},"latest":{"lane":"cart","runNumber":45,"total":18,"passed":17,"completedUtc":"2026-12-27T09:13:04Z"}},{"first":{"lane":"docs","runNumber":16,"total":8,"passed":8,"completedUtc":"2026-12-27T07:46:04Z"},"latest":null},{"first":{"lane":"login","runNumber":41,"total":40,"passed":38,"completedUtc":"2026-12-27T06:44:04Z"},"latest":{"lane":"login","runNumber":42,"total":40,"passed":40,"completedUtc":"2026-12-27T09:04:04Z"}}]},"price":null}},{"durationMs":1151,"observation":{"schema":1,"source":"box","event":"guard","observedUtc":"2026-12-27T10:03:36Z","state":"alert","reason":"still-failing","delivery":"repeat","ticket":"notice-1","reads":[{"slot":"night","result":"read","calls":1},{"slot":"again","result":"read","calls":1}],"night":{"batchNumber":27,"lanes":[{"first":{"lane":"cart","runNumber":44,"total":18,"passed":17,"completedUtc":"2026-12-27T07:33:04Z"},"latest":{"lane":"cart","runNumber":45,"total":18,"passed":17,"completedUtc":"2026-12-27T09:13:04Z"}},{"first":{"lane":"docs","runNumber":16,"total":8,"passed":8,"completedUtc":"2026-12-27T07:46:04Z"},"latest":null},{"first":{"lane":"login","runNumber":41,"total":40,"passed":38,"completedUtc":"2026-12-27T06:44:04Z"},"latest":{"lane":"login","runNumber":42,"total":40,"passed":40,"completedUtc":"2026-12-27T09:04:04Z"}}]},"price":null}},{"durationMs":197,"observation":{"schema":1,"source":"box","event":"ack","observedUtc":"2026-12-27T10:03:37Z","state":"quiet","reason":"acknowledged","delivery":"read","ticket":"notice-1","reads":[],"night":null,"price":null}},{"durationMs":1097,"observation":{"schema":1,"source":"box","event":"guard","observedUtc":"2026-12-27T10:03:38Z","state":"alert","reason":"still-failing","delivery":"read","ticket":"notice-1","reads":[{"slot":"night","result":"read","calls":1},{"slot":"again","result":"read","calls":1}],"night":{"batchNumber":27,"lanes":[{"first":{"lane":"cart","runNumber":44,"total":18,"passed":17,"completedUtc":"2026-12-27T07:33:04Z"},"latest":{"lane":"cart","runNumber":45,"total":18,"passed":17,"completedUtc":"2026-12-27T09:13:04Z"}},{"first":{"lane":"docs","runNumber":16,"total":8,"passed":8,"completedUtc":"2026-12-27T07:46:04Z"},"latest":null},{"first":{"lane":"login","runNumber":41,"total":40,"passed":38,"completedUtc":"2026-12-27T06:44:04Z"},"latest":{"lane":"login","runNumber":42,"total":40,"passed":40,"completedUtc":"2026-12-27T09:04:04Z"}}]},"price":null}},{"durationMs":714,"observation":{"schema":1,"source":"box","event":"checkout","observedUtc":"2026-12-27T10:03:39Z","state":"alert","reason":"renewal-increase","delivery":"show","ticket":"notice-2","reads":[{"slot":"terms","result":"read","calls":1}],"night":null,"price":{"plan":"coffee-es","checkedUtc":"2026-12-27T09:31:04Z","firstCents":500,"renewalCents":2000,"yearCents":22500,"clause":"Plan Café · 5 € el primer mes. Desde el segundo mes, 20 € al mes. España · IVA incluido · Nuevas altas."}}},{"durationMs":1201,"observation":{"schema":1,"source":"box","event":"guard","observedUtc":"2026-12-27T10:03:39Z","state":"quiet","reason":"recovered","delivery":"withdraw","ticket":null,"reads":[{"slot":"night","result":"read","calls":1},{"slot":"again","result":"read","calls":1}],"night":{"batchNumber":27,"lanes":[{"first":{"lane":"cart","runNumber":44,"total":18,"passed":17,"completedUtc":"2026-12-27T07:33:04Z"},"latest":{"lane":"cart","runNumber":46,"total":18,"passed":18,"completedUtc":"2026-12-27T09:48:04Z"}},{"first":{"lane":"docs","runNumber":16,"total":8,"passed":8,"completedUtc":"2026-12-27T07:46:04Z"},"latest":null},{"first":{"lane":"login","runNumber":41,"total":40,"passed":38,"completedUtc":"2026-12-27T06:44:04Z"},"latest":{"lane":"login","runNumber":42,"total":40,"passed":40,"completedUtc":"2026-12-27T09:04:04Z"}}]},"price":null}},{"durationMs":713,"observation":{"schema":1,"source":"box","event":"checkout","observedUtc":"2026-12-27T10:03:41Z","state":"quiet","reason":"no-increase","delivery":"withdraw","ticket":null,"reads":[{"slot":"terms","result":"read","calls":1}],"night":null,"price":{"plan":"coffee-es","checkedUtc":"2026-12-27T09:50:04Z","firstCents":500,"renewalCents":500,"yearCents":6000,"clause":"Plan Café · 5 € el primer mes. Desde el segundo mes, 5 € al mes. España · IVA incluido · Nuevas altas."}}}]};
+const overnight = {"schema":1,"createdUtc":"2026-12-29T00:10:35.4874313+00:00","linuxSha256":"cef8a956556abbb24f563e96cc0f2008789ebf3a39f42f64a44690084defb9a4","provider":"box","content":"synthetic","private":true,"maxCpu":1,"maxRamGiB":1,"maxDiskGiB":100,"capCents":9,"connected":true,"binaryVerified":true,"receipts":[{"observation":{"schema":1,"source":"box","event":"guard","observedUtc":"2026-12-29T00:10:48Z","state":"alert","reason":"new-failure","delivery":"show","ticket":"notice-1","reads":[{"slot":"night","result":"read","calls":1},{"slot":"again","result":"read","calls":1}],"night":{"batchNumber":851816795,"lanes":[{"first":{"lane":"trx","runNumber":851816795,"total":3,"passed":2,"completedUtc":"2026-12-28T23:46:35Z"},"latest":{"lane":"trx","runNumber":851817395,"total":3,"passed":2,"completedUtc":"2026-12-28T23:56:35Z","sharedFailures":0}}],"changes":{"recovered":1,"persistent":0,"regressions":1}},"price":null}},{"observation":{"schema":1,"source":"box","event":"guard","observedUtc":"2026-12-29T00:10:51Z","state":"alert","reason":"new-failure","delivery":"repeat","ticket":"notice-1","reads":[{"slot":"night","result":"read","calls":1},{"slot":"again","result":"read","calls":1}],"night":{"batchNumber":851816795,"lanes":[{"first":{"lane":"trx","runNumber":851816795,"total":3,"passed":2,"completedUtc":"2026-12-28T23:46:35Z"},"latest":{"lane":"trx","runNumber":851817395,"total":3,"passed":2,"completedUtc":"2026-12-28T23:56:35Z","sharedFailures":0}}],"changes":{"recovered":1,"persistent":0,"regressions":1}},"price":null}},{"observation":{"schema":1,"source":"box","event":"guard","observedUtc":"2026-12-29T00:10:52Z","state":"quiet","reason":"recovered","delivery":"withdraw","ticket":null,"reads":[{"slot":"night","result":"read","calls":1},{"slot":"again","result":"read","calls":1}],"night":{"batchNumber":851816795,"lanes":[{"first":{"lane":"trx","runNumber":851816795,"total":3,"passed":2,"completedUtc":"2026-12-28T23:46:35Z"},"latest":{"lane":"trx","runNumber":851817875,"total":3,"passed":3,"completedUtc":"2026-12-29T00:04:35Z","sharedFailures":0}}],"changes":{"recovered":1,"persistent":0,"regressions":0}},"price":null}}],"complete":true,"gatewayReads":6,"httpRequests":6,"estimateCents":null,"estimateUtc":null,"removed":true,"elapsedMs":24337,"endedUtc":"2026-12-29T00:10:59.8257904+00:00","method":"wrapper","mode":"recorded","runtime":"sprites_2","preflight":{"stopped":"binary hash case mismatch before connector use","removed":true,"elapsedMs":15359},"desktop":{"version":"0.15.0","mailbox":"isolated","returnTrigger":"controlled","automaticSync":false,"delivery":"local CLI after Sprite removal","binSlips":2}};
+const nightTrace = {"version":"0.18.0","mode":"recorded","source":"box","input":"fictional","description":"Four built-in TRX samples on a single path. Alert and recovery cards rendered by the Windows application.","decisions":[{"step":2,"source":"box","observedUtc":"2026-12-29T11:13:09Z","reason":"new-failure","delivery":"show","before":2,"after":2,"total":3,"recovered":1,"regressions":1,"reads":2,"requests":2},{"step":3,"source":"box","observedUtc":"2026-12-29T11:13:22Z","reason":"recovered","delivery":"withdraw","before":2,"after":3,"total":3,"recovered":1,"regressions":0,"reads":2,"requests":2}],"duplicateLocal":true,"verifiedFiles":3,"verifiedReads":5,"recordBytes":106,"removed":true,"setupAt":"2026-12-29T11:06:48.0298551+00:00","removedAt":"2026-12-29T11:13:31.1023399+00:00","alertAt":"2026-12-29T11:13:09.8029860+00:00","clearAt":"2026-12-29T11:13:22.8018563+00:00","temporaryFailures":3,"inspections":6,"linuxSha256":"5ed7f0ab3ce2962145944e43958546305129015b439003730e7d9b0f1946e4e5","suspendedDuringRetry":true,"verifiedCleanup":true,"elapsedMs":416324};
+const credits = "Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n\nCopyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n";
+// The page is an offline player. Only the C# agent makes decisions.
+const scenes = Object.freeze({
+  bet:      {chapter:'guard', pose:'peek',      frame:0, next:'swap',    animation:'search', puzzle:true},
+  swap:     {chapter:'guard', pose:'found',     frame:1, next:'settled', animation:'verify', puzzle:true},
+  settled:  {chapter:'guard', pose:'gift',      frame:2, next:'entry',   animation:'peek', puzzle:true},
+  entry:    {chapter:'guard', pose:'peek',      frame:1, next:'pending', animation:'search'},
+  pending:  {chapter:'guard', pose:'found',     frame:1, next:'read',    animation:'nap'},
+  read:     {chapter:'guard', pose:'asleep',    frame:4, next:'clear',   animation:'wake'},
+  clear:    {chapter:'guard', pose:'gift',      frame:6, next:'plan',    animation:'nap'},
+  plan:     {chapter:'price', pose:'asleep',    frame:0, next:'raise',   animation:'check'},
+  raise:    {chapter:'price', pose:'warning',   frame:5, next:'flat',    animation:'verify'},
+  flat:     {chapter:'price', pose:'gift',      frame:7, next:'entry',   animation:'peek'}
+});
+
+function facts(record) {
+  if (record?.mode !== 'recorded' || record.content !== 'synthetic' ||
+      record.provider !== 'box' || !record.removed || record.receipts?.length !== 8)
+    throw Error('Expected the verified Sprite rehearsal');
+  const decisions = record.receipts.map(row => row.observation);
+  const [idle, morning, repeat, acknowledged, read, deal, green, changed] = decisions;
+  const receipts = decisions.map(row => row.delivery).join(' ');
+  if (receipts !== 'none show repeat read read show withdraw withdraw' ||
+      decisions.some(row => row.source !== 'box' || row.schema !== 1) ||
+      idle.reads.length || acknowledged.reads.length || !morning.ticket ||
+      [repeat, acknowledged, read].some(row => row.ticket !== morning.ticket) ||
+      !deal.ticket || deal.ticket === morning.ticket || green.ticket || changed.ticket)
+    throw Error('Receipt sequence differs from the recording');
+
+  function stats(runs) {
+    const byName = {};
+    let before=0, after=0, total=0;
+    for (const {first,latest} of runs.night.lanes) {
+      const current = latest ?? first;
+      if (first.lane !== current.lane || first.total !== current.total) throw Error('Mismatched lanes');
+      before += first.total-first.passed;
+      after += current.total-current.passed;
+      total += current.total;
+      byName[first.lane] = {first, current, repeated:!!latest};
+    }
+    return {before, after, total, byName};
+  }
+  const start = stats(morning), end = stats(green);
+  const price = deal.price, steady = changed.price;
+  const reads = decisions.flatMap(row=>row.reads);
+  if (start.before !== 3 || start.after !== 1 || start.byName.cart.current.passed !== 17 ||
+      start.byName.login.current.passed !== 40 || end.total !== start.total || end.after ||
+      price.firstCents !== 500 || price.renewalCents !== 2000 ||
+      price.firstCents + 11*price.renewalCents !== price.yearCents ||
+      steady.firstCents !== price.firstCents || steady.firstCents !== steady.renewalCents ||
+      12*steady.firstCents !== steady.yearCents || reads.length !== record.gatewayReads ||
+      reads.reduce((n,r)=>n+r.calls,0) !== record.httpRequests)
+    throw Error('Unexpected rehearsal inputs');
+  return {start,end,price,steady,extra:price.yearCents-steady.yearCents, decisions};
+}
+
+// The December 29 recording is a separate, real TRX run. No file IDs
+// or test names travel with it. These are aggregate changes by identity.
+function puzzleFacts(r) {
+  const events=r.receipts.map(row=>row.observation);
+  const [wake,repeat,clear]=events;
+  const pair=wake.night.lanes[0], end=clear.night.lanes[0];
+  const delta=wake.night.changes;
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  if (r.mode!=='recorded' || r.provider!=='box' || r.content!=='synthetic' ||
+      !r.connected || !r.complete || !r.removed || !r.binaryVerified || !r.private ||
+      r.runtime!=='sprites_2' || r.httpRequests!==6 || r.gatewayReads!==6 ||
+      events.map(e=>e.delivery).join(' ')!=='show repeat withdraw' ||
+      events.some(e=>e.schema!==1 || e.source!=='box' || e.event!=='guard' ||
+        e.night.lanes.length!==1 || e.reads.length!==2 ||
+        e.reads.some((read,i)=>read.slot!==['night','again'][i] || read.result!=='read' || read.calls!==1)) ||
+      !wake.ticket || clear.ticket || wake.ticket!==repeat.ticket ||
+      wake.reason!=='new-failure' || repeat.reason!==wake.reason || clear.reason!=='recovered' ||
+      wake.state!=='alert' || repeat.state!=='alert' || clear.state!=='quiet' ||
+      !same(wake.night,repeat.night) || !same(pair.first,end.first) ||
+      [pair.first,pair.latest,end.latest].some(x=>x.lane!=='trx' || x.total!==3) ||
+      pair.first.passed!==2 || pair.latest.passed!==2 || end.latest.passed!==3 ||
+      delta.recovered!==1 || delta.regressions!==1 || delta.persistent!==0 ||
+      clear.night.changes.regressions!==0 || clear.night.changes.persistent!==0 ||
+      !(pair.first.completedUtc<pair.latest.completedUtc && pair.latest.completedUtc<end.latest.completedUtc))
+    throw Error('Expected the verified two-score recording');
+  const score=x=>x.passed+'/'+x.total;
+  return {before:score(pair.first),after:score(pair.latest),fixed:score(end.latest),
+    recovered:delta.recovered,failed:delta.regressions,events};
+}
+
+function startStory() {
+  return {page:'bet', guard:'bet', price:'plan', vote:null};
+}
+// Stop on the last page. Playback is explicit and never runs on a hidden page.
+const dwellMs = Object.freeze({bet:4300,swap:6300,settled:4100,entry:4250,pending:5400,read:3700,clear:3300,plan:4600,raise:7300,flat:0});
+function step(prev, action) {
+  const page = prev.page;
+  switch (action) {
+    case 'restart': return startStory();
+    case 'guard': case 'price': return {...prev,page:prev[action]};
+    case 'wake': case 'sleep':
+      return page==='bet'?{...prev,vote:action,page:'swap',guard:'swap'}:prev;
+    case 'fixed': return {...prev,guard:'clear',page:'clear'};
+    case 'again': return scenes[page].chapter === 'guard'
+      ? {...prev,guard:'entry',page:'entry'} : {...prev,price:'plan',page:'plan'};
+    case 'next': {
+      if (page === 'flat') return startStory();
+      const next = scenes[page].next;
+      return {...prev,page:next,[scenes[next].chapter]:next};
+    }
+    default: return prev;
+  }
+}
+
+const copy = {
+  en:{
+    title:'Trasto • A second look before a nudge', skip:'Skip to the story',
+    nav:'Try both moments', guard:'Night shift', price:'Fine print', restart:'Restart the story',
+    lab:'Try the puzzle',own:'Automatic price check',
+    proof:'See the evidence', locale:'Cambiar a español', tab:'ES', motionOn:'Reduce motion', motionOff:'Allow motion',
+    play:'Play the night', pause:'Pause', resume:'Resume', motion:'Motion',
+    badge:'Recorded on a Fly Sprite with Box', sample:'Sample data', actionHint:'Click Trasto to see him rummage',
+    link:'Open the evidence for this step', working:'Trasto is checking the evidence.',
+    bet:{
+      headline:'Should I wake you?',
+      body:'Your agent tried a fix. Same score. Is the same test failing?',
+      action:'Wake me', alt:'Let me sleep', stamp:'2:13 AM'
+    },
+    swap:{
+      headline:'A different test failed.',
+      body:'I compared test IDs across both Box reports. One test recovered. Another started failing.',
+      action:'Show the next run', alt:'Try again', stamp:'One alert · one repeat filed',
+      wake:'Good call. I’d wake you.', sleep:'Sorry, sleepyhead. This one matters.'
+    },
+    settled:{
+      headline:'All clear. {fixed}.',
+      body:'I binned my own alert. You can go back to sleep. I’ll guard the cookies.',
+      action:'See another night', alt:'Play again', stamp:'The warning is gone'
+    },
+    firstRun:'First run', secondRun:'Second run', repeatSlip:'Same alert filed', clearSlip:'Warning withdrawn',
+    oldTest:'Yearly total', newTest:'First month', passedNow:'Passing', needsYou:'Check this',
+    replayTitle:'Two scores, one surprise', fullTitle:'The other night and the €5 offer',
+    replayNote:'On 29 December 2026 a C# agent on a private Fly Sprite read pairs of fictional TRX test reports through the Box connector. A second check kept the same alert. A clean run withdrew it. The desktop received the results later through a local command. This page replays the recording offline.',
+    replaySteps:['New failure','Same alert','Withdrawn'], replayRaw:'Inspect the three receipts',
+    entry:{
+      headline:'Three tests failed overnight.',
+      body:'I checked again while you slept. Two passed on the next run. I saved the one that still needs you.',
+      action:'Show me which one', stamp:'While your agent worked'
+    },
+    pending:{
+      headline:'The cart still fails.',
+      body:'One cart test still fails. Sign-in recovered, so I binned those two failures before they could bother you.',
+      action:'Mark as seen', alt:'Show the next run', stamp:'One thing to check'
+    },
+    read:{
+      headline:'Seen. No more nudges.',
+      body:'You’re back. The same test still fails. You’ve seen it, so I’ll stay quiet.',
+      action:'Show the next run', alt:'Replay the night', stamp:'Back on your desk'
+    },
+    clear:{
+      headline:'All {total} passed.',
+      body:'The cart passed on run #{run}. I took the alert off your desk. Saved you the last Christmas cookie, too.',
+      action:'Try the €5 offer', alt:'Replay the night', stamp:'New results'
+    },
+    plan:{
+      headline:'Coffee for {first}*',
+      body:'Your first month of Plan Café. New subscribers in Spain, VAT included.',
+      action:'Continue to checkout', stamp:'A fictional offer', alt:'Nothing to pay',
+      aside:'I’m asleep while you browse. I only check the terms when you continue.'
+    },
+    raise:{
+      headline:'{first} now. Then {next}.',
+      body:'It renews at {next} a month. Keep it a year and you’ll pay {annual}. That’s {extra} more than twelve {first} payments.',
+      action:'What if it stays at €5?', alt:'Replay the offer', stamp:'Before you pay'
+    },
+    flat:{
+      headline:'No price jump.',
+      body:'The other terms say {next} every month. That adds up to {annual} for a year. I put the warning in the bin.',
+      action:'Start again', alt:'Replay the offer', stamp:'Alternative terms'
+    },
+    cart:'Cart', login:'Sign-in', docs:'Docs', first:'First run', latest:'Latest', suite:'Suite',
+    tests:'Tests passed', clause:'Read the exact clause', original:'Original wording in Spanish',
+    clauseNote:'In English, the first month is {first}. From the second month the price is {next} per month.',
+    quiet:'No Box reads while browsing', total:'First year', blocker:'One test still fails',
+    flow:'What Trasto checked', close:'Close', evidenceTitle:'Open your receipt', notice:'Notice',
+    how:'On 27 December 2026 a C# agent ran on a private Fly Sprite. It used the real Box connector to read five fictional files. You’re replaying those results locally. This page sends nothing.',
+    memory:'A new process ran at every step. The Sprite remembered which notice you had seen. A test can still fail without earning a second interruption.',
+    source:'Box held an overnight report, two sets of reruns and two versions of the renewal terms. We selected the second set of files for the last two steps. The shop and the overnight job are fictional.',
+    safety:'The Box grant includes write access. The agent only read fixed file IDs in an isolated test account. No chats, browser history or model calls were used.',
+    time:'On the Sprite', reads:'Box reads', event:'Event', allSteps:'All eight decisions', step:'Step',
+    closed:'The private Sprite was removed after {elapsed} s. Each duration in the table covers one invocation on the Sprite. The monthly stop threshold was $0.10. The bill is calculated separately.',
+    raw:'View anonymized record', fnts:'Font credits and licenses', captions:[
+      'Browse without looking anything up','Return and compare two reports','Same failure, no second nudge',
+      'Acknowledge this notice','Return again, already seen','Check the separate renewal terms',
+      'A new rerun clears the cart','Alternative terms remove the increase'
+    ],
+    aria:['No lookups','One alert','Unchanged','Seen','Seen on return','One warning','Alert withdrawn','Warning withdrawn'],
+    details:'View all eight steps', screen:'Offline recording', issue:'The recording could not be verified. Please reopen an intact copy.',
+    pet:{peek:'Trasto peeks over the rim of a woolly bin.',found:'Trasto rescues a tiny receipt.',asleep:'Trasto curls up on his striped tail.',warning:'Trasto holds up the fine print.',gift:'Trasto offers you a Christmas shortbread.'}
+  },
+  es:{
+    title:'Trasto • Una segunda mirada antes de avisarte', skip:'Ir a la historia',
+    nav:'Prueba los dos momentos', guard:'Mi guardia', price:'Letra pequeña', restart:'Volver al principio',
+    lab:'Prueba el reto',own:'Revisión automática',
+    proof:'Ver las pruebas', locale:'Switch to English', tab:'EN', motionOn:'Reducir movimiento', motionOff:'Activar movimiento',
+    play:'Ver la noche', pause:'Pausar', resume:'Seguir', motion:'Movimiento',
+    badge:'Grabación de Fly Sprites con Box', sample:'Datos ficticios', actionHint:'Pulsa en Trasto para verlo rebuscar',
+    link:'Abrir las pruebas de este paso', working:'Trasto está comprobando las pruebas.',
+    bet:{
+      headline:'¿Te despierto?',
+      body:'Tu agente acaba de probar un arreglo. Mismo resultado. ¿Falla la misma prueba?',
+      action:'Despiértame', alt:'Déjame dormir', stamp:'02:13 de la madrugada'
+    },
+    swap:{
+      headline:'Falló otra prueba.',
+      body:'Comparé los identificadores de ambos informes de Box. Una prueba se arregló y otra empezó a fallar.',
+      action:'Ver la siguiente ronda', alt:'Volver a jugar', stamp:'Un aviso · una repetición al cubo',
+      wake:'Yo también te despertaría.', sleep:'Perdona, dormilón. Esta importa.'
+    },
+    settled:{
+      headline:'Todo en orden. {fixed}.',
+      body:'Tiré mi aviso al cubo. Vuelve a dormir. Yo vigilo los polvorones.',
+      action:'Ver otra noche', alt:'Volver a jugar', stamp:'Aviso retirado'
+    },
+    firstRun:'Primera ronda', secondRun:'Segunda ronda', repeatSlip:'Aviso repetido', clearSlip:'Aviso retirado',
+    oldTest:'Total anual', newTest:'Primer mes', passedNow:'Superada', needsYou:'Revísalo',
+    replayTitle:'Dos resultados y una sorpresa', fullTitle:'La otra noche y la oferta de 5 €',
+    replayNote:'El 29 de diciembre de 2026 un agente en C# leyó parejas de informes TRX ficticios desde un Sprite privado de Fly con el conector de Box. En la segunda consulta mantuvo el aviso. Cuando todas las pruebas pasaron, lo retiró. El escritorio recibió los resultados después mediante un comando local. Esta página reproduce la grabación sin conexión.',
+    replaySteps:['Nuevo fallo','Mismo aviso','Retirado'], replayRaw:'Inspeccionar los tres recibos',
+    entry:{
+      headline:'Anoche fallaron tres pruebas.',
+      body:'Volví a mirar mientras dormías. Dos ya pasan. Te he guardado la única que sigue fallando.',
+      action:'A ver cuál es', stamp:'Mientras trabajaba tu agente'
+    },
+    pending:{
+      headline:'Falla el carrito.',
+      body:'El carrito sigue fallando. El acceso ya funciona, así que esos dos fallos van a la papelera.',
+      action:'Ya lo he visto', alt:'Ver el siguiente intento', stamp:'Una cosa que revisar'
+    },
+    read:{
+      headline:'Visto. Me callo.',
+      body:'Has vuelto y sigue fallando la misma prueba. Como ya la has visto, te dejo tranquilo.',
+      action:'Ver el siguiente intento', alt:'Repetir la noche', stamp:'De vuelta'
+    },
+    clear:{
+      headline:'¡Pasan las {total}!',
+      body:'El carrito ya funciona en el intento {run}. He quitado el aviso. Y te he guardado el último polvorón.',
+      action:'Probar la oferta de 5 €', alt:'Repetir la noche', stamp:'Nuevos resultados'
+    },
+    plan:{
+      headline:'Café por {first}*',
+      body:'Tu primer mes del Plan Café. Para nuevas altas en España, IVA incluido.',
+      action:'Continuar al pago', stamp:'Oferta ficticia', alt:'Sin compras reales',
+      aside:'Mientras curioseas, duermo. Si vas a contratar, miro la letra pequeña.'
+    },
+    raise:{
+      headline:'{first} ahora. Luego {next}.',
+      body:'Se renueva por {next} al mes. Si sigues un año pagarás {annual}. Son {extra} más que doce cuotas de {first}.',
+      action:'¿Y si se queda en 5 €?', alt:'Repetir la oferta', stamp:'Antes de pagar'
+    },
+    flat:{
+      headline:'Esta vez no sube.',
+      body:'Las otras condiciones dicen {next} cada mes. Salen {annual} al año. El aviso, a la papelera.',
+      action:'Volver al principio', alt:'Repetir la oferta', stamp:'Otras condiciones'
+    },
+    cart:'Carrito', login:'Acceso', docs:'Guías', first:'Inicio', latest:'Último', suite:'Grupo',
+    tests:'Pruebas superadas', clause:'Leer la cláusula exacta', original:'Texto original',
+    clauseNote:'', quiet:'Sin consultas a Box mientras navegas', total:'Primer año', blocker:'Sigue fallando una prueba',
+    flow:'Qué comprobó Trasto', close:'Cerrar', evidenceTitle:'Tu resguardo', notice:'Aviso',
+    how:'El 27 de diciembre de 2026 un agente en C# usó el conector real de Box desde un Sprite privado de Fly. Leyó cinco archivos ficticios. Esta página reproduce el resultado en tu equipo sin enviar datos.',
+    memory:'Cada paso abrió un proceso nuevo. El Sprite recordó qué aviso habías visto. Si la prueba sigue fallando, conserva la evidencia sin interrumpirte de nuevo.',
+    source:'En Box había un informe inicial, dos archivos de repeticiones y dos versiones de las condiciones. Para los dos últimos pasos elegimos los documentos alternativos. La tienda y el trabajo nocturno son ficticios.',
+    safety:'El permiso de Box incluye escritura. El agente solo hizo lecturas de archivos concretos en una cuenta aislada. No usó conversaciones, historial de navegación ni llamadas a modelos.',
+    time:'En el Sprite', reads:'Lecturas de Box', event:'Acción', allSteps:'Las ocho decisiones', step:'Paso',
+    closed:'El Sprite privado se eliminó en {elapsed} s. Cada duración mide una ejecución dentro del Sprite. El límite mensual de parada se fijó en 0,10 USD. La factura se calcula aparte.',
+    raw:'Ver registro anonimizado', fnts:'Créditos y licencias de las fuentes', captions:[
+      'Navegar sin hacer consultas','Volver y cotejar los dos partes','El mismo fallo, sin repetir aviso',
+      'Marcar ese aviso como visto','Volver y respetar la lectura','Consultar la cláusula de renovación',
+      'Retirar el aviso del carrito resuelto','Retirar la alerta con la tarifa plana'
+    ],
+    aria:['Sin consultas','Un aviso','Sin cambios','Visto','Ya visto','Una alerta','Aviso retirado','Alerta retirada'],
+    details:'Ver los ocho pasos', screen:'Reproducción local', issue:'No he podido verificar el registro. Abre una copia íntegra de la demo.',
+    pet:{peek:'Trasto asoma desde su papelera de lana.',found:'Trasto rescata un recibo.',asleep:'Trasto duerme sobre su cola anillada.',warning:'Trasto señala la letra pequeña.',gift:'Trasto te ofrece un polvorón.'}
+  }
+};
+
+// The only inputs to this player are the bundled record, the selected language and explicit interactions.
+const $ = selector => document.querySelector(selector);
+const site = document.body.hasAttribute('data-site');
+const room = $('.room'), pet = $('#pet'), panel = $('#evidence');
+const one = (tag, text, className) => {
+  const part = document.createElement(tag);
+  if (text !== undefined) part.textContent = text;
+  if (className) part.className = className;
+  return part;
+};
+const set = (selector, value) => { $(selector).textContent = value; };
+const label = (item, value) => {
+  item.setAttribute('aria-label', value);
+  item.title = value;
+};
+const symbol = (selector, kind) => $(selector+' use').setAttribute('href','#'+kind);
+const icon = kind => {
+  const glyph = $('#next svg').cloneNode(true);
+  glyph.querySelector('use').setAttribute('href','#'+kind);
+  return glyph;
+};
+let story = startStory();
+const query = new URLSearchParams(location.search);
+const selected = query.get('lang');
+let lang = ['es','en'].includes(selected) ? selected : document.documentElement.lang;
+let text = copy[lang];
+const media = matchMedia('(prefers-reduced-motion: reduce)');
+let still = media.matches;
+let timers = [], busy = false, autoTimer=0, playback="idle";
+let proof, puzzle;
+const price = cents => (lang === 'es' ? cents/100+'\u00a0€' : '€'+cents/100);
+const fill = (line, values = {}) => {
+  const vars = {fixed:puzzle.fixed,total:proof.end.total, run:proof.end.byName.cart.current.runNumber,
+    first:price(proof.price.firstCents), next:price(proof.price.renewalCents),
+    annual:price(proof.price.yearCents), extra:price(proof.extra), ...values};
+  return line.replace(/\{(\w+)\}/g, (_, key) => vars[key]);
+};
+
+function setLanguage() {
+  text = copy[lang];
+  document.documentElement.lang = lang;
+  document.title = text.title;
+  label($('#restart'), text.restart);
+  set('#skip',text.skip);
+  set('#language',text.tab);
+  label($('#language'), text.locale);
+  $('#switcher').setAttribute('aria-label',text.nav);
+  set('[data-action=guard] span',text.guard);
+  set('[data-action=price] span',text.price);
+  set('#played',text.badge);
+  set('#synthetic',text.sample);
+  set('#open span',text.proof);
+  if (site) {
+    set('#try span',text.lab);
+    $('#try').href=(lang==='es'?'prueba.html':'try.html')+'#catch';
+    $('#try').hidden=false;
+    set('#own',text.own);
+    $('#own').href=lang==='es'?'lupa.html':'lens.html';
+  }
+  label($('#close'),text.close);
+  setMotion();
+  labelTour();
+}
+function setMotion() {
+  room.dataset.still = String(still);
+  label($('#motion'), still ? text.motionOff : text.motionOn);
+  set('#motion span',text.motion);
+  $('#motion').setAttribute('aria-pressed',String(!still));
+}
+function table(titles, description) {
+  const markup = one('table');
+  markup.setAttribute('aria-label', description);
+  const labels = markup.createTHead().insertRow();
+  titles.forEach(t => { const th = one('th',t); th.scope = 'col'; labels.append(th); });
+  markup.createTBody();
+  return markup;
+}
+function suiteTable() {
+  const grid = table([text.suite,text.first,text.latest],text.tests);
+  const runs = story.page === 'clear' ? proof.end.byName : proof.start.byName;
+  for (const name of ['cart','login','docs']) {
+    const {first,current,repeated} = runs[name];
+    const row = grid.tBodies[0].insertRow();
+    const nameCell = one('th',text[name]);
+    nameCell.scope = 'row';
+    row.append(nameCell);
+    row.insertCell().textContent = first.passed+'/'+first.total;
+    const final = row.insertCell();
+    final.textContent = repeated ? current.passed+'/'+current.total : '—';
+    const ok = current.passed === current.total;
+    row.dataset.state = ok ? 'ok' : 'attention';
+    if (repeated) final.append(icon(ok ? 'check' : 'star'));
+  }
+  return grid;
+}
+function disclosure(title, content) {
+  const group = one('details');
+  group.append(one('summary', title), content);
+  return group;
+}
+function quoteBlock(data) {
+  const citation = one('blockquote',data.clause);
+  citation.lang = 'es';
+  const details = disclosure(text.clause,citation);
+  if (lang === 'en') details.append(one('p',fill(text.clauseNote,{next:price(data.renewalCents)}),'translated'));
+  return details;
+}
+function insert() {
+  const slot = $('#insert');
+  slot.replaceChildren();
+  switch (story.page) {
+    case 'bet': {
+      const strip=one('div',undefined,'scores');
+      for (const [label,score] of [[text.firstRun,puzzle.before],[text.secondRun,puzzle.after]]) {
+        const run=one('div');
+        run.append(one('span',label),one('strong',score));
+        strip.append(run);
+      }
+      slot.append(strip);
+      break;
+    }
+    case 'swap': case 'settled': {
+      const fixed=story.page==='settled';
+      const rows=fixed ? [[text.repeatSlip,'✓'],[text.clearSlip,'✓']] :
+        [[text.oldTest,text.passedNow],[text.newTest,text.needsYou]];
+      const slips=one('dl',undefined,'slips');
+      for (const [label,value] of rows) slips.append(one('dt',label),one('dd',value));
+      slot.append(slips);
+      break;
+    }
+    case 'pending': slot.append(suiteTable()); break;
+    case 'plan': slot.append(one('aside',text.plan.aside)); break;
+    case 'raise': case 'flat': {
+      const data = story.page === 'flat' ? proof.steady : proof.price;
+      const line = one('div',undefined,'price-line');
+      line.append(one('span',text.total),one('strong',price(data.yearCents)));
+      slot.append(line,quoteBlock(data));
+      break;
+    }
+  }
+}
+
+function showProof() {
+  cancelTour(playback==='idle'?'idle':'paused');
+  pet.dataset.pose=scenes[story.page].pose;
+  const index = scenes[story.page].frame;
+  const content = $('#receipt');
+  set('#proof-title',text.flow);
+  const grid = table([text.event,text.reads,text.time],text.allSteps);
+  record.receipts.forEach(({observation,durationMs},i) => {
+    const row=grid.tBodies[0].insertRow();
+    if (!scenes[story.page].puzzle && index === i) row.setAttribute('aria-current','step');
+    const name=one('th',text.captions[i]);
+    name.scope='row';
+    row.append(name);
+    row.insertCell().textContent = observation.reads.length;
+    row.insertCell().textContent = durationMs+' ms';
+  });
+  const raw = one('pre',JSON.stringify(record,null,2));
+  raw.tabIndex=0;
+  const ofl = one('pre',credits);
+  ofl.tabIndex=0;
+  ofl.lang='en';
+  content.replaceChildren(one('p',text.how),one('h3',text.allSteps),grid,
+    one('p',text.memory),one('p',text.source),one('p',text.safety),
+    one('p',fill(text.closed,{elapsed:(record.elapsedMs/1000).toLocaleString(lang,{maximumFractionDigits:3})})),
+    disclosure(text.raw,raw),disclosure(text.fnts,ofl));
+  const extra=one('section');
+  const log=table([text.event,text.reads],text.replayTitle);
+  puzzle.events.forEach((event,i)=>{
+    const row=log.tBodies[0].insertRow();
+    if (scenes[story.page].puzzle && index===i) row.setAttribute('aria-current','step');
+    const name=one('th',text.replaySteps[i]);
+    name.scope='row';
+    row.append(name);
+    row.insertCell().textContent=event.reads.length;
+  });
+  const trx=one('pre',JSON.stringify(overnight,null,2));
+  trx.tabIndex=0;
+  extra.append(one('h3',text.replayTitle),one('p',text.replayNote),log,disclosure(text.replayRaw,trx));
+  content.prepend(one('h3',text.fullTitle));
+  if (scenes[story.page].puzzle) content.prepend(extra); else content.append(extra);
+  const current=one('section');
+  const es=lang==='es';
+  const compact=one('pre',JSON.stringify(nightTrace,null,2));
+  compact.tabIndex=0;
+  current.append(one('h3',es?'Guardia automática · 0.18':'Automatic night watch · 0.18'),
+    one('p',es?'En una prueba independiente, Trasto creó un Sprite privado y comparó cuatro resultados ficticios. Verificó tres archivos en Box. El duplicado se quedó en el PC. Al pasar las tres pruebas, retiró el aviso y eliminó el Sprite.':
+      'In a separate desktop run, Trasto set up a private Fly Sprite. Four sample runs produced three verified Box files. The duplicate stayed on the PC. When all three tests passed, Trasto cleared the alert and deleted the Sprite.'),
+    disclosure(es?'Ver el registro depurado':'Inspect the redacted run',compact));
+  content.prepend(current);
+  panel.showModal();
+  panel.scrollTop=0;
+}
+
+function repaint(announce) {
+  const page = story.page;
+  const scene = scenes[page];
+  const info = text[page];
+  const deal = page === 'flat' ? proof.steady : proof.price;
+  const title = fill(info.headline);
+  const body = fill(info.body,{annual:price(deal.yearCents),next:price(deal.renewalCents)});
+  room.dataset.page = page;
+  for (const button of document.querySelectorAll('#switcher button'))
+    button.setAttribute('aria-pressed',String(button.dataset.action === scene.chapter));
+  set('#headline',title);
+  set('#subtitle',body);
+  set('#stamp',page==='swap' && story.vote ? info[story.vote] : info.stamp);
+  set('#next span',info.action);
+  symbol('#next',({pending:'check',flat:'repeat',clear:'cup',plan:'magnify'})[page] ?? 'arrow');
+  const alt = $('#alt');
+  const own=site&&page==='flat';
+  alt.hidden = !info.alt || page === 'plan' || own;
+  $('#own').hidden=!own;
+  alt.textContent = info.alt ?? '';
+  $('#caption').hidden = page !== 'plan';
+  set('#caption',page === 'plan' ? info.alt : '');
+  insert();
+  pet.dataset.pose = scene.pose;
+  label(pet,text.pet[scene.pose]+' '+text.actionHint);
+  if (announce) $('#status').textContent = title+' '+body;
+}
+
+function stop() {
+  timers.forEach(handle => clearTimeout(handle));
+  timers = [];
+  busy=false;
+  delete pet.dataset.effect;
+  $('#next').removeAttribute('aria-disabled');
+  $('.paper').removeAttribute('aria-busy');
+}
+function dance(kind, finish) {
+  stop();
+  if (still) { finish(); return; }
+  const sequences = {
+    search:[[0,'peek'],[130,'dive'],[750,'found'],[955]],
+    nap:[[0,'waking'],[240,'asleep'],[415]],
+    wake:[[0,'waking'],[285,'inspect'],[595]],
+    check:[[0,'waking'],[270,'inspect'],[850,'warning'],[1020]],
+    verify:[[0,'inspect'],[400,'dive'],[860]],
+    peek:[[0,'dive'],[415]]
+  };
+  busy=true;
+  $('#next').setAttribute('aria-disabled','true');
+  $('.paper').setAttribute('aria-busy','true');
+  const parts=sequences[kind];
+  if (kind==='search') pet.dataset.effect='bin';
+  for (const [time,pose] of parts) {
+    timers.push(setTimeout(() => {
+      if (pose) pet.dataset.pose=pose;
+      else { stop(); finish(); }
+    },time));
+  }
+}
+function labelTour() {
+  set('#tour span',playback==='playing'?text.pause:playback==='paused'?text.resume:text.play);
+  symbol('#tour',playback==='playing'?'pause':'play');
+}
+function cancelTour(after='idle') {
+  clearTimeout(autoTimer);
+  stop();
+  playback=after;
+  labelTour();
+}
+function scheduleTour() {
+  if (playback!=='playing') return;
+  const delay=dwellMs[story.page];
+  if (!delay) { cancelTour(); return; }
+  // The explicitly started slide show preserves the bin gag without motion.
+  if (still && (story.page==='entry' || story.page==='bet'))
+    timers.push(setTimeout(()=>{pet.dataset.pose='dive';},delay-1400));
+  autoTimer=setTimeout(()=>go('next',true),delay);
+}
+function toggleTour() {
+  if (playback==='playing') {
+    cancelTour('paused');
+    pet.dataset.pose=scenes[story.page].pose;
+    return;
+  }
+  if (playback==='idle') {
+    story=startStory();
+    repaint(true);
+  }
+  playback='playing';
+  labelTour();
+  scheduleTour();
+}
+function go(action, guided=false) {
+  if (busy && ['next','wake','sleep'].includes(action)) return;
+  if (guided) stop(); else cancelTour();
+  const next = step(story, action);
+  const switchPage = () => {
+    const fromAlt = document.activeElement === $('#alt');
+    story=next;
+    repaint(true);
+    if (fromAlt && $('#alt').hidden) $('#next').focus({preventScroll:true});
+    const top=$('.paper').getBoundingClientRect().top;
+    const bottom=$('#next').getBoundingClientRect().bottom;
+    if (!guided && (top<0 || bottom>window.innerHeight)) {
+      // Scroll just enough to expose the next action. Keep Trasto in view.
+      window.scrollBy({top:Math.min(top-12,bottom+16-window.innerHeight),behavior:'instant'});
+    }
+    if (guided) scheduleTour();
+  };
+  if (['next','wake','sleep'].includes(action)) dance(scenes[story.page].animation,switchPage);
+  else switchPage();
+}
+function init() {
+  proof=facts(record);
+  puzzle=puzzleFacts(overnight);
+  document.querySelectorAll('svg').forEach(svg => svg.setAttribute('aria-hidden','true'));
+  setLanguage();
+  repaint(false);
+  $('#tour').onclick=toggleTour;
+  $('#language').onclick=() => {
+    cancelTour();
+    lang=lang==='es'?'en':'es';
+    setLanguage();
+    repaint(true);
+  };
+  for (const button of document.querySelectorAll('#switcher button'))
+    button.onclick=() => go(button.dataset.action);
+  $('#next').onclick=()=>go(story.page==='bet'?'wake':'next');
+  $('#restart').onclick=()=>go('restart');
+  $('#alt').onclick=()=>{
+    if (busy) return;
+    cancelTour();
+    if (story.page==='bet') go('sleep');
+    else if (scenes[story.page].puzzle) go('restart');
+    else if (story.page === 'pending') {
+      dance('wake',()=>{story=step(story,'fixed');repaint(true);});
+    } else go('again');
+  };
+  $('#insert').addEventListener('click',event=>{
+    if (event.target.closest('summary') && playback==='playing') cancelTour('paused');
+  });
+  $('#open').onclick=showProof;
+  $('#close').onclick=()=>panel.close();
+  panel.addEventListener('click',event=>{
+    if (event.target!==panel) return;
+    const bounds=panel.getBoundingClientRect();
+    if (event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom) panel.close();
+  });
+  $('#motion').onclick=()=>{
+    cancelTour(); still=!still; setMotion(); repaint(false);
+  };
+  media.addEventListener('change',()=>{
+    cancelTour(); still=media.matches; setMotion(); repaint(false);
+  });
+  pet.onclick=()=>{
+    if (busy) return;
+    cancelTour();
+    if (still) {
+      const current = scenes[story.page];
+      pet.dataset.pose = pet.dataset.pose === current.pose
+        ? (current.chapter === 'guard' ? 'dive' : 'inspect') : current.pose;
+      return;
+    }
+    dance(scenes[story.page].chapter==='guard'?'search':'check',()=>{
+      pet.dataset.pose=scenes[story.page].pose;
+    });
+  };
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden && (busy || playback==='playing')) {
+      cancelTour(playback==='playing'?'paused':'idle');
+      pet.dataset.pose = scenes[story.page].pose;
+    }
+  });
+}
+try { init(); } catch {
+  $('.room').hidden=true;
+  set('#fail',text.issue);
+  $('#fail').hidden=false;
+}
+
+}</script>
+</body>
+</html>
