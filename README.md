@@ -2,6 +2,8 @@
 
 **The raccoon who bins his own alerts.**
 
+[Play the demo](https://khavel.github.io/Trasto-Hackmas/) · [Try the puzzle](https://khavel.github.io/Trasto-Hackmas/try.html#catch) · [En español](https://khavel.github.io/Trasto-Hackmas/es.html)
+
 It’s 2:13 AM. Your agent tried a fix. Two of three tests still pass. Would you want to be woken up?
 
 Trasto catches the failure that a pass count misses. The yearly total now passes, but the first month just failed. He flags that change once, ignores the identical rerun and dives into his bin when all three tests pass.
