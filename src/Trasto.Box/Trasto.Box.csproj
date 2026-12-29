@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- The Sprites base image can omit ICU. This reader only handles UTC and integers. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../experiments/Trasto.Decisions/Trasto.Decisions.csproj" />
+    <InternalsVisibleTo Include="Trasto.Box.Tests" />
+    <InternalsVisibleTo Include="Trasto.Agent" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,104 @@
+# Trasto 🦝
+
+**The raccoon who bins his own alerts.**
+
+It’s 2:13 AM. Your agent tried a fix. Two of three tests still pass. Would you want to be woken up?
+
+Trasto catches the failure that a pass count misses. The yearly total now passes, but the first month just failed. He flags that change once, ignores the identical rerun and dives into his bin when all three tests pass.
+
+**Try it in the demo.** Choose **Let me sleep**, then **Show the next run**. Open **See the evidence** to inspect the recorded decisions. The stories and test data are fictional. The Fly and Box runs were real. The demo needs no login, model subscription or live server.
+
+<p><img src="evidence/overnight-018/changed.png" width="260" alt="Trasto points out a different failure behind the same 2 of 3 score"> <img src="evidence/overnight-018/clear.png" width="260" alt="All three pass and Trasto bins the warning"></p>
+
+## What ran where
+
+1. **On Windows**, the managed watch reads one selected test report. It matches test IDs locally and assigns a shuffled position to each test for the duration of the watch. It sends a session identifier, sequence, time and result bits. Repeating the same outcome needs no upload.
+2. **On a private Fly Sprite**, the [C# agent](src/Trasto.Agent/OvernightFeed.cs) reads the prior result and writes and verifies the new one through the [managed Box connector](src/Trasto.Box/BoxTransport.cs). It compares which positions failed, determines whether to interrupt and returns a compact decision. The sample uses deterministic rules.
+3. **Back on the desktop**, Trasto shows the alert or withdraws it. The [December 29 automatic demo](evidence/overnight-018/trace.json) used four fictional runs, three verified Box files, two decisions and automatic Sprite removal. The frames above were rendered by desktop 0.18. [Setup, limits and recovery](docs/box-watch.md).
+
+The opening puzzle replays a [separate run with two full TRX reports](evidence/box-trx-015.json). In that opt-in mode the [Sprite reads the full reports](src/Trasto.Agent/TrxShelf.cs), including test IDs. The [earlier run](evidence/sprite-run.json) covers the second night and an optional checkout example where €5 becomes €20 from month two. All three recordings use sample data. The agent needs no paid inference.
+
+On Windows 0.19, try **Meet Trasto** for a ten-second local sample. Click **Choose what to watch** after the bin dive to explore real reports. The [desktop guide](docs/desktop.md) covers setup, privacy and optional Box access.
+
+## Start here
+
+| You have | Try this |
+|---|---|
+| 10 seconds | Choose **Wake me** or **Let me sleep**. Check the rerun and watch the warning disappear. |
+| 50 seconds | Press **Play the night**. Open **See the evidence** to inspect three TRX observations and eight earlier decisions. |
+| A puzzle | Choose **Try the puzzle**. Two runs each pass 2/3 tests. Spot what changed, then try two of your own small TRX reports. The local comparison shows counts only. |
+| A minute | In the lab choose **Night shift**. Mark an issue as seen, recheck, supply a missing report, then simulate a fix. Or change the prices in **Fine print**. The C# engine runs in your tab with synthetic evidence. |
+| An automatic warning | Open **Automatic price check → See Trasto in the shop**. The sample store has separate renewal terms. A flat rate clears the alert. The [optional Chrome build](lens/chrome/README.md) is a separate preview for approved sites. |
+| An SDK | Run the agent, compare real test results or build the linked pages below. No sign-in required. |
+
+Both the web demo and the optional Windows companion open in English. Spanish is available on the site and under **More options → Language** on Windows.
+
+## Run the agent in a fresh checkout
+
+With the .NET 10 SDK, from the project root, choose a new directory for the sample. The first run may need to restore packages.
+
+```sh
+dotnet build src/Trasto.Agent -c Release
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll sample artifacts/first-look
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll replay artifacts/first-look/shelf.json guard
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll replay artifacts/first-look/shelf.json guard
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll replay artifacts/first-look/repaired-shelf.json guard
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll replay artifacts/first-look/shelf.json checkout coffee-es 500
+```
+
+Look at `delivery`. The night watch goes through `show`, `repeat` and `withdraw`. Checkout is independent, with `yearCents` of 22500. A missing or stale report cannot clear the last confirmed warning. A reader can acknowledge an exact ticket. Replaying a known observation keeps its read state across processes.
+
+### Same score, different failure
+
+Try this in a fresh directory after building the agent.
+
+```sh
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll sample-trx artifacts/trx-demo
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll replay artifacts/trx-demo/shelf.json guard
+dotnet src/Trasto.Agent/bin/Release/net10.0/Trasto.Agent.dll replay artifacts/trx-demo/fixed.json guard
+```
+
+You should see `new-failure`, then `withdraw`. The fixture uses two full test reports with the same pass count and different failing cases. The [optional TRX shelf](docs/lookout.md#when-two-full-reports-are-already-in-the-selected-store) also accepts two explicit Box file IDs. The [December 29 Sprite run](evidence/box-trx-015.json) exercised this path through the Box connector. The earlier recording used JSON.
+
+## Why Fly and Box matter
+
+The Linux executable runs **on the Sprite**. The [Box reader](src/Trasto.Box/BoxTransport.cs) fetches a small set of documents through the Sprites gateway. The Box credential stays with the gateway. The initial result determines whether a rerun is needed. The checkout event determines whether a terms document is needed. A private file on the Sprite remembers which alert the user already saw. Every step in the recorded trial started a separate process.
+
+| 27 December 2026 | Evidence |
+|---|---|
+| Five synthetic files in an isolated Box account | Two reports plus a corrected rerun, a renewal clause and a constant-price alternative |
+| Eight agent invocations and ten document reads | Two new alerts. No reads on browse or acknowledgement. Two withdrawals after changing the selected evidence |
+| Approximately 25 seconds from creation to deletion | Private machine removed. No always-on endpoint. [Exact times and reproduction](docs/lookout.md) |
+
+The trial was short. Nobody waited overnight, made a purchase or connected a real work repository. The recording is project-supplied evidence. It names the original Linux binary by SHA-256. The current source includes later improvements. [Regression tests](tests/Trasto.Agent.Tests/RecordedProofTests.cs) and the [browser check](workbench/check.mjs) reproduce the decisions on synthetic documents. They cannot independently attest to a provider's service.
+
+## Inspect or rebuild
+
+- [Personal agent, exact connector setup and optional isolated Linux rehearsal](docs/lookout.md). Running a real Sprite may cost money. A Box grant can permit writes. The full-report example reads selected documents. The managed overnight watch also creates new files. Use your own isolated account and narrowly scoped policy.
+- [Run four actual xUnit revisions locally](docs/real-runs.md). Use `node tools/real-runs.mjs --watch` after setup. One watched file, scores of 1/3 → 2/3 → 2/3 → 3/3. The only new alert comes at the second 2/3. A different test failed. Then the warning disappears.
+- [Optional Windows watch with automatic Sprite setup](docs/box-watch.md). Costs can apply. The demo needs no account.
+- [Windows companion and local receipt mailbox](docs/desktop.md). Choose a single TRX once for a shift of up to 24 hours. In the managed watch the test ID map stays in memory on the PC. An optional click can reveal one failed method locally. No chat hooks are installed. Local chat integrations are optional and separate from the connector demo.
+- [Check the engine in your browser](workbench/README.md), [watch both stories](showcase/README.md) or [compare another subscription](lens/README.md).
+- [Data boundaries and limitations](docs/boundaries.md) and [credits](NOTICE.md).
+
+For the portable test suite and the seven linked static pages, use the .NET 10 SDK and Node 24.19. The WebAssembly project uses the SDK’s matching browser runtime packs. The gallery and calculator also build separately with Node alone.
+
+```sh
+dotnet test Trasto.slnx -c Release
+dotnet publish src/Trasto.Browser/Trasto.Browser.csproj -c Release -p:DebugType=none -o artifacts/wasm16
+node showcase/site.mjs
+node showcase/story.test.mjs
+node workbench/check.mjs
+node lens/prices.test.mjs
+node lens/offer.test.mjs
+node lens/chrome/verify.mjs
+node lens/shops.test.mjs
+node lens/lab.test.mjs
+node showcase/preview.mjs --site
+```
+
+Open the loopback address printed by the last command. The generated static root is `artifacts/showcase/site`. The preview exits after 30 minutes at most. Keep generated reports, local state, credentials and connector manifests out of any shared folder.
+
+## The holiday bit
+
+Trasto wears a fish-bone sweater and takes a very literal approach to the trash. When the last failure disappears he brings you a *polvorón*, a crumbly Spanish Christmas sweet. Or at least he claims he saved you one.

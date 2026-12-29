@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Trasto.Engine" />
+    <ProjectReference Include="../Trasto.Engine/Trasto.Engine.csproj" />
+    <ProjectReference Include="../Trasto.Box/Trasto.Box.csproj" />
+    <ProjectReference Include="../../experiments/Trasto.Decisions/Trasto.Decisions.csproj" />
+    <InternalsVisibleTo Include="Trasto.Agent.Tests" />
+  </ItemGroup>
+</Project>

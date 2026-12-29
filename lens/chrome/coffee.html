@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="%%CSP%%">
+  <title>Midnight Coffee · Trasto’s sample shop</title>
+  <link rel="icon" href="%%ICON%%">
+  <style>%%CSS%%</style>
+</head>
+<body>
+  <div class="sim"><span><b>Trasto</b> <span> /  Sample shop</span></span><span id="mode">%%MODE%%</span><button id="info">How it works</button></div>
+  <header>
+    <div class="logo"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M25 4A17.5 17.5 0 1 0 38 29a17 17 0 0 1-13-25ZM33 5l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5Z"/></svg>Midnight Coffee</div>
+    <span>Madrid &nbsp; / &nbsp; Winter edition</span>
+  </header>
+  <main>
+    <figure>
+      <img alt="A cranberry red bag of Midnight Coffee, a tiny espresso and a powdered almond polvorón in winter sunlight." src="%%PHOTO%%" width="1254" height="1254">
+    </figure>
+    <section>
+      <div class="edition"><span>✶</span> The December roast</div>
+      <h1>After Hours</h1>
+      <p class="lead">Dark chocolate, orange peel and a little toasted almond. One bag of whole beans and a polvorón, delivered every month.</p>
+      <div class="price-card">
+        <p id="headline"><b>€5</b> for the first month</p>
+        <p id="detail" hidden></p>
+        <button id="link" aria-controls="legal" aria-expanded="false">Renewal terms</button>
+        <span id="none" hidden>No renewal price shown</span>
+      </div>
+      <div id="legal" hidden>
+        <span>Subscription · After Hours</span>
+        <q id="clause"></q>
+      </div>
+      <p class="weight">250 g &nbsp; · &nbsp; Whole bean &nbsp; · &nbsp; Monthly delivery</p>
+    </section>
+  </main>
+  <footer>
+    <div class="choices" role="group" aria-labelledby="change">
+      <b id="change">Change the offer</b>
+      <button data-taste="intro" aria-pressed="true">Intro deal</button>
+      <button data-taste="plain" aria-pressed="false">Flat price</button>
+      <button data-taste="mismatch" aria-pressed="false">Mismatch</button>
+      <button data-taste="missing" aria-pressed="false">No terms</button>
+    </div>
+    <div class="proof">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="result" role="status">Trasto is checking the offer…</span>
+      <button id="again" hidden>Show alert again</button>
+    </div>
+  </footer>
+  <dialog id="about" aria-labelledby="title">
+    <button id="close" aria-label="Close" autofocus>×</button>
+    <h2 id="title">Trasto on a shopping page</h2>
+    <p>This shop is fictional. It can’t take payments or install an extension. No other tabs are read. %%HOW%%</p>
+    <p>Trasto reads the sample offer when it appears and when it changes. He checks the linked terms only if the renewal is missing. He leaves a flat rate alone.</p>
+    <p>The real Chrome add-on requires approval for each public pricing page. It can check one clearly labeled renewal document on that same host, without cookies. The site can see that request and the alert.</p>
+    <details><summary>Credits and font licences</summary><pre id="credits"></pre></details>
+  </dialog>
+  <noscript>Enable JavaScript to see the sample price alert.</noscript>
+  <script>%%JS%%</script>
+</body>
+</html>

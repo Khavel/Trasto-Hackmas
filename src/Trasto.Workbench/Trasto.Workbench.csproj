@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Trasto.Engine/Trasto.Engine.csproj" />
+    <InternalsVisibleTo Include="Trasto.Agent.Tests" />
+  </ItemGroup>
+</Project>

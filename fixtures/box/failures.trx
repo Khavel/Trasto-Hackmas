@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times start="2026-12-26T08:29:00+01:00" finish="2026-12-26T08:30:00+01:00" />
+  <Results>
+    <UnitTestResult testName="Sample1" outcome="Passed" />
+    <UnitTestResult testName="Sample2" outcome="Passed" />
+    <UnitTestResult testName="Sample3" outcome="Passed" />
+    <UnitTestResult testName="Sample4" outcome="Passed" />
+    <UnitTestResult testName="Sample5" outcome="Passed" />
+    <UnitTestResult testName="Sample6" outcome="Passed" />
+    <UnitTestResult testName="Sample7" outcome="Passed" />
+    <UnitTestResult testName="Sample8" outcome="Passed" />
+    <UnitTestResult testName="Sample9" outcome="Passed" />
+    <UnitTestResult testName="Sample10" outcome="Passed" />
+    <UnitTestResult testName="Sample11" outcome="Passed" />
+    <UnitTestResult testName="Sample12" outcome="Passed" />
+    <UnitTestResult testName="Sample13" outcome="Passed" />
+    <UnitTestResult testName="Sample14" outcome="Passed" />
+    <UnitTestResult testName="Sample15" outcome="Passed" />
+    <UnitTestResult testName="Sample16" outcome="Passed" />
+    <UnitTestResult testName="Sample17" outcome="Passed" />
+    <UnitTestResult testName="Sample18" outcome="Passed" />
+    <UnitTestResult testName="Sample19" outcome="Passed" />
+    <UnitTestResult testName="Sample20" outcome="Passed" />
+    <UnitTestResult testName="Sample21" outcome="Passed" />
+    <UnitTestResult testName="Sample22" outcome="Passed" />
+    <UnitTestResult testName="Sample23" outcome="Passed" />
+    <UnitTestResult testName="Sample24" outcome="Passed" />
+    <UnitTestResult testName="Sample25" outcome="Passed" />
+    <UnitTestResult testName="Sample26" outcome="Passed" />
+    <UnitTestResult testName="Sample27" outcome="Passed" />
+    <UnitTestResult testName="Sample28" outcome="Passed" />
+    <UnitTestResult testName="Sample29" outcome="Passed" />
+    <UnitTestResult testName="Sample30" outcome="Passed" />
+    <UnitTestResult testName="Sample31" outcome="Passed" />
+    <UnitTestResult testName="Sample32" outcome="Passed" />
+    <UnitTestResult testName="Sample33" outcome="Passed" />
+    <UnitTestResult testName="Sample34" outcome="Passed" />
+    <UnitTestResult testName="Sample35" outcome="Passed" />
+    <UnitTestResult testName="Sample36" outcome="Passed" />
+    <UnitTestResult testName="Sample37" outcome="Passed" />
+    <UnitTestResult testName="Sample38" outcome="Passed" />
+    <UnitTestResult testName="Sample39" outcome="Failed" />
+    <UnitTestResult testName="Sample40" outcome="Failed" />
+  </Results>
+  <ResultSummary outcome="Failed">
+    <Counters total="40" executed="40" passed="38" failed="2" />
+  </ResultSummary>
+</TestRun>

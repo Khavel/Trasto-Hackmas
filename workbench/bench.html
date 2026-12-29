@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="%%LANG%%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#123c43">
+  <meta http-equiv="Content-Security-Policy" content="%%CSP%%">
+  <title>%%TITLE%%</title>
+  %%ICON%%
+  <style>%%CSS%%</style>
+</head>
+<body>
+  %%SVG%%
+  <header>
+    <div class="brand">%%EMBLEM%%Trasto</div>
+    <div class="utilities">
+      <a id="story" hidden><svg aria-hidden="true" class="i"><use href="#play"/></svg><span data-i="story"></span></a>
+      <button id="restart" disabled><svg aria-hidden="true" class="i"><use href="#repeat"/></svg><span data-i="restart"></span></button>
+      <button id="language"></button>
+    </div>
+  </header>
+  <main>
+    <section class="console" aria-labelledby="heading">
+      <div class="topline">
+        <h1 id="heading" data-i="heading"></h1>
+        <span class="fastener" aria-hidden="true"></span>
+      </div>
+      <div id="switcher" role="group">
+        <button data-topic="guard" disabled><svg aria-hidden="true" class="i"><use href="#moon"/></svg><span data-i="night"></span></button>
+        <button data-topic="pair" disabled><svg aria-hidden="true" class="i"><use href="#paper"/></svg><span data-i="pair"></span></button>
+        <button data-topic="price" disabled><svg aria-hidden="true" class="i"><use href="#magnify"/></svg><span data-i="price"></span></button>
+      </div>
+      <fieldset id="controls" disabled>
+        <legend class="sr" id="task"></legend>
+        <div id="night-inputs">
+          <p data-i="intro"></p>
+          <div class="lanes">
+            <div class="lane">
+              <span id="access" data-i="login"></span>
+              <div role="group" aria-labelledby="access">
+                <button data-login="0">0</button><button data-login="1">1</button><button data-login="2">2</button>
+              </div>
+            </div>
+            <div class="lane">
+              <span id="basket" data-i="cart"></span>
+              <div role="group" aria-labelledby="basket">
+                <button data-cart="0">0</button><button data-cart="1">1</button>
+              </div>
+            </div>
+          </div>
+          <label for="report" data-i="evidence"></label>
+          <select id="report" autocomplete="off">
+            <option value="normal" data-i="normal"></option>
+            <option value="missing" data-i="missing"></option>
+            <option value="incomplete" data-i="incomplete"></option>
+            <option value="other" data-i="other"></option>
+            <option value="old" data-i="old"></option>
+            <option value="green" data-i="green"></option>
+          </select>
+        </div>
+        <div id="price-inputs" hidden>
+          <p data-i="deal"></p>
+          <div class="euros">
+            <label for="first"><span data-i="first"></span><input id="first" autocomplete="off" type="text" inputmode="decimal" spellcheck="false" value="5"></label>
+            <label for="renewal"><span data-i="then"></span><input id="renewal" autocomplete="off" type="text" inputmode="decimal" spellcheck="false" value="20"></label>
+          </div>
+          <label for="condition" data-i="terms"></label>
+          <select id="condition" autocomplete="off">
+            <option value="normal" data-i="valid"></option>
+            <option value="missing" data-i="absent"></option>
+            <option value="other" data-i="otherPrice"></option>
+            <option value="different-plan" data-i="otherPlan"></option>
+            <option value="old" data-i="oldTerms"></option>
+          </select>
+        </div>
+        <div id="pair-inputs" hidden>
+          <p id="pair-line"></p>
+          <div class="slips" id="slips">
+            <div class="dots" id="shop-labels" aria-hidden="true">
+              <strong data-i="shopScore"></strong>
+              <span data-i="shopFirst"></span><span data-i="shopRenewal"></span><span data-i="shopTotal"></span>
+            </div>
+            <section aria-labelledby="previous">
+              <h2 id="previous" data-i="previous"></h2>
+              <b id="before-count"></b>
+              <div id="before-dots" class="dots"></div>
+            </section>
+            <section aria-labelledby="latest">
+              <h2 id="latest" data-i="latest"></h2>
+              <b id="after-count"></b>
+              <div id="after-dots" class="dots"></div>
+            </section>
+          </div>
+          <div class="primary">
+            <button type="button" id="reveal"></button>
+            <button type="button" id="solve" data-i="solve" hidden></button>
+          </div>
+          <div class="own">
+            <label for="pair-reports" class="choose">
+              <svg aria-hidden="true" class="i"><use href="#paper"/></svg>
+              <span data-i="choose"></span>
+              <input id="pair-reports" autocomplete="off" type="file" accept=".trx" multiple aria-describedby="pair-policy">
+            </label>
+            <small id="pair-policy" data-i="pairPolicy"></small>
+          </div>
+        </div>
+        <div class="primary" id="actions">
+          <button id="run"><span></span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button id="alternate"></button>
+        </div>
+      </fieldset>
+    </section>
+    <section class="stage" aria-labelledby="headline">
+      <div class="lights" aria-hidden="true">
+        <svg class="i"><use href="#snow"/></svg><svg class="i"><use href="#snow"/></svg>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="thought">
+        <div class="sticker" id="decision"></div>
+        <h2 id="headline">%%START%%</h2>
+        <p id="subtitle"></p>
+        <div class="response" hidden>
+          <button id="read"><svg class="i" aria-hidden="true"><use href="#check"/></svg><span data-i="read"></span></button>
+          <button id="repair"></button>
+        </div>
+      </div>
+      <div class="shelf" aria-hidden="true"></div>
+      <button type="button" class="trasto" id="trasto" data-pose="peek" disabled></button>
+      <div class="history" id="breakdown" hidden>
+        <div class="summary"><b id="recovered">–</b><span data-i="recovered"></span></div>
+        <div class="summary"><b id="persistent">–</b><span data-i="persistent"></span></div>
+        <div class="summary"><b id="regressions">–</b><span data-i="regressions"></span></div>
+      </div>
+      <div class="history" id="session-stats">
+        <span id="last" data-i="last"></span>
+        <div class="summary"><b id="calls">0</b><span id="documents"></span></div>
+        <div class="summary"><b id="nudges">0</b><span id="alerts"></span></div>
+        <button id="ledger" disabled><svg class="i" aria-hidden="true"><use href="#paper"/></svg><span data-i="history"></span></button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div><span class="bulb" aria-hidden="true"></span><span id="mode">%%BOOT%%</span></div>
+    <div class="more"><a id="lens" data-i="lens" hidden></a>
+      <button id="inside" data-i="guide"></button></div>
+  </footer>
+  <dialog id="details" aria-labelledby="dialog-heading">
+    <div class="dialog-top">
+      <h2 id="dialog-heading"></h2>
+      <button id="close" autofocus><svg class="i" aria-hidden="true"><use href="#cross"/></svg></button>
+    </div>
+    <div id="timeline" hidden>
+      <p class="caption" id="count"></p>
+      <ol id="items"></ol>
+      <details>
+        <summary data-i="json"></summary>
+        <pre id="dump" tabindex="0"></pre>
+      </details>
+    </div>
+    <div id="limits" hidden>
+      <p data-i="how"></p>
+      <p data-i="rules"></p>
+      <p data-i="memory"></p>
+      <p data-i="pairHow"></p>
+      <p id="engine"></p>
+      <details>
+        <summary data-i="licences"></summary>
+        <pre id="licences" tabindex="0"></pre>
+      </details>
+    </div>
+  </dialog>
+  <div class="sr" role="status" id="announce"></div>
+  <noscript>Activa JavaScript para ejecutar el agente. Enable JavaScript to run the agent.</noscript>
+  <script type="module">%%CODE%%</script>
+</body>
+</html>

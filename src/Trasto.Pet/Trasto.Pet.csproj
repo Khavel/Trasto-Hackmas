@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <AssemblyName>Trasto</AssemblyName>
+    <Product>Trasto · Felt</Product>
+    <Version>0.19.0</Version>
+    <DebugType>none</DebugType>
+    <ApplicationIcon Condition="Exists('Trasto.ico')">Trasto.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Trasto.Lens/PublicIntent.cs" Link="PublicIntent.cs" />
+    <Compile Include="../Trasto.Lens/LensPipe.cs" Link="LensPipe.cs" />
+    <InternalsVisibleTo Include="Trasto.Pet.Tests" />
+    <EmbeddedResource Include="../../showcase/art/trasto-pocket.png" LogicalName="Pocket.png" />
+    <EmbeddedResource Include="../../showcase/art/trasto-shift.png" LogicalName="Shift.png" />
+    <EmbeddedResource Include="../../evidence/sprite-run.json" LogicalName="Proof.json" />
+    <ProjectReference Include="../Trasto.Local/Trasto.Local.csproj" />
+    <ProjectReference Include="../Trasto.Engine/Trasto.Engine.csproj" />
+    <EmbeddedResource Include="../../fixtures/coffee/*.txt" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../tools/box-watch.sh" LogicalName="box-watch.sh" />
+    <EmbeddedResource Include="../../tools/box-install.sh" LogicalName="box-install.sh" />
+    <EmbeddedResource Condition="'$(FlyAgentPath)' != ''" Include="$(FlyAgentPath)" LogicalName="Trasto.Agent.linux" />
+    <EmbeddedResource Include="../../fixtures/box/failures.trx" LogicalName="failures.trx" />
+  </ItemGroup>
+</Project>

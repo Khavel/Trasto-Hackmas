@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trasto · Fine print</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header><h1>Trasto</h1><span>Fine print · 0.7.0</span></header>
+<main>
+<section class="display" aria-live="polite">
+<div class="top">
+<div id="pet" data-pose="asleep" aria-hidden="true"></div>
+<div class="caption"><div id="plan">Orbtile Away</div><h2 id="summary">Checking access…</h2></div>
+</div>
+<div id="proof" hidden><div id="price"></div><p id="first"></p><p id="terms"></p></div>
+<p id="certainty" hidden></p>
+<p id="year" hidden></p>
+<p id="why"></p>
+<details id="receipt" hidden><summary>Show me where</summary><blockquote id="evidence"></blockquote><small id="where"></small><blockquote id="renewalEvidence" hidden></blockquote><small id="renewalSource" hidden>Subscription terms</small></details>
+</section>
+<section class="trace">
+  <b>Last automatic check</b>
+  <p id="trace" role="status"></p>
+  <p id="flags"></p>
+</section>
+<div class="option"><label for="everywhere"><b>Across sites</b><span>Public pricing pages · beta</span></label>
+<input id="everywhere" type="checkbox" role="switch" disabled></div>
+<p class="notice">Across sites lets Trasto see tab URLs and titles. It ignores titles and filters URLs here. Only the matching host and public pricing route go to the local app for a cookie-free check. The site sees your IP. Checkout and account paths are excluded.</p>
+<div class="option" id="pilot"><label for="enable"><b>Orbtile only</b><span>Limited access</span></label>
+<input id="enable" type="checkbox" role="switch" disabled></div>
+<button class="try" id="check" disabled>Check public terms again</button>
+<p id="status" role="status"></p>
+<p id="links"><a id="source" target="_blank" rel="noreferrer">Pricing</a> <a id="legal" target="_blank" rel="noreferrer">Subscription terms</a></p>
+<p class="notice">Local diagnostics keep up to 64 events without URLs or prices. Up to six recent public results with up to two source excerpts each stay in Chrome session memory. Reuse lasts 20 minutes. Removing access clears them.</p>
+</main>
+<script src="panel.js"></script>
+</body></html>

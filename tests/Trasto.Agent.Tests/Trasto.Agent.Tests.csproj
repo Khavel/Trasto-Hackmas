@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Trasto.Engine" />
+    <None Include="../../evidence/sprite-run.json" Link="sprite-run.json" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="../../src/Trasto.Agent/Trasto.Agent.csproj" />
+    <ProjectReference Include="../../src/Trasto.Workbench/Trasto.Workbench.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

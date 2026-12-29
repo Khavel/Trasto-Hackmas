@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "mode": "recorded",
+  "content": "synthetic",
+  "provider": "box",
+  "runtime": "sprites_2",
+  "startedUtc": "2026-12-27T10:03:23.773Z",
+  "endedUtc": "2026-12-27T10:03:49.122Z",
+  "elapsedMs": 25346,
+  "linuxSha256": "d507b8334de85f9d53e52e645450072c5a7a0b7f7ab4a39088c0d36d04948f1e",
+  "private": true,
+  "removed": true,
+  "cpuLimit": 1,
+  "ramLimitGiB": 1,
+  "diskLimitGiB": 100,
+  "capCents": 10,
+  "gatewayReads": 10,
+  "httpRequests": 10,
+  "receipts": [
+    {
+      "durationMs": 261,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "browse",
+        "observedUtc": "2026-12-27T10:03:35Z",
+        "state": "quiet",
+        "reason": "no-intent",
+        "delivery": "none",
+        "ticket": null,
+        "reads": [],
+        "night": null,
+        "price": null
+      }
+    },
+    {
+      "durationMs": 1145,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "guard",
+        "observedUtc": "2026-12-27T10:03:35Z",
+        "state": "alert",
+        "reason": "still-failing",
+        "delivery": "show",
+        "ticket": "notice-1",
+        "reads": [
+          {
+            "slot": "night",
+            "result": "read",
+            "calls": 1
+          },
+          {
+            "slot": "again",
+            "result": "read",
+            "calls": 1
+          }
+        ],
+        "night": {
+          "batchNumber": 27,
+          "lanes": [
+            {
+              "first": {
+                "lane": "cart",
+                "runNumber": 44,
+                "total": 18,
+                "passed": 17,
+                "completedUtc": "2026-12-27T07:33:04Z"
+              },
+              "latest": {
+                "lane": "cart",
+                "runNumber": 45,
+                "total": 18,
+                "passed": 17,
+                "completedUtc": "2026-12-27T09:13:04Z"
+              }
+            },
+            {
+              "first": {
+                "lane": "docs",
+                "runNumber": 16,
+                "total": 8,
+                "passed": 8,
+                "completedUtc": "2026-12-27T07:46:04Z"
+              },
+              "latest": null
+            },
+            {
+              "first": {
+                "lane": "login",
+                "runNumber": 41,
+                "total": 40,
+                "passed": 38,
+                "completedUtc": "2026-12-27T06:44:04Z"
+              },
+              "latest": {
+                "lane": "login",
+                "runNumber": 42,
+                "total": 40,
+                "passed": 40,
+                "completedUtc": "2026-12-27T09:04:04Z"
+              }
+            }
+          ]
+        },
+        "price": null
+      }
+    },
+    {
+      "durationMs": 1151,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "guard",
+        "observedUtc": "2026-12-27T10:03:36Z",
+        "state": "alert",
+        "reason": "still-failing",
+        "delivery": "repeat",
+        "ticket": "notice-1",
+        "reads": [
+          {
+            "slot": "night",
+            "result": "read",
+            "calls": 1
+          },
+          {
+            "slot": "again",
+            "result": "read",
+            "calls": 1
+          }
+        ],
+        "night": {
+          "batchNumber": 27,
+          "lanes": [
+            {
+              "first": {
+                "lane": "cart",
+                "runNumber": 44,
+                "total": 18,
+                "passed": 17,
+                "completedUtc": "2026-12-27T07:33:04Z"
+              },
+              "latest": {
+                "lane": "cart",
+                "runNumber": 45,
+                "total": 18,
+                "passed": 17,
+                "completedUtc": "2026-12-27T09:13:04Z"
+              }
+            },
+            {
+              "first": {
+                "lane": "docs",
+                "runNumber": 16,
+                "total": 8,
+                "passed": 8,
+                "completedUtc": "2026-12-27T07:46:04Z"
+              },
+              "latest": null
+            },
+            {
+              "first": {
+                "lane": "login",
+                "runNumber": 41,
+                "total": 40,
+                "passed": 38,
+                "completedUtc": "2026-12-27T06:44:04Z"
+              },
+              "latest": {
+                "lane": "login",
+                "runNumber": 42,
+                "total": 40,
+                "passed": 40,
+                "completedUtc": "2026-12-27T09:04:04Z"
+              }
+            }
+          ]
+        },
+        "price": null
+      }
+    },
+    {
+      "durationMs": 197,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "ack",
+        "observedUtc": "2026-12-27T10:03:37Z",
+        "state": "quiet",
+        "reason": "acknowledged",
+        "delivery": "read",
+        "ticket": "notice-1",
+        "reads": [],
+        "night": null,
+        "price": null
+      }
+    },
+    {
+      "durationMs": 1097,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "guard",
+        "observedUtc": "2026-12-27T10:03:38Z",
+        "state": "alert",
+        "reason": "still-failing",
+        "delivery": "read",
+        "ticket": "notice-1",
+        "reads": [
+          {
+            "slot": "night",
+            "result": "read",
+            "calls": 1
+          },
+          {
+            "slot": "again",
+            "result": "read",
+            "calls": 1
+          }
+        ],
+        "night": {
+          "batchNumber": 27,
+          "lanes": [
+            {
+              "first": {
+                "lane": "cart",
+                "runNumber": 44,
+                "total": 18,
+                "passed": 17,
+                "completedUtc": "2026-12-27T07:33:04Z"
+              },
+              "latest": {
+                "lane": "cart",
+                "runNumber": 45,
+                "total": 18,
+                "passed": 17,
+                "completedUtc": "2026-12-27T09:13:04Z"
+              }
+            },
+            {
+              "first": {
+                "lane": "docs",
+                "runNumber": 16,
+                "total": 8,
+                "passed": 8,
+                "completedUtc": "2026-12-27T07:46:04Z"
+              },
+              "latest": null
+            },
+            {
+              "first": {
+                "lane": "login",
+                "runNumber": 41,
+                "total": 40,
+                "passed": 38,
+                "completedUtc": "2026-12-27T06:44:04Z"
+              },
+              "latest": {
+                "lane": "login",
+                "runNumber": 42,
+                "total": 40,
+                "passed": 40,
+                "completedUtc": "2026-12-27T09:04:04Z"
+              }
+            }
+          ]
+        },
+        "price": null
+      }
+    },
+    {
+      "durationMs": 714,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "checkout",
+        "observedUtc": "2026-12-27T10:03:39Z",
+        "state": "alert",
+        "reason": "renewal-increase",
+        "delivery": "show",
+        "ticket": "notice-2",
+        "reads": [
+          {
+            "slot": "terms",
+            "result": "read",
+            "calls": 1
+          }
+        ],
+        "night": null,
+        "price": {
+          "plan": "coffee-es",
+          "checkedUtc": "2026-12-27T09:31:04Z",
+          "firstCents": 500,
+          "renewalCents": 2000,
+          "yearCents": 22500,
+          "clause": "Plan Café · 5 € el primer mes. Desde el segundo mes, 20 € al mes. España · IVA incluido · Nuevas altas."
+        }
+      }
+    },
+    {
+      "durationMs": 1201,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "guard",
+        "observedUtc": "2026-12-27T10:03:39Z",
+        "state": "quiet",
+        "reason": "recovered",
+        "delivery": "withdraw",
+        "ticket": null,
+        "reads": [
+          {
+            "slot": "night",
+            "result": "read",
+            "calls": 1
+          },
+          {
+            "slot": "again",
+            "result": "read",
+            "calls": 1
+          }
+        ],
+        "night": {
+          "batchNumber": 27,
+          "lanes": [
+            {
+              "first": {
+                "lane": "cart",
+                "runNumber": 44,
+                "total": 18,
+                "passed": 17,
+                "completedUtc": "2026-12-27T07:33:04Z"
+              },
+              "latest": {
+                "lane": "cart",
+                "runNumber": 46,
+                "total": 18,
+                "passed": 18,
+                "completedUtc": "2026-12-27T09:48:04Z"
+              }
+            },
+            {
+              "first": {
+                "lane": "docs",
+                "runNumber": 16,
+                "total": 8,
+                "passed": 8,
+                "completedUtc": "2026-12-27T07:46:04Z"
+              },
+              "latest": null
+            },
+            {
+              "first": {
+                "lane": "login",
+                "runNumber": 41,
+                "total": 40,
+                "passed": 38,
+                "completedUtc": "2026-12-27T06:44:04Z"
+              },
+              "latest": {
+                "lane": "login",
+                "runNumber": 42,
+                "total": 40,
+                "passed": 40,
+                "completedUtc": "2026-12-27T09:04:04Z"
+              }
+            }
+          ]
+        },
+        "price": null
+      }
+    },
+    {
+      "durationMs": 713,
+      "observation": {
+        "schema": 1,
+        "source": "box",
+        "event": "checkout",
+        "observedUtc": "2026-12-27T10:03:41Z",
+        "state": "quiet",
+        "reason": "no-increase",
+        "delivery": "withdraw",
+        "ticket": null,
+        "reads": [
+          {
+            "slot": "terms",
+            "result": "read",
+            "calls": 1
+          }
+        ],
+        "night": null,
+        "price": {
+          "plan": "coffee-es",
+          "checkedUtc": "2026-12-27T09:50:04Z",
+          "firstCents": 500,
+          "renewalCents": 500,
+          "yearCents": 6000,
+          "clause": "Plan Café · 5 € el primer mes. Desde el segundo mes, 5 € al mes. España · IVA incluido · Nuevas altas."
+        }
+      }
+    }
+  ]
+}

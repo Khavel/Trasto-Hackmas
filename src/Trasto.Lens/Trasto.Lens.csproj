@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Version>0.7.0</Version>
+    <DefineConstants Condition="'$(IsolatedLensTest)'=='true'">$(DefineConstants);ISOLATED_LENS_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.11.4" />
+  </ItemGroup>
+</Project>

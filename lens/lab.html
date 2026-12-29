@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="%%LANG%%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103b3b">
+  <meta name="referrer" content="no-referrer">
+  %%CSP%%
+  <title>%%TITLE%%</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23c3392a'/%3E%3Cpath d='M32 13v38M15 22l34 20m0-20L15 42' stroke='%23fff8da' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+  %%STYLE%%
+</head>
+<body>
+  <header>
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path d="M20 5v30M7 12.5l26 15m0-15-26 15"/></svg>Trasto</div>
+    <div class="rail">
+      <button id="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg><span data-i="local"></span></button>
+      <button id="switch"></button>
+    </div>
+  </header>
+  <main>
+    <section class="shop" aria-labelledby="headline">
+      <div class="kicker"><b></b><span data-i="kicker"></span></div>
+      <h1 id="headline" data-i="headline"></h1>
+      <p id="lead" class="lead" data-i="lead"></p>
+      <section id="automatic" aria-labelledby="merchant">
+        <div class="store">
+          <div class="store-head">
+            <div class="cup"><svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M12 25h34v10a17 17 0 0 1-34 0zm35 3h4a7 7 0 0 1 0 14h-5M9 55h45M22 18c-6-4 5-6 0-11m12 11c-6-4 5-6 0-11"/>
+              <path class="spark" d="M29 30v15m-6-11 12 7m-12 0 12-7"/>
+            </svg></div>
+            <h2 id="merchant">Midnight Coffee</h2>
+            <span data-i="fiction"></span>
+          </div>
+          <div class="price-card" id="listing">
+            <p id="offerLine"><b id="offerValue"></b> <span id="offerDuration"></span></p>
+            <p id="offerRenewal" hidden></p>
+            <button type="button" class="under" id="termsLink" aria-controls="quotation" aria-expanded="false" data-i="termsLink"></button>
+            <div id="noLink" data-i="missingLink" hidden></div>
+          </div>
+          <div id="quotation" hidden><span data-i="publicClause"></span><q id="quote"></q></div>
+        </div>
+        <div id="offers" role="group" aria-labelledby="swap">
+          <span id="swap" data-i="swap"></span>
+          <button data-offer="coffee" data-i="regular"></button>
+          <button data-offer="flat" data-i="flat"></button>
+          <button data-offer="limited" data-i="limited"></button>
+          <button data-offer="mismatch" data-i="mismatch"></button>
+          <button data-offer="missing" data-i="noTerms"></button>
+        </div>
+      </section>
+      <div class="modes" role="group" id="mode" hidden>
+        <button id="sentence" data-i="text"></button>
+        <button id="numbers" data-i="numbers"></button>
+      </div>
+      <section id="written" hidden aria-labelledby="sentence">
+        <div class="row"><label for="terms" data-i="terms"></label><button class="under" data-i="clear" id="clear"></button></div>
+        <textarea rows="3" id="terms" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" translate="no"></textarea>
+        <div class="comparison">
+          <label class="inline"><input type="checkbox" id="together"><span data-i="compare"></span></label>
+          <div id="adbox" hidden>
+            <label for="ad" class="sr" data-i="ad"></label>
+            <input id="ad" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" translate="no">
+          </div>
+        </div>
+      </section>
+      <section id="manual" hidden aria-labelledby="numbers">
+        <div class="values">
+          <label for="amount"><span data-i="amount"></span>
+            <input type="text" id="amount" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </label>
+          <label for="renewal"><span data-i="renewal"></span>
+            <input type="text" id="renewal" inputmode="decimal" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div class="row">
+          <label for="duration" data-i="duration"></label><output id="count" for="duration"></output>
+        </div>
+        <input id="duration" type="range" min="1" max="12" value="1" step="1" autocomplete="off">
+        <label class="inline"><input type="checkbox" id="upto"><span data-i="upto"></span></label>
+      </section>
+      <div id="examples" hidden role="group">
+        <span data-i="samples"></span>
+        <button data-example="coffee" data-i="coffee"></button>
+        <button data-example="trial" data-i="trial"></button>
+        <button data-example="limited" data-i="limited"></button>
+        <button data-example="flat" data-i="flat"></button>
+        <button data-example="mismatch" data-i="mismatch"></button>
+      </div>
+      <button id="fallback" class="under" type="button"></button>
+    </section>
+    <section class="machine" aria-labelledby="receipt">
+      <div class="buddy">
+        <span class="star" aria-hidden="true"></span>
+        <div class="mascot" role="img"></div>
+        <span class="balloon" id="murmur"></span>
+      </div>
+      <article>
+        <div class="slit"></div>
+        <div class="paper">
+          <h2 id="receipt" data-i="receipt"></h2>
+          <div class="segments" role="group" id="period">
+            <button data-period="6"></button><button data-period="12"></button><button data-period="24"></button>
+          </div>
+          <div id="checking" hidden><span aria-hidden="true">✳</span><p data-i="checking"></p></div>
+          <div id="known" hidden>
+            <p class="total" id="total"></p>
+            <p class="explain" id="note"></p>
+            <svg id="chart" viewBox="0 0 360 56" aria-hidden="true"></svg>
+            <div class="lines">
+              <div><span class="item"><i></i><span id="intro-label"></span></span><b id="intro-price"></b></div>
+              <div><span class="item"><i></i><span id="regular-label"></span></span><b id="regular-price"></b></div>
+            </div>
+            <p id="after"></p>
+          </div>
+          <div id="unknown" hidden>
+            <div class="rip" aria-hidden="true">?</div>
+            <h3 data-i="unknown"></h3>
+            <p id="reason"></p>
+            <button id="retry" data-i="retry"></button>
+          </div>
+          <p class="fine" id="assumption"></p>
+          <button class="under" id="proofLine" aria-controls="quotation" aria-expanded="false" data-i="proofLine" hidden></button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p data-i="limitations"></p>
+    <button class="under" id="about" data-i="guide"></button>
+  </footer>
+  <div id="announce" role="status" class="sr"></div>
+  <dialog id="help" aria-labelledby="help-title">
+    <button id="close" autofocus>×</button>
+    <h2 id="help-title" data-i="guide"></h2>
+    <p data-i="use"></p><p data-i="privacyInfo"></p><p data-i="boundaries"></p>
+    <details><summary data-i="credits"></summary><pre id="credits"></pre></details>
+  </dialog>
+  <noscript>Esta herramienta local necesita JavaScript. This local tool needs JavaScript.</noscript>
+  %%PROGRAM%%
+</body>
+</html>

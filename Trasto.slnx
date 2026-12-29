@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/experiments/">
+    <Project Path="experiments/Trasto.Decisions/Trasto.Decisions.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Trasto.Agent/Trasto.Agent.csproj" />
+    <Project Path="src/Trasto.Box/Trasto.Box.csproj" />
+    <Project Path="src/Trasto.Engine/Trasto.Engine.csproj" />
+    <Project Path="src/Trasto.Local/Trasto.Local.csproj" />
+    <Project Path="src/Trasto.Workbench/Trasto.Workbench.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Trasto.Agent.Tests/Trasto.Agent.Tests.csproj" />
+    <Project Path="tests/Trasto.Box.Tests/Trasto.Box.Tests.csproj" />
+    <Project Path="tests/Trasto.Tests/Trasto.Tests.csproj" />
+  </Folder>
+</Solution>

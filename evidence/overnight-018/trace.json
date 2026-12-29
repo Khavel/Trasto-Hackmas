@@ -1,0 +1,52 @@
+{
+  "version": "0.18.0",
+  "mode": "recorded",
+  "source": "box",
+  "input": "fictional",
+  "description": "Four built-in TRX samples on a single path. Alert and recovery cards rendered by the Windows application.",
+  "decisions": [
+    {
+      "step": 2,
+      "source": "box",
+      "observedUtc": "2026-12-29T11:13:09Z",
+      "reason": "new-failure",
+      "delivery": "show",
+      "before": 2,
+      "after": 2,
+      "total": 3,
+      "recovered": 1,
+      "regressions": 1,
+      "reads": 2,
+      "requests": 2
+    },
+    {
+      "step": 3,
+      "source": "box",
+      "observedUtc": "2026-12-29T11:13:22Z",
+      "reason": "recovered",
+      "delivery": "withdraw",
+      "before": 2,
+      "after": 3,
+      "total": 3,
+      "recovered": 1,
+      "regressions": 0,
+      "reads": 2,
+      "requests": 2
+    }
+  ],
+  "duplicateLocal": true,
+  "verifiedFiles": 3,
+  "verifiedReads": 5,
+  "recordBytes": 106,
+  "removed": true,
+  "setupAt": "2026-12-29T11:06:48.0298551+00:00",
+  "removedAt": "2026-12-29T11:13:31.1023399+00:00",
+  "alertAt": "2026-12-29T11:13:09.8029860+00:00",
+  "clearAt": "2026-12-29T11:13:22.8018563+00:00",
+  "temporaryFailures": 3,
+  "inspections": 6,
+  "linuxSha256": "5ed7f0ab3ce2962145944e43958546305129015b439003730e7d9b0f1946e4e5",
+  "suspendedDuringRetry": true,
+  "verifiedCleanup": true,
+  "elapsedMs": 416324
+}

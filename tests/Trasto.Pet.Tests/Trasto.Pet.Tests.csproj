@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Trasto.Lens/PublicResearch.cs" Link="PublicResearch.cs" />
+    <Compile Include="../../tools/qa-060/Probe.cs" Link="QualityProbe.cs" />
+    <Compile Include="../../src/Trasto.Lens/PlanMatch.cs" Link="PlanMatch.cs" />
+    <Compile Include="../../src/Trasto.Lens/Costs.cs" Link="Costs.cs" />
+    <Compile Include="../../src/Trasto.Lens/TrialResearch.cs" Link="TrialResearch.cs" />
+    <Compile Include="../../src/Trasto.Lens/Orbtile.cs" Link="Orbtile.cs" />
+    <PackageReference Include="AngleSharp" Version="1.11.4" />
+    <ProjectReference Include="../../src/Trasto.Pet/Trasto.Pet.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
