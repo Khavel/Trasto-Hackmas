@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Xml;
 using Trasto.Decisions;
+using Trasto.Engine;
 
 namespace Trasto.Workbench;
 
@@ -14,6 +15,20 @@ public static class PairInspector
     internal const int Limit = 2 * 1024 * 1024;
 
     static string Encode(PairReport output) => JsonSerializer.Serialize(output,Session.Json.PairReport);
+
+    // Editable shop fixture. The three bits select failed tests, in display
+    // order. No user file, command, credential or remote call on this route.
+    public static string TryShift(int failed)
+    {
+        if (failed is < 0 or > 7) return Encode(new("invalid"));
+        var now = DateTimeOffset.UtcNow;
+        const string series = "c0ffeec0ffeec0ffeec0ffeec0ffee01";
+        var first = new NightFrame(series, 1, Wire.Stamp(now.AddMinutes(-2)), "110");
+        var bits = new string(Enumerable.Range(0, 3).Select(i => (failed & (1 << i)) == 0 ? '1' : '0').ToArray());
+        var next = new NightFrame(series, 2, Wire.Stamp(now.AddMinutes(-1)), bits);
+        var changes = NightMemory.Changes([new Comparison(first.ToCheck(), next.ToCheck(first))]);
+        return Encode(new("compared", 3, first.Passed, next.Passed, changes));
+    }
 
     public static string Example(int variant)
     {

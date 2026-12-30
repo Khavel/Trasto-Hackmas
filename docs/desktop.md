@@ -1,5 +1,16 @@
 # Trasto on Windows
 
+## Portable release
+
+Get the [Windows x64 ZIP and SHA-256 file](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.0). The preview is unsigned. Windows may flag an unfamiliar executable. If you prefer, [use the browser lab](https://khavel.github.io/Trasto-Hackmas/try.html#catch) or build the published source yourself. The package includes the .NET runtime, the optional Linux agent and notices. No installer is needed.
+
+1. Compare the ZIP with the published SHA-256 using `Get-FileHash .\Trasto-0.19.0-win-x64.zip -Algorithm SHA256` in PowerShell.
+2. Quit any other running copy. Extract the archive to a new writable folder and open `Trasto-0.19.0.exe`. The app stores local settings beside the program.
+3. Click the raccoon and choose **Meet Trasto**. The preloaded example works offline. Real coding-agent signals require separately configured hooks. For a live test with your own tools, follow the [single-report exercise](real-runs.md).
+4. Choose **More options → Quit Trasto** to exit. If you use the optional paid Fly path, check cleanup in the [Box guide](box-watch.md) first.
+
+To reproduce the release, use PowerShell 7 on Windows x64 with the .NET 10 SDK. Run `./tools/package-pet.ps1 -WithFly -Portable`. Pass the printed output folder to `./tools/portable-zip.ps1 -Package <folder>`. The second script packs only the executable, its hash, instructions and applicable notices.
+
 The optional desktop companion is a transparent, click-to-wake raccoon for Windows x64. English is the default, including upgrades from versions through 0.9. Choose **More options → Language → Español** to switch in place. Switch back with **Más opciones → Idioma → English**. This changes presentation only. Conversation titles, workspace names and method names stay as written. The [browser demo](../showcase/README.md) also supports both languages. The desktop uses Windows Forms with premultiplied bitmaps. The C# [personal agent](lookout.md) also runs without the desktop.
 
 ## The first ten seconds · desktop 0.19

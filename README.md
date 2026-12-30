@@ -2,11 +2,17 @@
 
 **Leave Claude and Codex running. Come back to what needs you.**
 
-[Try the night shift](https://khavel.github.io/Trasto-Hackmas/) · [Watch the 53-second film](https://khavel.github.io/Trasto-Hackmas/#film) · [English captions](showcase/night/night-shift.vtt) · [En español](https://khavel.github.io/Trasto-Hackmas/es.html)
+[Watch the 53-second film](https://khavel.github.io/Trasto-Hackmas/#film) · [Try Trasto in your browser](https://khavel.github.io/Trasto-Hackmas/try.html#catch) · [Download for Windows x64](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.0)
+
+[Play the night shift](https://khavel.github.io/Trasto-Hackmas/) · [Fly and Box evidence](https://khavel.github.io/Trasto-Hackmas/#proof) · [English captions](showcase/night/night-shift.vtt) · [En español](https://khavel.github.io/Trasto-Hackmas/es.html)
 
 At 2:13 AM two out of three checkout tests still pass. The annual quote is fixed, but now the first month costs €6 instead of €5. Meanwhile, Claude has finished the docs and Codex needs permission to run the tests again. Which chat do you open first?
 
-Click **Keep watch**, then tap Trasto in the morning. Or choose **Features** to jump to one of four moments.
+**Try it in 20 seconds.** In [the browser lab](https://khavel.github.io/Trasto-Hackmas/try.html#catch), choose **Find out what changed**. Tap €20 under **After**. Now two tests have started failing. Tap **Fix it** to clear them. The same C# comparison used by the Sprite runs in your tab. You can also compare two recent TRX files locally. No account or upload.
+
+**Follow the story.** In [the desktop replay](https://khavel.github.io/Trasto-Hackmas/) click **Keep watch**, then tap Trasto in the morning. Or choose **Features** to jump to one of four moments.
+
+**Run the desktop app.** The [portable Windows x64 preview](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.0) is unsigned. Check its SHA-256, extract to a fresh writable folder and quit older copies first. Open Trasto-0.19.0.exe and choose **Meet Trasto** for a ten-second local sample. The optional [Live Box demo](docs/box-watch.md) uses your own Fly and Box accounts and can incur charges.
 
 | Feature | What to look for |
 | --- | --- |

@@ -46,6 +46,7 @@ export async function verifyControls(api,page,lang,web,hash=''){
   document.activeElement=document.body;
   const invoke=async input=>JSON.parse(await api.Try(JSON.stringify(input)));
   invoke.sample=mode=>JSON.parse(api.SamplePair(mode));
+  invoke.shift=failed=>JSON.parse(api.TryShift(failed));
   invoke.compare=(a,b)=>{comparisons++;return JSON.parse(api.Compare(a,b));};
   await invoke({event:'reset'});
   await runInNewContext('(async()=>{'+program+'})()',{
@@ -101,6 +102,14 @@ export async function verifyControls(api,page,lang,web,hash=''){
       assert.equal(get('after-dots').children[0].dataset.mark,'fail');
       assert(get('after-dots').children[0].textContent.includes('6'));
       assert(get('after-dots').children[2].textContent.includes('225'));
+      const flip=i=>get('after-dots').children[i].onclick();
+      flip(1);assert.deepEqual(figures(),['1','0','2']);
+      flip(2);assert.deepEqual(figures(),['0','1','2']);
+      flip(0);assert.deepEqual(figures(),['0','1','1']);
+      assert(get('subtitle').textContent.includes(words.shopRenewal));
+      flip(1);verdict('pairContinues');
+      flip(2);verdict('pairGood');
+      flip(0);verdict('pairBroken');
       tap('solve');verdict('pairGood');
     }else{
       verdict('startPrice');

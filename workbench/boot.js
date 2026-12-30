@@ -31,9 +31,10 @@ async function startWorkbench(){
     }).create();
     const api=await host.getAssemblyExports(host.getConfig().mainAssemblyName);
     const lab=api.TrastoLab;
-    if(['Try','SamplePair','Compare'].some(method=>typeof lab?.[method]!=='function'))throw Error('entry');
+    if(['Try','SamplePair','TryShift','Compare'].some(method=>typeof lab?.[method]!=='function'))throw Error('entry');
     const invoke=async choice=>JSON.parse(await lab.Try(JSON.stringify(choice)));
     invoke.sample=variant=>JSON.parse(lab.SamplePair(variant));
+    invoke.shift=failed=>JSON.parse(lab.TryShift(failed));
     invoke.compare=(a,b)=>JSON.parse(lab.Compare(a,b));
     return invoke;
   }finally{

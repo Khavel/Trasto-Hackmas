@@ -6,7 +6,9 @@ This is the current [C# engine](../src/Trasto.Engine) running in the tab via Web
 
 ## Same count, different failure
 
-Choose **The catch**. Two out of three tests passed before and after the change. Reveal the second slip, try the same failure and then fix it. The letters identify three fictional tests. The .NET [reader](../experiments/Trasto.Decisions/TrxReader.cs) compares their IDs.
+Choose **The catch**. Both reports pass two tests out of three. Reveal the retry to see the .NET [reader](../experiments/Trasto.Decisions/TrxReader.cs) compare the IDs. Then toggle any price under **After**. Each row represents an independent assertion about a fictional checkout. Changing one test leaves the others alone.
+
+The edits use the same [result mapping](../src/Trasto.Engine/NightFrame.cs) and [failure counts](../src/Trasto.Engine/Memory.cs) as the Sprite. The browser does the calculation locally with a synthetic pair. It does not invoke Box, upload data or run the desktop notification service. [The test](pair.test.mjs) compares all eight combinations against independently generated TRX files.
 
 For your own comparison, select two authorized local `.trx` files together. Each must be at most 2 MiB. Choose complete, flat runs of the same suite from the past 24 hours with stable, unique test IDs and distinct completion times. [Make a pair yourself](../docs/real-runs.md) with the .NET example. Runs two and three are the tricky pair. Real files often include paths and names. Use a copy of the page you trust and a browser profile appropriate for those files.
 

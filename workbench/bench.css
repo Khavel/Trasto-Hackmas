@@ -276,6 +276,10 @@ pre{margin:0;padding:1rem;font:500 .84rem/1.5 ui-monospace,monospace;white-space
 .dots span{font-size:.94rem;font-weight:900;padding:.2rem .1rem;border-radius:.45rem;background:#ede5d0;color:#3e5653;white-space:nowrap;letter-spacing:-.03em}
 .dots [data-mark=pass]{background:#cfebd4;color:#135343}
 .dots [data-mark=fail]{background:#ffdad0;color:#942216}
+.slips[data-sample=true] .dots [data-mark],#shop-labels span{min-height:2.25rem}
+.dots button{border:1.5px solid currentColor;border-radius:.55rem;font-size:.96rem;font-weight:900;letter-spacing:-.03em;gap:.22em}
+.dots button:after{content:"⇄";font-size:.92em;opacity:.85}
+.dots button:is(:hover,:focus-visible){box-shadow:0 2px 0 currentColor;transform:translateY(-1px)}
 #pair-inputs .primary{margin-top:1.3rem}
 @media(min-width:840px) and (max-height:785px){
   body[data-state=pair] .console{padding-block:1.05rem}

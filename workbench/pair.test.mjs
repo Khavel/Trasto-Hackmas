@@ -36,6 +36,14 @@ export async function verifyPair(api) {
     }
   }
   const sample=variant=>JSON.parse(api.SamplePair(variant));
+  for(const mask of [-1,8])assert.equal(JSON.parse(api.TryShift(mask)).state,'invalid');
+  for(let mask=0;mask<8;mask++){
+    const edited=JSON.parse(api.TryShift(mask));
+    const fromReports=await inspectSelection([report(1,mask),report(5,4)],compare);
+    assert.deepEqual(edited,fromReports);
+    assert.deepEqual(sampleMarks({mine:false,report:edited,mask},false),
+      [1,2,4].map(bit=>mask&bit?'fail':'pass'));
+  }
   assert.equal(sample(-1).state,'invalid');
   views({report:null,mine:false});
   assert.deepEqual(sampleMarks({mine:false,report:null},false),['covered','covered','covered']);

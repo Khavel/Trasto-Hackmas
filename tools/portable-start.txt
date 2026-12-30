@@ -1,0 +1,19 @@
+TRASTO   /   THE NIGHT SHIFT
+
+Windows x64 portable preview. Unsigned. No separate .NET install required.
+
+Extract the ZIP to a new writable folder. Quit older copies first.
+Open the Trasto executable, click the raccoon and choose Meet Trasto.
+Both runs pass two tests out of three. Which test just broke?
+Wait for the bin dive, then choose what to watch.
+
+The ten-second sample works offline. It needs no personal data.
+Settings and local history live beside the app. Keep that folder private.
+This download does not install chat hooks or a Chrome extension.
+The optional live Box demo uses your own Fly account and can cost money.
+Exit via More options > Quit Trasto.
+
+Browser exercise     https://khavel.github.io/Trasto-Hackmas/try.html#catch
+Desktop guide        https://github.com/Khavel/Trasto-Hackmas/blob/main/docs/desktop.md
+Fly and Box setup    https://github.com/Khavel/Trasto-Hackmas/blob/main/docs/box-watch.md
+Source and credits   https://github.com/Khavel/Trasto-Hackmas

@@ -77,6 +77,15 @@ function compareDemo(variant){
   catch{pairView.report={state:'invalid'};}
   paint('pair');
 }
+function flipTest(index){
+  if(topic!=='pair'||!runChoice||working||pairView.mine||pairView.report?.state!=='compared')return;
+  const mask=sampleMarks(pairView,false).reduce((bits,state,i)=>
+    state==='fail'?bits|(1<<i):bits,0)^(1<<index);
+  try{pairView={mine:false,mask,report:runChoice.shift(mask)};}
+  catch{pairView={mine:false,report:{state:'invalid'}};}
+  paint('pair');
+  get('after-dots').children[index]?.focus({preventScroll:true});
+}
 async function ownReports(){
   const pick=get('pair-reports');
   const selected=Array.from(pick.files||[]);
@@ -114,10 +123,15 @@ function paintComparison(card){
     for(const [i,state] of marks.entries()){
       const kind=[w.shopFirst,w.shopRenewal,w.shopTotal][i];
       const amount=state==='covered'?'':shopAmount(values[i],locale);
-      const mark=content('span',amount+(state==='covered'?'':' ')+({pass:'✓',fail:'×',covered:'?'})[state]);
+      const editable=!first&&fictional&&compared;
+      const mark=content(editable?'button':'span',amount+(state==='covered'?'':' ')+({pass:'✓',fail:'×',covered:'?'})[state]);
       mark.dataset.mark=state;
-      mark.setAttribute('role','img');
-      mark.setAttribute('aria-label',[kind,amount,w[state]].filter(Boolean).join(', '));
+      if(editable){
+        mark.type='button';
+        mark.onclick=()=>flipTest(i);
+        mark.title=w.editTest;
+      }else mark.setAttribute('role','img');
+      mark.setAttribute('aria-label',[editable?w.editTest:'',kind,amount,w[state]].filter(Boolean).join(', '));
       dots.append(mark);
     }
   }

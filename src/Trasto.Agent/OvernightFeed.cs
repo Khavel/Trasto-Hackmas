@@ -113,12 +113,7 @@ internal sealed class OvernightFeed(string root,HttpClient client,string? gatewa
             if(slot is not (Slot.Night or Slot.Again))throw new InvalidDataException();
             bool latest=slot==Slot.Again;
             var frame=latest?next:first;
-            int shared=0;
-            if(latest)
-                for(int i=0;i<first.Results.Length;i++)
-                    if(first.Results[i]=='0' && next.Results[i]=='0')shared++;
-            var check=new Check("trx",Wire.ReportNumber(frame.Finished),frame.Results.Length,frame.Passed,
-                frame.Finished,latest?shared:null);
+            var check=frame.ToCheck(latest ? first : null);
             var batch=new Batch(1,Wire.ReportNumber(first.Finished),[check]);
             return Task.FromResult(new Document(JsonSerializer.SerializeToUtf8Bytes(batch,Wire.Evidence.Batch),
                 Calls:latest?nextCalls:firstCalls));

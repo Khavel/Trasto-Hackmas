@@ -12,6 +12,9 @@ public static partial class TrastoLab
     [JSExport]
     public static string SamplePair(int variant) => PairInspector.Example(variant);
 
+    [JSExport]
+    public static string TryShift(int failed) => PairInspector.TryShift(failed);
+
     // Marshalled arrays are transient managed copies. No input survives as
     // session state, and the caller also releases its own two buffers.
     [JSExport]

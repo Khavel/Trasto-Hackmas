@@ -17,6 +17,12 @@ export function buildNight(output) {
   assert.deepEqual(trace.decisions.map(d => d.delivery), ['show', 'withdraw']);
   assert(trace.duplicateLocal && trace.verifiedCleanup);
   const [regression, repair] = trace.decisions;
+  assert.equal(regression.regressions,1);
+  assert.equal(repair.after,3);
+  assert.equal(trace.source,'box');
+  assert.equal(trace.input,'fictional');
+  assert.equal(trace.verifiedFiles,3);
+  assert.equal(trace.verifiedReads,5);
   const sample = JSON.parse(read('sample.json'));
   const poses = JSON.parse(read('poses.json'));
   const images = {};
@@ -31,7 +37,7 @@ export function buildNight(output) {
   }
   const fields = {
     css: read('winter.css'), story: read('night.js'), wall: read('wall.js'),
-    data: literal({ ...sample, regression, repair }),
+    data: literal({ ...sample, regression, repair, files:trace.verifiedFiles, reads:trace.verifiedReads }),
     poses: literal(poses), pictures: literal(images)
   };
   const page = read('stage.html').replace(/@@([a-z]+)@@/g, (_, key) => {
@@ -42,6 +48,11 @@ export function buildNight(output) {
   const html = page.replace('@@scriptHash@@', digest(script))
     .replace('@@styleHash@@', digest(fields.css));
   assert.equal(html.split('<script>').length, 2);
+  assert(html.includes('href="try.html#catch"')&&html.includes('id="movie"'));
+  const project=read('../../src/Trasto.Pet/Trasto.Pet.csproj');
+  const version=project.match(/<Version>([\d.]+)<\/Version>/)[1];
+  assert(html.includes(`/releases/download/v${version}/Trasto-${version}-win-x64.zip`));
+  assert(poses.looking && !html.includes('style="'));
   assert(!html.includes('@@') && !html.includes('unsafe-inline'));
   assert(html.includes("connect-src 'none'") && html.includes("object-src 'none'"));
   assert.equal(read('night-shift.vtt').match(/-->/g)?.length, 16);

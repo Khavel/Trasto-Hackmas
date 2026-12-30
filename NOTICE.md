@@ -7,4 +7,5 @@ No project-wide open-source licence has been selected for the original code or a
 - [Bricolage Grotesque](showcase/fonts/bricolage-grotesque/OFL.txt) and [Nunito Sans](showcase/fonts/nunito-sans/OFL.txt). Latin variable WOFF2 builds from Fontsource. The respective SIL Open Font License texts accompany the files.
 - WebAssembly builds embed the .NET runtime and its accompanying licence and third-party notices from the exact runtime pack used at publish time. Open **How it works → .NET and font licences** in the lab. Those runtime binaries are generated locally, outside the source snapshot.
 - Test projects restore their dependencies from NuGet. Package references and versions appear in their project files.
+- The portable ZIP includes the .NET Windows desktop runtime and the Linux runtime inside the optional agent. The archive carries the runtime licences and third-party notices supplied with those packs.
 - Product and company names identify services or supported workflows. There is no claim of endorsement. The isolated connector and demo data do not belong to visitors.

@@ -14,4 +14,19 @@ internal sealed record NightFrame(string Series, int Number, string Finished, st
     internal int Passed=>Results.Count(c=>c=='1');
     internal bool Follows(NightFrame old)=>Series==old.Series && Number==old.Number+1 &&
         string.CompareOrdinal(Finished,old.Finished)>0 && Results.Length==old.Results.Length;
+
+    // Both the verified Box shelf and the offline playground use this projection.
+    // A bit position has meaning only within the same watch.
+    internal Check ToCheck(NightFrame? previous = null)
+    {
+        int? shared = null;
+        if (previous != null)
+        {
+            if (!Follows(previous)) throw new InvalidDataException("Unrelated runs.");
+            shared = 0;
+            for (int i = 0; i < Results.Length; i++)
+                if (previous.Results[i] == '0' && Results[i] == '0') shared++;
+        }
+        return new Check("trx", Wire.ReportNumber(Finished), Results.Length, Passed, Finished, shared);
+    }
 }

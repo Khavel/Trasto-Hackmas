@@ -34,6 +34,11 @@ export function pairCard(locale,view){
   if(r.state!=='compared')return card(w.pairInvalid,r.state==='size'?w.pairNeed:w.pairCannot,'inspect','unknown');
   const {recovered,persistent,regressions}=r.changes;
   if(!custom){
+    if(view.mask!==undefined&&regressions){
+      const cases=[w.shopFirst,w.shopRenewal].filter((_,i)=>view.mask&(1<<i));
+      return card(regressions===1?w.pairBroken:phrase(w.pairBrokenMany,{n:regressions}),
+        cases.join(' + ')+'. '+(persistent?w.yearStill:w.yearFixed),'warning','show');
+    }
     if(regressions>0)return card(w.pairFresh,w.pairFreshBody,'warning','show');
     if(persistent>0)return card(w.pairContinues,w.pairStill,'found','repeat');
     return card(w.pairGood,w.pairGift,'gift','withdraw');
@@ -59,6 +64,8 @@ export function sampleMarks(view,first){
 // The TRX reader only returns counts. No visitor file can supply a currency amount.
 export function shopAmounts(view,first){
   if(view.mine||!first&&!view.report||view.report&&view.report.state!=='compared')return [];
+  if(!first&&view.mask!==undefined)
+    return priceTargets.map((correct,i)=>view.mask&(1<<i)?[600,2100,24000][i]:correct);
   const round=first||view.report.changes.persistent?2:view.report.changes.regressions?3:4;
   const {first:intro,renewal,annual}=coffeeShop(round);
   return [intro,renewal,annual];

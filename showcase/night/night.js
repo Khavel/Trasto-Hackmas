@@ -55,7 +55,7 @@ function page(i){
  const pending=line('codex','Codex',codex,'Working');
  switch(i){
  case 0:return win('Trasto  /  Night watch',title('Can I go to bed?')+
- desc('Leave Claude and Codex running. Trasto tracks both, then shows you what needs a decision.')+
+ desc('Leave Claude and Codex running. Trasto catches new test failures and shows you which chat needs your approval.')+
  pending+line('claude','Claude','Update the docs','Working')+
  act(1,'Keep watch',btn(5,'Skip to morning'),'luna'));
  case 1:return win('Night watch  /  Activity',title('The docs are done.')+
@@ -112,7 +112,7 @@ const dots=chapters.map((c,k)=>'<i class="'+(k<=ix?'lit':'')+'"></i>').join('');
 q('#filmTitle').innerHTML='<div class="chapter"><div class="eyebrow"><span class="markers">'+dots+'</span>'+(n===11?'Shift complete':'0'+(ix+1)+' &nbsp; '+section[0])+'</div><div class="benefit">'+benefits[n]+'</div></div>'+brand;
 q('#chapters').setAttribute('aria-label','Browse features. Current section '+section[0]);
  q('time').textContent=clock;
- q('#label').textContent=isCut?'Desktop replay  ·  Sample data':'Sample  ·  '+section[0];
+ q('#label').textContent=isCut?'Desktop replay  ·  Sample data':'Replay  ·  '+section[0];
  let panel=q('#panel');panel.innerHTML=page(n);
  if(!isCut&&!cut){panel.classList.remove('pop');void panel.offsetWidth;panel.classList.add('pop')}
  pet.setAttribute('aria-label',aria);pet.classList.toggle('plain',![2,4,5,9,10].includes(n));
@@ -134,9 +134,12 @@ function details(mode){
  const path=anchor(git+'evidence/overnight-018/trace.json','View the recorded run');
  const other='<div class="actions more">'+anchor(lab+'try.html#catch','Try the test puzzle')+anchor(lab+'lens.html','Fine Print')+anchor(lab+'stories.html','More stories')+anchor(lab+'es.html','En español')+'</div>';
  doc.innerHTML=mode==='bin'?'<h2>What’s in the bin?</h2><p>Here’s what left your desk. The duplicate test run stayed local and didn’t earn another alert.</p><pre>'+data.bin+'</pre><p>The bin records events, so the two recoveries are different tests.</p>'+btn('againBin','Dive in!',true):
- mode==='box'?'<h2>Same score. Different failure.</h2><p>Two tests passed before the fix and two passed after it. Trasto matched their identities and found one recovery and one new failure.</p><table class="score"><thead style="color:inherit"><tr><th>Example checkout</th><th>Before</th><th>After</th></tr></thead><tr><th>Month one</th><td>€5 ✓</td><td>€6 ×</td></tr><tr><th>Renewal</th><td>€20 ✓</td><td>€20 ✓</td></tr><tr><th>Annual quote</th><td>€240 ×</td><td>€225 ✓</td></tr></table><p>These prices illustrate the shop fixture. The Sprite only received the test outcomes and watch metadata.</p>'+path:
- '<h2>What did Trasto actually do?</h2><p>This is a staged desktop with the Windows app’s own rendered frames. Its grouping, briefing, link selection and bin logic ran on fictional Claude and Codex signals. The windows are adapted for the web. You never open a real chat, approve a command or connect an account here.</p>'+
- '<h3>One real Fly Sprite, four sample runs</h3><p>On December 29 the C# agent used the managed Box connector to write and verify three files. The unchanged retry stayed on the PC. A new failure raised one alert. When all three tests passed, Trasto withdrew it. The temporary Sprite was deleted.</p>'+path+
+ mode==='box'?'<h2>Same score. Different failure.</h2><p>Two tests passed before the fix and two passed after it. Trasto matched their identities and found one recovery and one new failure.</p><table class="score"><thead><tr><th>Example checkout</th><th>Before</th><th>After</th></tr></thead><tbody><tr><th>Month one</th><td>€5 ✓</td><td>€6 ×</td></tr><tr><th>Renewal</th><td>€20 ✓</td><td>€20 ✓</td></tr><tr><th>Annual quote</th><td>€240 ×</td><td>€225 ✓</td></tr></tbody></table><p>These prices illustrate the shop fixture. The Sprite only received the test outcomes and watch metadata.</p>'+path:
+ '<h2>What did Trasto actually do?</h2><p>One private Fly Sprite ran the C# agent with the Box connector on December 29. These results come from that recording, using four sample reports.</p>'+
+ '<ol class="receipt"><li><time>'+newBug.observedUtc.slice(11,19)+' UTC</time>One new failure · '+newBug.before+'/3 → '+newBug.after+'/3</li><li><time>Same retry</time>Kept on the PC · no upload</li><li><time>'+passed.observedUtc.slice(11,19)+' UTC</time>Warning cleared · '+passed.after+'/3 passed</li></ol>'+
+ '<p>'+data.files+' verified Box files · '+data.reads+' verified reads · Sprite deleted</p>'+path+
+ '<h3>Can you fool him?</h3><p><a href="try.html#catch">Change the results yourself</a>. Reveal the second run, then tap a price. The C# comparison runs in this tab without calling Box.</p>'+
+ '<p>The desktop story uses the Windows app’s rendered frames, adapted windows and fictional Claude and Codex signals. It never approves a command.</p>'+
  '<p>The PC matched test IDs locally. Only shuffled results and watch metadata went to the Sprite. Test names, chat text and prices stayed out. The €5 and €6 example comes from the '+anchor(git+'fixtures/coffee/shop.mjs','sample shop')+'.</p>'+
  '<details><summary>Read the app’s actual return briefing</summary><pre>'+data.lead+'\n'+data.heading+'\n\n'+data.brief+'</pre></details>'+
  '<p>'+anchor('https://github.com/Khavel/Trasto-Hackmas','Desktop source')+'</p>'+other;
@@ -157,6 +160,13 @@ q('#chapters').onclick=()=>{
  q('#details').showModal();q('#details').scrollTop=0
 };
 q('#evidence').onclick=()=>details('evidence');
+q('#download').onclick=()=>{
+ if(auto){auto=false;display(state,true)}
+ q('#welcome').src=frames.looking;
+ q('#portable').showModal();q('#portable').scrollTop=0
+};
+if(location.hash==='#download')q('#download').click();
+if(location.hash==='#proof')details('evidence');
 q('#movie').onclick=()=>{if(auto){auto=false;display(state,true)}q('#cinema').showModal();q('#film').play().catch(()=>{})};
 if(location.hash==='#film') q('#movie').click();
 q('#cinema').addEventListener('close',()=>q('#film').pause());
