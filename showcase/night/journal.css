@@ -1,0 +1,11 @@
+.journal{padding:.75em 1em;background:#fffdf6;border:1px dashed #aa8055;color:#193245;border-radius:.3em}
+.journal pre{margin:.5em 0 0;font:600 .78em/1.26 ui-monospace,monospace}
+#readout .note{font-size:.83em}
+#readout button.primary{background:#103b3b;color:#fff8e6;padding:.5em 1em}
+#readout button.primary+a{display:block;margin-top:.75em}
+#readout .actions button.secondary{border-color:#295d5a}
+.threadlog{padding:0;margin:1.2em 0;list-style:none}
+.threadlog li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.12em .65em;padding:.6em 0;border-top:1px dashed #99735080}
+.threadlog small{flex:1 0 100%;font-size:.85em}
+.threadlog span{font-size:.79em;font-weight:850;color:#8d3647}
+@media (max-width:690px){.journal pre{font-size:.76em;line-height:1.36}}

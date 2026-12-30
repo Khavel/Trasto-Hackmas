@@ -8,6 +8,7 @@ const choices = new Map([
   ['/index.html','web/index.html'],
   ['/stories.html','web/stories.html'],
   ['/night-shift.mp4','web/night-shift.mp4'],
+  ['/run-proof.mp4','web/run-proof.mp4'],
   ['/night-shift.vtt','web/night-shift.vtt'],
   ['/es.html','web/es.html'],
   ['/lupa.html','web/lupa.html'],

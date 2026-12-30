@@ -35,13 +35,18 @@ internal sealed partial class Companion
         _=Task.Run(()=>LensPipe.Listen(LensPipe.Name,AcceptLens,token));
     }
 
+    // The idle greeting may yield to a confirmed foreground offer. Never
+    // displace real alerts, a pending permission or the manual sample.
+    internal static bool LensBusy(bool playing,Scene active,bool permission) =>
+        permission || playing && active is not (Scene.Hello or Scene.Intro);
+
     Task<bool> AcceptLens(Quote offer,CancellationToken token)
     {
         var result=new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         Post(()=>{
             var now=DateTimeOffset.UtcNow;
             if(token.IsCancellationRequested || locked || hide.Checked || discreet.Checked ||
-                !automatic.Checked || receiptWindow!=null || menu.Visible || choosingRuns || timer.Enabled ||
+                !automatic.Checked || receiptWindow!=null || menu.Visible || choosingRuns || LensBusy(timer.Enabled,scene,PermissionShowing) ||
                 lastQuote==offer && now-lastAlert<TimeSpan.FromSeconds(30))
             {
                 result.TrySetResult(false);

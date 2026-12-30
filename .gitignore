@@ -25,6 +25,7 @@ node_modules/
 box-shelf*.json
 *.mp4
 !showcase/night/night-shift.mp4
+!showcase/night/run-proof.mp4
 *.wav
 *.mp3
 *.zip

@@ -1,0 +1,21 @@
+2026-12-30T15:19:50.9411580+00:00 0.19.1 | built-in fictional TRX | readable Box log enabled
+2026-12-30T15:19:54.0357812+00:00 verified restricted connector, empty prefix
+2026-12-30T15:19:54.1182660+00:00 Starting  0 stage=connector removed=False
+2026-12-30T15:20:08.8549297+00:00 Private  0 stage=watch removed=False
+2026-12-30T15:20:08.8576695+00:00 Waiting WaitingReport 0 stage=watch removed=False
+2026-12-30T15:20:10.8640279+00:00 Waiting Checking 1 stage=watch removed=False
+2026-12-30T15:20:11.8869021+00:00 submit #1 2/3 journal=True
+2026-12-30T15:20:15.6814511+00:00 gateway baseline
+2026-12-30T15:20:15.6835461+00:00 First Baseline 1 stage=watch removed=False
+2026-12-30T15:20:19.6897925+00:00 Waiting Checking 2 stage=watch removed=False
+2026-12-30T15:20:20.6311561+00:00 submit #2 2/3 journal=True
+2026-12-30T15:20:24.1030878+00:00 receipt new-failure show
+2026-12-30T15:20:24.1321474+00:00 Changed Delivered 2 stage=watch removed=False
+2026-12-30T15:20:28.1375991+00:00 Duplicate  0 stage=watch removed=False
+2026-12-30T15:20:32.1500482+00:00 Waiting Checking 3 stage=watch removed=False
+2026-12-30T15:20:33.1801727+00:00 submit #3 3/3 journal=True
+2026-12-30T15:20:36.4352697+00:00 receipt recovered withdraw
+2026-12-30T15:20:36.4443951+00:00 Clear Delivered 3 stage=watch removed=False
+2026-12-30T15:20:36.4451687+00:00 Stopping  0 stage=watch removed=False
+2026-12-30T15:20:42.9928377+00:00 Removed  0 stage=watch removed=True
+2026-12-30T15:20:43.0177220+00:00 cleanup verified=True complete=True sends=3

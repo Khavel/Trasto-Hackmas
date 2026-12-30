@@ -11,7 +11,7 @@ internal static partial class PublicResearch
         Rule("commit", @"\b(?:(?:annual|yearly|12[- ]month) (?:commitment|contract)|(?:minimum (?:term|commitment)(?: of| is)?|permanencia(?: m[ií]nima)?(?: de)?) 12 (?:months|meses)|compromiso anual|12 monthly payments (?:are )?required|(?:se requieren |obligaci[oó]n de )12 pagos mensuales)\b"),
         Rule("extra", @"\b(?:(?:additional|extra|mandatory|one[- ]time) (?:processing |service |setup |activation )?fees?|(?:setup|activation|processing|service) fees? (?:of|appl\w+|will|are)|plus (?:a |an )?(?:service|processing|activation) fee|(?:gastos|cargos|costes) adicionales|(?:cuota|gastos|cargo) de (?:alta|activaci[oó]n|gesti[oó]n)|m[aá]s IVA|IVA no incluido|(?:excludes|excluding) (?:VAT|tax(?:es)?))\b"),
         Rule("checkout", @"\b(?:renewal (?:price|amount)|precio de renovaci[oó]n).{0,55}(?:checkout|al pagar)\b"),
-        Rule("annual", @"\b(?:(?:paid|paying|billed|pay|bill|charged|invoiced) (?:annually|yearly)|annual billing|facturaci[oó]n anual|pago anual|se factura anualmente)\b"),
+        Rule("annual", @"\b(?:(?:paid|paying|billed|pay|bill|charged|invoiced) (?:annually|yearly)|annual billing|(?:annual|yearly) (?:subscription|plan|membership)\b[^.!?;]{0,62}\b(?:billed|paid|charged) up ?front|facturaci[oó]n anual|pago anual|se factura anualmente)\b"),
         Rule("seat", @"\b(?:per (?:member|seat|user|person)|por (?:usuario|persona))\b|/\s*(?:user|usuario|seat|member)\b")
     ];
     static (string,Regex) Rule(string key,string pattern)=>(key,new Regex(pattern,

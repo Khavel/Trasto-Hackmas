@@ -102,6 +102,7 @@ internal sealed partial class Companion
             Ui.PuzzleDetail, () => Play(Scene.Switch)));
         rows.Add(new BranchItem(Ui.Compare,Mark.Action,
             Ui.CompareDetail, () => Post(ChooseRuns)));
+        FillTestCommand(rows);
         FillBox(rows);
         FillFollow(rows);
         if (deskIncomplete || deskWatcher==null)

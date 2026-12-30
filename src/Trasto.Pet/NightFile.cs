@@ -5,8 +5,8 @@ using Trasto.Engine;
 namespace Trasto.Pet;
 
 // One file, one in-memory suite mapping, no folder scans or idle cloud polling.
-// The runner owns execution. Trasto never executes project code or a file command.
-internal sealed class NightFile(string path,Action? onDuplicate=null)
+// The runner owns execution. This watcher never executes commands.
+internal sealed class NightFile(string path,Action? onDuplicate=null,bool journal=false)
 {
     internal static readonly TimeSpan Duration=TimeSpan.FromHours(8);
     internal static readonly TimeSpan Poll=TimeSpan.FromSeconds(2);
@@ -14,6 +14,9 @@ internal sealed class NightFile(string path,Action? onDuplicate=null)
     readonly string series=Guid.NewGuid().ToString("N");
     readonly PrivateTestOrder order=new();
     NightFrame? accepted;
+    // A repeat may be newer than the last uploaded result. Keep its time
+    // locally so a late or conflicting report cannot supersede it.
+    string? latestFinished;
     bool duplicate;
     (DateTime Write,long Size)? last,settling;
     internal int Count=>accepted?.Number??0;
@@ -37,14 +40,20 @@ internal sealed class NightFile(string path,Action? onDuplicate=null)
         if(Stamp(path)!=stamp){settling=null;return null;}
         string time=Wire.Stamp(sample.Counts.Finished);
         if(!Wire.Fresh(time,now))throw new InvalidDataException();
-        var frame=new NightFrame(series,Count+1,time,order.Encode(sample));
+        var frame=new NightFrame(series,Count+1,time,order.Encode(sample)){Journal=journal};
         if(accepted!=null)
         {
-            if(string.CompareOrdinal(frame.Finished,accepted.Finished)<0 ||
-                frame.Finished==accepted.Finished && frame.Results!=accepted.Results)
+            int byTime=string.CompareOrdinal(frame.Finished,latestFinished);
+            if(byTime<0 || (byTime==0 && frame.Results!=accepted.Results))
                 throw new InvalidDataException();
             // The same pass/fail pattern, even on a fresh rerun, needs no Box traffic.
-            if(frame.Results==accepted.Results){last=stamp;duplicate=true;return null;}
+            if(frame.Results==accepted.Results)
+            {
+                latestFinished=frame.Finished;
+                last=stamp;
+                duplicate=true;
+                return null;
+            }
         }
         if(!frame.Valid(now))throw new InvalidDataException();
         return frame;
@@ -97,6 +106,7 @@ internal sealed class NightFile(string path,Action? onDuplicate=null)
                     if(state is not (PullState.Baseline or PullState.Delivered))
                     {progress(state,attempts);return;}
                     accepted=frame;
+                    latestFinished=frame.Finished;
                     last=settling;
                     progress(state,attempts);
                     break;

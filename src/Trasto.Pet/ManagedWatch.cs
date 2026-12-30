@@ -36,12 +36,17 @@ internal sealed partial class Companion
                 path=select.FileName;
             }
             var run=AutomaticBox.Production();
+            var choice=MessageBox.Show("Keep a readable shift log in a new Box folder? Each update includes UTC times, counts and changed anonymous slots. The latest file contains the whole shift. No keeps the usual compact files in Box. Both survive Sprite cleanup.",
+                title,MessageBoxButtons.YesNoCancel,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2);
+            if(choice==DialogResult.Cancel || !CanManage)return;
+            run.Journal=choice==DialogResult.Yes;
             managedStatus="Checking Fly setup";
             var route=await run.Lease.Discover(default);
             if(!CanManage)return;
             string scope=path==null?"Live demo · four fictional results · about a minute (up to 7 min 10 sec plus cleanup)":
                 $"{Path.GetFileName(path)} · up to 8 hours, 12 results and 16 attempts including retries";
-            string text=$"Personal Fly account · {route.Prefix}\n{scope}\n\n"+
+            string text=$"Personal Fly account · {route.Prefix}\n{scope}\n"+
+                (run.Journal?"Readable Box log on\n\n":"Compact Box files only\n\n")+
                 "Trasto will create one private Sprite and request deletion on finish, stop or quit. Fly’s $0.09 stop threshold can lag. Disk and network charges can be extra. Keep the computer awake.\n\n"+
                 "A random session ID, sequence, UTC time and shuffled test outcomes stay in new Box files. Use a dedicated test account. No raw test reports are sent.\n\nStart this paid session?";
             if(MessageBox.Show(text,title,MessageBoxButtons.OKCancel,MessageBoxIcon.Information,MessageBoxDefaultButton.Button2)

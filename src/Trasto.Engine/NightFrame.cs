@@ -4,6 +4,8 @@ namespace Trasto.Engine;
 internal sealed record NightFrame(string Series, int Number, string Finished, string Results)
 {
     internal const int Maximum=12;
+    [System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Journal {get;init;}
     internal bool Valid(DateTimeOffset now) =>
         Series is {Length:32} && Guid.TryParseExact(Series,"N",out var id) && id!=Guid.Empty &&
         Series==id.ToString("N") && Number is >=1 and <=Maximum &&
@@ -12,7 +14,7 @@ internal sealed record NightFrame(string Series, int Number, string Finished, st
 
     [System.Text.Json.Serialization.JsonIgnore]
     internal int Passed=>Results.Count(c=>c=='1');
-    internal bool Follows(NightFrame old)=>Series==old.Series && Number==old.Number+1 &&
+    internal bool Follows(NightFrame old)=>Series==old.Series && Journal==old.Journal && Number==old.Number+1 &&
         string.CompareOrdinal(Finished,old.Finished)>0 && Results.Length==old.Results.Length;
 
     // Both the verified Box shelf and the offline playground use this projection.

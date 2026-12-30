@@ -1,11 +1,22 @@
 # Trasto on Windows
 
+## What changed in 0.19.4
+
+Trasto’s red sweater now has a cream paw with a heart-shaped pad. Click Trasto and choose **Meet Trasto** to see it in the ten-second sample. The desktop, web replay and film use the same poses.
+
+## What changed in 0.19.3
+
+* **Second look → Run tests once** opens a file picker for one local .csproj. Select a trusted, previously built Release test project. The installed .NET SDK runs dotnet test with --no-build and --no-restore. The confirmation shows all arguments. Cancel is the default. Trasto gives the process two minutes and reads a new TRX in a separate temporary directory. A missing, unsupported or inconsistent report produces an unconfirmed result. Test attachments can remain in the temporary directory.
+* A test project can run code with your account's permissions, including network and filesystem access. This action has no sandbox. Only a local user selection can start it. Browser input, incoming agent text, Box files and test results cannot trigger it. The result belongs to this run alone. Rerunning another project cannot resolve an independent Box warning.
+* A confirmed pricing notification can interrupt the idle greeting. Permission prompts, manual samples and active alerts still take priority.
+* The portable package now includes Trasto.Local.exe beside the companion. See [optional setup](../tools/agent-setup.txt). The separate permission and stop hooks still need approval in your provider. Claude Code can report PermissionRequest directly. A web chat in an ordinary browser tab does not generate these local hooks.
+
 ## Portable release
 
-Get the [Windows x64 ZIP and SHA-256 file](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.0). The preview is unsigned. Windows may flag an unfamiliar executable. If you prefer, [use the browser lab](https://khavel.github.io/Trasto-Hackmas/try.html#catch) or build the published source yourself. The package includes the .NET runtime, the optional Linux agent and notices. No installer is needed.
+Get the [Windows x64 ZIP and SHA-256 file](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.4). The preview is unsigned. Windows may flag an unfamiliar executable. If you prefer, [use the browser lab](https://khavel.github.io/Trasto-Hackmas/try.html#catch) or build the published source yourself. The package includes the .NET runtime, the optional Linux agent and notices. No installer is needed.
 
-1. Compare the ZIP with the published SHA-256 using `Get-FileHash .\Trasto-0.19.0-win-x64.zip -Algorithm SHA256` in PowerShell.
-2. Quit any other running copy. Extract the archive to a new writable folder and open `Trasto-0.19.0.exe`. The app stores local settings beside the program.
+1. Compare the ZIP with the published SHA-256 using `Get-FileHash .\Trasto-0.19.4-win-x64.zip -Algorithm SHA256` in PowerShell.
+2. Quit any other running copy. Extract the archive to a new writable folder and open `Trasto-0.19.4.exe`. The app stores local settings beside the program.
 3. Click the raccoon and choose **Meet Trasto**. The preloaded example works offline. Real coding-agent signals require separately configured hooks. For a live test with your own tools, follow the [single-report exercise](real-runs.md).
 4. Choose **More options → Quit Trasto** to exit. If you use the optional paid Fly path, check cleanup in the [Box guide](box-watch.md) first.
 
@@ -106,7 +117,7 @@ dotnet test YOUR_TEST_PROJECT --results-directory YOUR_PRIVATE_DIRECTORY --logge
 4. **Which test failed?** is optional. Only on that click, the app opens the same file again and checks the results against the last run. It tries to show one short method identifier from a qualified name. It excludes parameters, custom display names with spaces and logs. A method identifier can itself be private or ambiguous. The bubble can truncate a long name. No method is included in an automatic alert or receipt. The button is unavailable in discreet mode. Use the original TRX for diagnosis.
 5. Choose **Stop watching** to end the watch. The selected path and current IDs stay in this process only, until you stop, exit the app or the fixed 24-hour lease ends. No automatic reactivation. Turning off alerts or hiding Trasto suppresses pop-ups but keeps the watch active. Windows, the file picker, memory paging, other applications and the test runner have their own data handling.
 
-The workflow accepts complete, flat, recent runs up to 16 MiB, with unique stable IDs and pass/fail outcomes. Select a private file on a trusted local volume. Use a single test writer. Do not choose network, linked or synced folders. Trasto never runs the suite, reads your Git repository or sends reports to Box. The separate `Partes` mailbox below is not needed. [Rehearse the full file watcher without a desktop](real-runs.md).
+The workflow accepts complete, flat, recent runs up to 16 MiB, with unique stable IDs and pass/fail outcomes. Select a private file on a trusted local volume. Use a single test writer. Do not choose network, linked or synced folders. This passive local watcher reads only the selected reports. A separate command can run a test project if you choose it and confirm. The separate `Partes` mailbox below is not needed. [Rehearse the full file watcher without a desktop](real-runs.md).
 
 ## Automatically compare two local reports
 

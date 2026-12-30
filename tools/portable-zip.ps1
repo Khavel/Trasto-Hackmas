@@ -16,7 +16,12 @@ foreach ($lang in @('en','es')) {
     $check = Get-Content -Raw -LiteralPath "$directory/$folder/check.json" | ConvertFrom-Json
     if ($check.totals.personalPins -or !$check.totals.synthetic -or $check.totals.language -ne $lang -or $check.placements -ne 600) { throw 'Verification incomplete' }
 }
+$localHash=(Get-FileHash -LiteralPath "$directory/Trasto.Local.exe" -Algorithm SHA256).Hash.ToLowerInvariant()
+if ((Get-Content -Raw -LiteralPath "$directory/Trasto.Local.exe.sha256").Trim() -cne "$localHash  Trasto.Local.exe") {throw 'Receiver changed'}
 $files = [ordered]@{
+    'Trasto.Local.exe' = "$directory/Trasto.Local.exe"
+    'Trasto.Local.exe.sha256' = "$directory/Trasto.Local.exe.sha256"
+    'AGENT-SETUP.txt' = "$root/tools/agent-setup.txt"
     $exe = $exePath
     "$exe.sha256" = "$exePath.sha256"
     'START-HERE.txt' = "$root/tools/portable-start.txt"

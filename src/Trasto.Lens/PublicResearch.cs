@@ -46,9 +46,11 @@ internal static partial class PublicResearch
             }
         });
         http.DefaultRequestHeaders.UserAgent.ParseAdd("Trasto/0.7");
-        var html=await Orbtile.Get(http,request.Address,cancel);
+        // Some public pricing pages embed a large hydration payload. Keep terms at 1 MiB.
+        bool usedSecondRequest=false;
+        var html=await Orbtile.Get(http,request.Address,cancel,3*1024*1024,()=>usedSecondRequest=true);
         var page=new HtmlParser().ParseDocument(html);
-        var legal=TermsPath(request,page);
+        var legal=usedSecondRequest?null:TermsPath(request,page);
         cancel.ThrowIfCancellationRequested();
         IDocument? terms=null;
         if(legal!=null)

@@ -13,6 +13,7 @@ internal sealed class AutomaticBox(string root,SetupCall setup,FlyCall inspect,
 {
     internal FlyLease Lease {get;}=new(setup,root);
     internal bool Complete{get;private set;}
+    internal bool Journal {get;set;}
     internal static AutomaticBox Production()=>new(AppContext.BaseDirectory,FlyReader.Setup,FlyReader.Call,FlyReader.Send);
     internal async Task Run(BoxRoute route,string? path,DeskMailbox realDesk,Action<FlyUpdate> tell,CancellationToken stop)
     {
@@ -53,7 +54,7 @@ internal sealed class AutomaticBox(string root,SetupCall setup,FlyCall inspect,
                 step=3;
                 File.WriteAllBytes(report,TrxExample.Make(DateTimeOffset.UtcNow,0).Retry);
             }
-            var file=new NightFile(report,demo?Duplicate:null);
+            var file=new NightFile(report,demo?Duplicate:null,Journal);
             var link=new BoxLink(target,mail,inspect,TimeProvider.System,file,send);
             void Progress(PullState state,int n)
             {

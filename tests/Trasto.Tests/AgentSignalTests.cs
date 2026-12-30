@@ -25,6 +25,7 @@ public sealed class AgentSignalTests : IDisposable
     [InlineData("Claude", "Stop", "Finished")]
     [InlineData("Codex", "Stop", "Finished")]
     [InlineData("Codex", "PermissionRequest", "Waiting")]
+    [InlineData("Claude", "PermissionRequest", "Waiting")]
     [InlineData("Claude", "StopFailure", "Failed")]
     [InlineData("Claude", "Interrupt", "Interrupted")]
     [InlineData("Codex", "Interrupt", "Interrupted")]

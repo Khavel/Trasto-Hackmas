@@ -31,7 +31,7 @@ internal sealed record AgentSignal(Agent Agent, Activity State, DateTimeOffset A
             "UserPromptSubmit" => Activity.Started,
             "Notification" when source == Agent.Claude && Field("notification_type") == "permission_prompt"
                 => Activity.Waiting,
-            "PermissionRequest" when source == Agent.Codex => Activity.Waiting,
+            "PermissionRequest" when source is Agent.Codex or Agent.Claude => Activity.Waiting,
             "Stop" => Activity.Finished,
             "StopFailure" when source == Agent.Claude => Activity.Failed,
             "Interrupt" => Activity.Interrupted,

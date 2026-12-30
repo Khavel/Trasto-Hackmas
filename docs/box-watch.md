@@ -1,5 +1,13 @@
 # Check Box from the Windows companion
 
+## Optional shift log in 0.19.1
+
+Choose **Yes** at the readable log prompt to create a Trasto folder with a random watch identifier in the dedicated Box account. Each changed result adds one Shift-NN.txt. The most recent file includes the UTC timeline, pass counts, the first six shuffled positions in each change category, and references to prior verified Box files. The last line contains the anonymous machine-readable result. The agent checks the entire document after upload and before the following comparison. The first file is the baseline. A repeat makes no new file. Choosing **No** keeps the compact JSON format described below.
+
+Only the PC can relate the positions to test IDs, and only during the watch. Deleting the temporary Sprite leaves the chosen Box files and folder in place. If a folder creation cannot be confirmed, the agent refuses to adopt a conflicting folder. A rerun with identical results advances the latest observed time on the PC. An older pass or a conflicting result at that same time cannot clear the warning.
+
+[December 30 check](../evidence/overnight-0191/trace.txt) · [Changed result](../evidence/overnight-0191/Changed.png) · [Recovery](../evidence/overnight-0191/Clear.png)
+
 ## Automatic setup since Trasto 0.18
 
 The **Trasto + Fly** Windows package includes the Linux agent, installer and watch script. In the source tree, build this edition with `./tools/package-pet.ps1 -WithFly` in PowerShell 7. The smaller build without that switch retains the manually configured path below. Both need the .NET 10 Desktop Runtime unless built with `-Portable`.

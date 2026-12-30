@@ -6,7 +6,7 @@
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <AssemblyName>Trasto</AssemblyName>
     <Product>Trasto · Felt</Product>
-    <Version>0.19.0</Version>
+    <Version>0.19.4</Version>
     <DebugType>none</DebugType>
     <ApplicationIcon Condition="Exists('Trasto.ico')">Trasto.ico</ApplicationIcon>
   </PropertyGroup>

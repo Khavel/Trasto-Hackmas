@@ -10,6 +10,9 @@ Wait for the bin dive, then choose what to watch.
 The ten-second sample works offline. It needs no personal data.
 Settings and local history live beside the app. Keep that folder private.
 This download does not install chat hooks or a Chrome extension.
+For optional chat signals, read AGENT-SETUP.txt before enabling the receiver.
+Second look > Run tests once uses an existing Release build and the .NET SDK.
+Only select projects you trust. You approve each run on this computer.
 The optional live Box demo uses your own Fly account and can cost money.
 Exit via More options > Quit Trasto.
 

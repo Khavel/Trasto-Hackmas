@@ -1,0 +1,30 @@
+TRASTO   /   OPTIONAL CHAT SIGNALS
+
+Keep Trasto.Local.exe beside the raccoon in a private, writable folder.
+This receiver waits for one event on standard input and exits. You do not
+need to double-click it. Opening the companion installs no hooks.
+
+Start with a single Stop event in your chosen project. Keep other hooks.
+In your agent's hook settings choose a command and use the absolute path.
+Examples for a folder called C:\Trasto follow.
+
+Codex        "C:\Trasto\Trasto.Local.exe" digest codex
+Claude Code  "C:\Trasto\Trasto.Local.exe" digest claude
+
+Review the command in the original app. Replace an older Trasto entry if
+you already have one. A global entry affects every project in that app.
+Use the same receiver on UserPromptSubmit for starts and PermissionRequest
+for requests. In Claude Code, Notification with permission_prompt can
+serve as a fallback. Avoid enabling both request signals. Stop ends the
+current turn. Some integrations omit intermediate events.
+
+A hook can receive private text in memory. The digest saves a local session
+identifier, provider, time, short folder or title if supplied, and labels
+inside Agentes and Historial. The last response is classified locally.
+To omit response classification, replace digest with session.
+Trasto does not approve tools. Go back to your agent to answer a request.
+The local test command is separate and always asks first.
+
+To disconnect, remove only Trasto commands from the same hook settings.
+Leave any other hooks intact. Keep this folder private after first use.
+Guide    https://github.com/Khavel/Trasto-Hackmas/blob/main/docs/desktop.md

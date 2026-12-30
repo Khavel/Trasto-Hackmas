@@ -88,6 +88,37 @@ public sealed class OvernightFileTests:IDisposable
         Assert.Equal(PullState.Finished,status.Last());
     }
 
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(0)]
+    public async Task NewerDuplicateBlocksLateOrConflictingGreenUntilFreshFix(int offset)
+    {
+        var clock=new TimerClock(now);
+        var sent=new List<NightFrame>();
+        int duplicates=0;
+        var watch=new NightFile(Report,()=>duplicates++);
+        var duplicateTime=now.AddMinutes(-5);
+        byte[] At(int minutes,int broken)=>TrxExample.Make(duplicateTime.AddMinutes(minutes),broken).Retry;
+        Write(At(-4,3)); // baseline
+        clock.Tick=i=>{
+            if(i==3)Write(At(-2,1)); // new regression
+            if(i==6)Write(At(0,1)); // same failure, later completion
+            if(i==9)Write(At(offset,0)); // late or conflicting green
+            if(i==14)Write(At(1,0)); // genuinely newer green
+            if(i==18)clock.Elapsed+=(long)NightFile.Duration.TotalMilliseconds;
+        };
+        await watch.Run((ct,item)=>{
+            sent.Add(item!);
+            return Task.FromResult(sent.Count==1?PullState.Baseline:PullState.Delivered);
+        },(state,n)=>{},clock,default);
+        Assert.Equal(1,duplicates);
+        Assert.Equal(3,sent.Count);
+        Assert.Equal(2,sent[1].Passed);
+        Assert.Equal(3,sent[2].Passed);
+        Assert.Equal(Wire.Stamp(duplicateTime),sent[2].Finished);
+        Assert.True(sent[2].Follows(sent[1]));
+    }
+
     [Fact]
     public async Task BoundedReattemptsUseIdenticalPayloadAndReinspectEveryTime()
     {

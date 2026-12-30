@@ -37,16 +37,28 @@ internal static class Orbtile
             throw new InvalidDataException();
     }
 
-    internal static async Task<string> Get(HttpClient http,string target,CancellationToken cancel)
+    internal static async Task<string> Get(HttpClient http,string target,CancellationToken cancel,int maxBytes=Limit,Action? onSlash=null)
     {
         using var reply=await http.GetAsync(target,HttpCompletionOption.ResponseHeadersRead,cancel);
+        // Accept at most a single canonical slash, retaining the validated origin
+        // and exact path. Cross-site, query and sign-in redirects stay blocked.
+        if(onSlash!=null && (int)reply.StatusCode is 301 or 302 or 307 or 308 &&
+            reply.Headers.Location is {} location)
+        {
+            string alternate=target.EndsWith('/')?target[..^1]:target+"/";
+            if(location.OriginalString==alternate || location.OriginalString==new Uri(alternate).AbsolutePath)
+            {
+                onSlash();
+                return await Get(http,alternate,cancel,maxBytes);
+            }
+        }
         if(reply.StatusCode!=HttpStatusCode.OK)throw new InvalidDataException("HTTP "+(int)reply.StatusCode);
-        if(reply.Content.Headers.ContentLength>Limit)throw new InvalidDataException("Page too large");
+        if(maxBytes is <1 or >3*Limit || reply.Content.Headers.ContentLength>maxBytes)throw new InvalidDataException("Page too large");
         if(reply.Content.Headers.ContentType?.MediaType!="text/html")throw new InvalidDataException("Not HTML");
         await using var stream=await reply.Content.ReadAsStreamAsync(cancel);
-        var data=new byte[Limit+1];
+        var data=new byte[maxBytes+1];
         var length=await stream.ReadAtLeastAsync(data,data.Length,false,cancel);
-        if(length==0||length>Limit)throw new InvalidDataException("Empty or oversized page");
+        if(length==0||length>maxBytes)throw new InvalidDataException("Empty or oversized page");
         return new UTF8Encoding(false,true).GetString(data,0,length);
     }
 

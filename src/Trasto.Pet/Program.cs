@@ -465,6 +465,7 @@ internal sealed partial class Companion : ApplicationContext
         if (disposing && !closed)
         {
             closed = true;
+            localRun?.Cancel();
             StopBox();
             bin.Clear();
             reminderTimer.Dispose();

@@ -2,17 +2,21 @@
 
 **Leave Claude and Codex running. Come back to what needs you.**
 
-[Watch the 53-second film](https://khavel.github.io/Trasto-Hackmas/#film) · [Try Trasto in your browser](https://khavel.github.io/Trasto-Hackmas/try.html#catch) · [Download for Windows x64](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.0)
+[Watch the 53-second film](https://khavel.github.io/Trasto-Hackmas/#film) · [Try Trasto in your browser](https://khavel.github.io/Trasto-Hackmas/try.html#catch) · [Download for Windows x64](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.4)
 
-[Play the night shift](https://khavel.github.io/Trasto-Hackmas/) · [Fly and Box evidence](https://khavel.github.io/Trasto-Hackmas/#proof) · [English captions](showcase/night/night-shift.vtt) · [En español](https://khavel.github.io/Trasto-Hackmas/es.html)
+[Play the night shift](https://khavel.github.io/Trasto-Hackmas/#night) · [Fly and Box evidence](https://khavel.github.io/Trasto-Hackmas/#proof) · [English captions](showcase/night/night-shift.vtt) · [En español](https://khavel.github.io/Trasto-Hackmas/es.html)
 
 At 2:13 AM two out of three checkout tests still pass. The annual quote is fixed, but now the first month costs €6 instead of €5. Meanwhile, Claude has finished the docs and Codex needs permission to run the tests again. Which chat do you open first?
+
+**Would you wake me?** [Make the call](https://khavel.github.io/Trasto-Hackmas/#challenge) before seeing which test changed. The [35-second evidence reel](showcase/night/run-proof.mp4) labels the real Box run, actual local test results and replayed chat signals separately.
+
+**Windows 0.19.4** includes an optional [chat receiver](tools/agent-setup.txt), an explicit [one-run test command](docs/desktop.md) and an [opt-in Box shift log](docs/box-watch.md). A newer duplicate now prevents a late or conflicting pass from withdrawing the current warning. The [December 30 run](evidence/overnight-0191/trace.txt) verified three uploads, one locally suppressed repeat, recovery and teardown in under a minute using fictional results.
 
 **Try it in 20 seconds.** In [the browser lab](https://khavel.github.io/Trasto-Hackmas/try.html#catch), choose **Find out what changed**. Tap €20 under **After**. Now two tests have started failing. Tap **Fix it** to clear them. The same C# comparison used by the Sprite runs in your tab. You can also compare two recent TRX files locally. No account or upload.
 
 **Follow the story.** In [the desktop replay](https://khavel.github.io/Trasto-Hackmas/) click **Keep watch**, then tap Trasto in the morning. Or choose **Features** to jump to one of four moments.
 
-**Run the desktop app.** The [portable Windows x64 preview](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.0) is unsigned. Check its SHA-256, extract to a fresh writable folder and quit older copies first. Open Trasto-0.19.0.exe and choose **Meet Trasto** for a ten-second local sample. The optional [Live Box demo](docs/box-watch.md) uses your own Fly and Box accounts and can incur charges.
+**Run the desktop app.** The [portable Windows x64 preview](https://github.com/Khavel/Trasto-Hackmas/releases/tag/v0.19.4) is unsigned. Check its SHA-256, extract to a fresh writable folder and quit older copies first. Open Trasto-0.19.4.exe and choose **Meet Trasto** for a ten-second local sample. The optional [Live Box demo](docs/box-watch.md) uses your own Fly and Box accounts and can incur charges.
 
 | Feature | What to look for |
 | --- | --- |
@@ -21,19 +25,19 @@ At 2:13 AM two out of three checkout tests still pass. The annual quote is fixed
 | Return briefing | Trasto puts the blocked task first. Follow **Needs you** to the sample Codex chat. Opening it does not grant permission. |
 | Smart Bin | Approval clears the request. The test warning stays until a fresh report confirms the fix. |
 
-The [interactive replay](showcase/night) uses fictional chats and a [sample shop](fixtures/coffee/shop.mjs). The pet frames came from the Windows renderer. The panels are adapted for the web. **Proof** links to the [recorded Fly and Box run](evidence/overnight-018/trace.json). The Sprite received shuffled outcomes, not prices or chat text. The demo needs no login, sends no commands and runs without a live backend.
+The [interactive replay](showcase/night) uses fictional chats and a [sample shop](fixtures/coffee/shop.mjs). The pet frames came from the Windows renderer. The panels are adapted for the web. **Proof** links to the [recorded 0.19.1 Fly and Box run](evidence/overnight-0191/trace.txt). The Sprite received shuffled outcomes and watch metadata. Prices and chat text stayed on the PC. The demo needs no login, sends no commands and runs without a live backend.
 
-<p><img src="evidence/overnight-018/changed.png" width="260" alt="Trasto points out a different failure behind the same 2 of 3 score"> <img src="evidence/overnight-018/clear.png" width="260" alt="All three pass and Trasto bins the warning"></p>
+<p><img src="showcase/night/poses/changed.webp" width="260" alt="Trasto points out a different failure behind the same 2 of 3 score"> <img src="showcase/night/poses/clear.webp" width="260" alt="All three pass and Trasto bins the warning"></p>
 
 ## What ran where
 
 1. **On Windows**, the managed watch reads one selected test report. It matches test IDs locally and assigns a shuffled position to each test for the duration of the watch. It sends a session identifier, sequence, time and result bits. Repeating the same outcome needs no upload.
 2. **On a private Fly Sprite**, the [C# agent](src/Trasto.Agent/OvernightFeed.cs) reads the prior result and writes and verifies the new one through the [managed Box connector](src/Trasto.Box/BoxTransport.cs). It compares which positions failed, determines whether to interrupt and returns a compact decision. The sample uses deterministic rules.
-3. **Back on the desktop**, Trasto shows the alert or withdraws it. The [December 29 automatic demo](evidence/overnight-018/trace.json) used four fictional runs, three verified Box files, two decisions and automatic Sprite removal. The frames above were rendered by desktop 0.18. [Setup, limits and recovery](docs/box-watch.md).
+3. **Back on the desktop**, Trasto shows the alert or withdraws it. The [December 30 check](evidence/overnight-0191/trace.txt) used four fictional runs, three verified Box files, two decisions and automatic Sprite removal. The frames above illustrate the two decisions with the original desktop artwork. The recorded trace is from 0.19.1. [Setup, limits and recovery](docs/box-watch.md).
 
 The [separate test puzzle](https://khavel.github.io/Trasto-Hackmas/try.html#catch) replays a [separate run with two full TRX reports](evidence/box-trx-015.json). In that opt-in mode the [Sprite reads the full reports](src/Trasto.Agent/TrxShelf.cs), including test IDs. The [earlier run](evidence/sprite-run.json) covers the second night and an optional checkout example where €5 becomes €20 from month two. All three recordings use sample data. The agent needs no paid inference.
 
-On Windows 0.19, try **Meet Trasto** for a ten-second local sample. Click **Choose what to watch** after the bin dive to explore real reports. The [desktop guide](docs/desktop.md) covers setup, privacy and optional Box access.
+On Windows 0.19.4, try **Meet Trasto** for a ten-second local sample. Click **Choose what to watch** after the bin dive to explore real reports. The [desktop guide](docs/desktop.md) covers setup, privacy and optional Box access.
 
 ## Start here
 
@@ -116,4 +120,4 @@ Open the loopback address printed by the last command. The generated static root
 
 ## The holiday bit
 
-Trasto wears a fish-bone sweater and takes a very literal approach to the trash. When the last failure disappears he brings you a *polvorón*, a crumbly Spanish Christmas sweet. Or at least he claims he saved you one.
+Trasto wears a red sweater with a little cream paw and a heart-shaped pad and takes a very literal approach to the trash. When the last failure disappears he brings you a *polvorón*, a crumbly Spanish Christmas sweet. Or at least he claims he saved you one.

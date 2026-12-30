@@ -17,14 +17,14 @@ internal sealed class OvernightFeed(string root,HttpClient client,string? gatewa
 
     // A repeated POST for the same path can be a lost acknowledgement.
     // Accept that conflict only after verifying the exact original bytes via GET.
-    async Task<(string? Id,string? Error)> Upload(NightFrame frame,byte[] data,CancellationToken ct)
+    async Task<(string? Id,string? Error)> Upload(NightFrame frame,byte[] data,string parent,CancellationToken ct)
     {
-        string name=FileName(frame);
+        string name=frame.Journal?$"Shift-{frame.Number:D2}.txt":FileName(frame);
         using var form=new MultipartFormDataContent();
-        var attributes=JsonSerializer.SerializeToUtf8Bytes(new {name,parent=new {id="0"}});
+        var attributes=JsonSerializer.SerializeToUtf8Bytes(new {name,parent=new {id=parent}});
         form.Add(new ByteArrayContent(attributes),"attributes");
         var file=new ByteArrayContent(data);
-        file.Headers.ContentType=new("application/json");
+        file.Headers.ContentType=new(frame.Journal?"text/plain":"application/json");
         form.Add(file,"file",name);
         using var request=new HttpRequestMessage(HttpMethod.Post,gateway!.TrimEnd('/')+"/upload/files/content"){Content=form};
         using var response=await client.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,ct);
@@ -60,37 +60,46 @@ internal sealed class OvernightFeed(string root,HttpClient client,string? gatewa
         Cursor? cursor;
         try{cursor=Wire.Read<Cursor>(await Wire.ReadFile(path,ct));}
         catch(FileNotFoundException){cursor=null;}
-        var bytes=JsonSerializer.SerializeToUtf8Bytes(input,Wire.Strict);
-        string hash=Digest(bytes);
         bool repeat=cursor?.Last.Number==input.Number;
-        if(repeat ? cursor!.Last.Digest!=hash : input.Number!=(cursor?.Last.Number??0)+1)
+        if(!repeat && input.Number!=(cursor?.Last.Number??0)+1)
             return new("conflicting-night");
         Stored? previous=repeat?cursor!.Previous:cursor?.Last;
         if((input.Number==1)!=(previous==null))return new("invalid-memory");
         var box=new BoxTransport(client,gateway);
         NightFrame? prior=null;
+        string history="";
         int reads=0;
         if(previous!=null)
         {
             var old=await box.GetAsync(previous.Id,ct);
             if(old.Bytes==null)return new(old.Error??"transport-error");
             if(Digest(old.Bytes)!=previous.Digest)return new("conflicting-night");
-            prior=Wire.Read<NightFrame>(old.Bytes);
+            (prior,history)=ShiftBook.Read(old.Bytes,input.Journal);
             if(!prior.Valid(clock.GetUtcNow()) || !input.Follows(prior))return new("inconclusive-recheck");
             reads=old.Calls;
         }
+        var bytes=ShiftBook.Write(input,prior,history,previous?.Id);
+        string hash=Digest(bytes);
+        if(repeat && cursor!.Last.Digest!=hash)return new("conflicting-night");
         Stored current;
         if(repeat)current=cursor!.Last;
         else
         {
-            var put=await Upload(input,bytes,ct);
+            string parent="0";
+            if(input.Journal)
+            {
+                var location=await ShiftBook.Folder(client,gateway!,folder,input,ct);
+                if(location.Id==null)return new(location.Error??"upload-rejected");
+                parent=location.Id;
+            }
+            var put=await Upload(input,bytes,parent,ct);
             if(put.Id==null)return new(put.Error??"upload-rejected");
             current=new(put.Id,hash,input.Number);
         }
         var latest=await box.GetAsync(current.Id,ct);
         if(latest.Bytes==null)return new(latest.Error??"transport-error");
         if(Digest(latest.Bytes)!=hash)return new("conflicting-night");
-        var verified=Wire.Read<NightFrame>(latest.Bytes);
+        var verified=ShiftBook.Read(latest.Bytes,input.Journal).Frame;
         if(!repeat)
         {
             string pending=path+".new";

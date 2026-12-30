@@ -36,6 +36,19 @@ try {
     }
     if ($Portable) {
         $arguments+=@('-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true')
+        $receiver=@('publish','src/Trasto.Local','-c','Release','-r','win-x64','--self-contained','true',
+            '-p:PublishSingleFile=true','-p:EnableCompressionInSingleFile=true','-p:DebugType=none',
+            '-p:IncludeNativeLibrariesForSelfExtract=true','-p:NuGetAudit=false','-o',(Join-Path $folder.FullName 'hooks'))
+        if ($Offline) {
+            $empty=New-Item -ItemType Directory -Path (Join-Path $folder.FullName 'empty-local')
+            $receiver+=@('--source',$empty.FullName)
+        }
+        & dotnet @receiver
+        if ($LASTEXITCODE) {throw 'Receiver build failed'}
+        $helper=Join-Path $folder.FullName 'Trasto.Local.exe'
+        Copy-Item -LiteralPath (Join-Path $folder.FullName 'hooks/Trasto.Local.exe') -Destination $helper
+        $localHash=(Get-FileHash -LiteralPath $helper -Algorithm SHA256).Hash.ToLowerInvariant()
+        [IO.File]::WriteAllText("$helper.sha256","$localHash  Trasto.Local.exe"+[Environment]::NewLine)
     }
     if ($Offline) {
         $feed=New-Item -ItemType Directory -Path (Join-Path $folder.FullName 'empty-feed')
