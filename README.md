@@ -1,14 +1,21 @@
 # Trasto 🦝
 
-**The raccoon who bins his own alerts.**
+**Leave Claude and Codex running. Come back to what needs you.**
 
-[Play the demo](https://khavel.github.io/Trasto-Hackmas/) · [Try the puzzle](https://khavel.github.io/Trasto-Hackmas/try.html#catch) · [En español](https://khavel.github.io/Trasto-Hackmas/es.html)
+[Try the night shift](https://khavel.github.io/Trasto-Hackmas/) · [Watch the 53-second film](https://khavel.github.io/Trasto-Hackmas/#film) · [English captions](showcase/night/night-shift.vtt) · [En español](https://khavel.github.io/Trasto-Hackmas/es.html)
 
-It’s 2:13 AM. Your agent tried a fix. Two of three tests still pass. Would you want to be woken up?
+At 2:13 AM two out of three checkout tests still pass. The annual quote is fixed, but now the first month costs €6 instead of €5. Meanwhile, Claude has finished the docs and Codex needs permission to run the tests again. Which chat do you open first?
 
-Trasto catches the failure that a pass count misses. The yearly total now passes, but the first month just failed. He flags that change once, ignores the identical rerun and dives into his bin when all three tests pass.
+Click **Keep watch**, then tap Trasto in the morning. Or choose **Features** to jump to one of four moments.
 
-**Try it in the demo.** Choose **Let me sleep**, then **Show the next run**. Open **See the evidence** to inspect the recorded decisions. The stories and test data are fictional. The Fly and Box runs were real. The demo needs no login, model subscription or live server.
+| Feature | What to look for |
+| --- | --- |
+| Night Watch | Claude’s routine reply can wait while Codex keeps working. |
+| Test changes | A Fly Sprite compares test outcomes through Box. Trasto flags the new failure. An identical retry stays local. |
+| Return briefing | Trasto puts the blocked task first. Follow **Needs you** to the sample Codex chat. Opening it does not grant permission. |
+| Smart Bin | Approval clears the request. The test warning stays until a fresh report confirms the fix. |
+
+The [interactive replay](showcase/night) uses fictional chats and a [sample shop](fixtures/coffee/shop.mjs). The pet frames came from the Windows renderer. The panels are adapted for the web. **Proof** links to the [recorded Fly and Box run](evidence/overnight-018/trace.json). The Sprite received shuffled outcomes, not prices or chat text. The demo needs no login, sends no commands and runs without a live backend.
 
 <p><img src="evidence/overnight-018/changed.png" width="260" alt="Trasto points out a different failure behind the same 2 of 3 score"> <img src="evidence/overnight-018/clear.png" width="260" alt="All three pass and Trasto bins the warning"></p>
 
@@ -18,7 +25,7 @@ Trasto catches the failure that a pass count misses. The yearly total now passes
 2. **On a private Fly Sprite**, the [C# agent](src/Trasto.Agent/OvernightFeed.cs) reads the prior result and writes and verifies the new one through the [managed Box connector](src/Trasto.Box/BoxTransport.cs). It compares which positions failed, determines whether to interrupt and returns a compact decision. The sample uses deterministic rules.
 3. **Back on the desktop**, Trasto shows the alert or withdraws it. The [December 29 automatic demo](evidence/overnight-018/trace.json) used four fictional runs, three verified Box files, two decisions and automatic Sprite removal. The frames above were rendered by desktop 0.18. [Setup, limits and recovery](docs/box-watch.md).
 
-The opening puzzle replays a [separate run with two full TRX reports](evidence/box-trx-015.json). In that opt-in mode the [Sprite reads the full reports](src/Trasto.Agent/TrxShelf.cs), including test IDs. The [earlier run](evidence/sprite-run.json) covers the second night and an optional checkout example where €5 becomes €20 from month two. All three recordings use sample data. The agent needs no paid inference.
+The [separate test puzzle](https://khavel.github.io/Trasto-Hackmas/try.html#catch) replays a [separate run with two full TRX reports](evidence/box-trx-015.json). In that opt-in mode the [Sprite reads the full reports](src/Trasto.Agent/TrxShelf.cs), including test IDs. The [earlier run](evidence/sprite-run.json) covers the second night and an optional checkout example where €5 becomes €20 from month two. All three recordings use sample data. The agent needs no paid inference.
 
 On Windows 0.19, try **Meet Trasto** for a ten-second local sample. Click **Choose what to watch** after the bin dive to explore real reports. The [desktop guide](docs/desktop.md) covers setup, privacy and optional Box access.
 
@@ -26,14 +33,14 @@ On Windows 0.19, try **Meet Trasto** for a ten-second local sample. Click **Choo
 
 | You have | Try this |
 |---|---|
-| 10 seconds | Choose **Wake me** or **Let me sleep**. Check the rerun and watch the warning disappear. |
-| 50 seconds | Press **Play the night**. Open **See the evidence** to inspect three TRX observations and eight earlier decisions. |
-| A puzzle | Choose **Try the puzzle**. Two runs each pass 2/3 tests. Spot what changed, then try two of your own small TRX reports. The local comparison shows counts only. |
-| A minute | In the lab choose **Night shift**. Mark an issue as seen, recheck, supply a missing report, then simulate a fix. Or change the prices in **Fine print**. The C# engine runs in your tab with synthetic evidence. |
-| An automatic warning | Open **Automatic price check → See Trasto in the shop**. The sample store has separate renewal terms. A flat rate clears the alert. The [optional Chrome build](lens/chrome/README.md) is a separate preview for approved sites. |
+| 10 seconds | Choose **Features → Test changes** and compare the two columns. |
+| 50 seconds | Open [More stories](https://khavel.github.io/Trasto-Hackmas/stories.html) and press **Play the night**. Open **See the evidence** to inspect three TRX observations and eight earlier decisions. |
+| A puzzle | [Try the puzzle](https://khavel.github.io/Trasto-Hackmas/try.html#catch). Two runs each pass 2/3 tests. Spot what changed, then try two of your own small TRX reports. The local comparison shows counts only. |
+| A minute | In the [lab](https://khavel.github.io/Trasto-Hackmas/try.html) choose **Night shift**. Mark an issue as seen, recheck, supply a missing report, then simulate a fix. Or change the prices in **Fine print**. The C# engine runs in your tab with synthetic evidence. |
+| An automatic warning | Open [Automatic price check](https://khavel.github.io/Trasto-Hackmas/lens.html) and choose **See Trasto in the shop**. The sample store has separate renewal terms. A flat rate clears the alert. The [optional Chrome build](lens/chrome/README.md) is a separate preview for approved sites. |
 | An SDK | Run the agent, compare real test results or build the linked pages below. No sign-in required. |
 
-Both the web demo and the optional Windows companion open in English. Spanish is available on the site and under **More options → Language** on Windows.
+Both the web demo and the optional Windows companion open in English. The [earlier stories in Spanish](https://khavel.github.io/Trasto-Hackmas/es.html) are under **Proof**. Switch languages under **More options → Language** on Windows.
 
 ## Run the agent in a fresh checkout
 

@@ -1,6 +1,6 @@
 # Credits and scope
 
-Trasto is an independent Hack-mas project. The character concept and early visual explorations predate the build window. Implementation, the included character sheets, workshop scene, fictional Midnight Coffee product image, static pages, synthetic fixtures and the connector trial were made during the event. The early concept trailers, voices, personal pins, local settings and private account data are not included. Development used Codex. The included illustrations were generated with OpenAI image tools.
+Trasto is an independent Hack-mas project. The character concept and early visual explorations predate the build window. Implementation, the included character sheets, workshop scene, fictional Midnight Coffee product image, static pages, synthetic fixtures and the connector trial were made during the event. The English film uses new narration generated with Trasto’s existing custom ElevenLabs voice and an original instrumental score generated with Sound. The early concept trailers, voice model, personal pins, local settings and private account data are not included. Development used Codex. The included illustrations were generated with OpenAI image tools.
 
 No project-wide open-source licence has been selected for the original code or artwork. The following third-party materials retain their own terms.
 

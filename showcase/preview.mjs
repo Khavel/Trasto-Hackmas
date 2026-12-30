@@ -6,6 +6,9 @@ const outside = new URL('../artifacts/showcase/',import.meta.url);
 const choices = new Map([
   ['/', 'web/index.html'],
   ['/index.html','web/index.html'],
+  ['/stories.html','web/stories.html'],
+  ['/night-shift.mp4','web/night-shift.mp4'],
+  ['/night-shift.vtt','web/night-shift.vtt'],
   ['/es.html','web/es.html'],
   ['/lupa.html','web/lupa.html'],
   ['/lens.html','web/lens.html'],
@@ -36,7 +39,8 @@ const server=createServer(async (req,res)=>{
   }
   try {
     const data=await readFile(new URL(path,outside));
-    const type=path.endsWith('.html')?'text/html; charset=utf-8':path.endsWith('.png')?'image/png':'font/woff2';
+    const type=path.endsWith('.html')?'text/html; charset=utf-8':path.endsWith('.png')?'image/png':
+      path.endsWith('.mp4')?'video/mp4':path.endsWith('.vtt')?'text/vtt; charset=utf-8':'font/woff2';
     res.writeHead(200,{'Content-Type':type,'Content-Length':data.length,'Cache-Control':'no-store',
       'X-Content-Type-Options':'nosniff','Cross-Origin-Resource-Policy':'same-origin'});
     res.end(req.method==='HEAD'?undefined:data);

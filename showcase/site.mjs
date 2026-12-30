@@ -6,6 +6,7 @@ import { join,dirname,relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import './build.mjs';
+import { buildNight, filmFiles } from './night/build.mjs';
 import { buildCoffee } from '../lens/chrome/coffee.mjs';
 import { buildLens } from '../lens/build.mjs';
 import '../workbench/build.mjs';
@@ -22,7 +23,7 @@ const lenses=['lens.html','lupa.html'];
 const pages=[...stories,...labs,...lenses,'coffee.html'];
 const media=['art/trasto-pocket.png','art/trasto-shift.png','art/workshop.png','art/midnight.png',
   ...['bricolage-grotesque','nunito-sans'].flatMap(face=>['latin.woff2','OFL.txt'].map(file=>'fonts/'+face+'/'+file))];
-const names=[...pages,...media].sort();
+const names=[...pages,...media,'stories.html',...filmFiles].sort();
 const hash=text=>createHash('sha256').update(text).digest('base64');
 
 function checkPage(name,markup){
@@ -86,7 +87,8 @@ for(const file of pages){
     markup=markup.replace('<button id="fallback"', '<a id="openStore" href="coffee.html">'+start+'</a> <button id="fallback"');
   }
   checkPage(file,markup);
-  writeFileSync(join(out,file),markup);
+  writeFileSync(join(out,file==='index.html'?'stories.html':file),markup);
 }
+buildNight(out);
 assert.deepEqual(visit(out).sort(),names);
-console.log('Verified',pages.length,'linked pages and',media.length,'local assets. Site:',relative(process.cwd(),out));
+console.log('Verified',pages.length+1,'linked pages and',media.length+filmFiles.length,'local assets. Site:',relative(process.cwd(),out));

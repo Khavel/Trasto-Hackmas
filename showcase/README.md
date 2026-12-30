@@ -1,4 +1,8 @@
-# Trasto, in two small moments
+# Trasto on the night shift
+
+The [new homepage](night) follows a shift from bedtime to the morning briefing. Use **Film** for the narrated version or **Features** to jump between scenes. The public build below installs it at the root and keeps the original English and Spanish stories at `stories.html` and `es.html`.
+
+## Earlier interactive stories
 
 Choose **Wake me** or **Let me sleep** for two identical scores. **Play the night** runs the full tour in about 50 seconds. You can also click through them, switch language and open the exact clause behind the second price. Click Trasto himself to see where he puts stale alerts. The player pauses when you switch tabs. It respects reduced motion and includes a manual control.
 
@@ -28,9 +32,9 @@ node lens/offer.test.mjs
 node showcase/preview.mjs --site
 ```
 
-Open the loopback address. **Play both** replays the Sprite results. **Try the puzzle** opens the two-report challenge in the browser. The puzzle starts with zero simulated requests. Choose **Night shift** to run the C# guard on adjustable sample data. Choose **Fine print → Automatic price check** for a [fresh offer](../lens/README.md). Select **See Trasto in the shop** for the separate Midnight Coffee storefront in English. A real subscription is never started. Click the Trasto logo in the calculator to return. The language switch changes the destination of the links. They never carry the input or a session identifier.
+Open the loopback address and choose **Proof → More stories**. **Play both** replays the Sprite results. **Try the puzzle** opens the two-report challenge in the browser. The puzzle starts with zero simulated requests. Choose **Night shift** to run the C# guard on adjustable sample data. Choose **Fine print → Automatic price check** for a [fresh offer](../lens/README.md). Select **See Trasto in the shop** for the separate Midnight Coffee storefront in English. A real subscription is never started. Click the Trasto logo in the calculator to return. The language switch changes the destination of the links. They never carry the input or a session identifier.
 
-The shareable folder for the seven linked pages is `artifacts/showcase/site/`. Its builder checks an explicit file list, local resources, script and style hashes. Each page uses a content policy that denies network requests from the application. Opening a hosted copy still requests static files from its host. The host can see those ordinary HTTP requests. Separate standalone files for offline use do not link to other pages.
+The shareable folder for the eight linked pages is `artifacts/showcase/site/`. Its builder checks an explicit file list, local resources, script and style hashes. Each page uses a content policy that denies network requests from the application. Opening a hosted copy still requests static files from its host. The host can see those ordinary HTTP requests. Separate standalone files for offline use do not link to other pages.
 
 ## What is real
 

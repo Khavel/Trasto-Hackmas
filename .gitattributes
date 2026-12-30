@@ -3,3 +3,6 @@
 *.ico binary
 *.woff2 binary
 *.glb binary
+*.webp binary
+*.mp4 binary
+*.vtt text eol=lf
